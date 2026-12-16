@@ -1,0 +1,32 @@
+/* ==========================================================================
+   DESIGN TOKENS — Leisure In Lanka Tours (Theme A: Emerald Elephant)
+   ========================================================================== */
+
+:root {
+  /* Core Theme A Palette */
+  --color-ink: #0e2a23;          /* Jungle Ink: primary dark text, hero base, footer */
+  --color-teal: #0b7a35;         /* Leaf Green: headings, bands, links */
+  --color-teal-soft: #2d5e46;    /* Soft Forest: body copy, secondary text */
+  --color-accent: #fece04;       /* Sun Yellow: primary CTA buttons, badges */
+  --color-ocean: #0369c4;        /* Deep Ocean: coastal & accent highlights */
+  --color-chilli: #d0141b;       /* Chilli Red: special offer accents */
+  --color-lime: #85d200;         /* Fresh highlight */
+
+  /* Surfaces */
+  --color-white: #ffffff;
+  --color-cream: #eff8f1;        /* Mint Mist: soft alternating sections */
+  --color-warm: #fff8eb;         /* Warm Cream: postcards, paper tags */
+  --color-mist: #d4e8da;         /* Hairline borders */
+  --color-ice: #e6f4ea;          /* Pale green fills */
+
+  /* Warm browns (signposts, wooden clothespins) */
+  --color-brown-dark: #3e3328;
+  --color-brown: #453528;
+  --color-brown-mid: #704623;
+  --color-brown-warm: #8e532c;
+
+  /* Typography — local-first rounded heading + readable sans + handwritten accent */
+  --font-display: 'Outfit', 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Nunito Sans', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Just Another Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+}

@@ -1,0 +1,358 @@
+/* ==========================================================================
+   MOTION & KEYFRAMES — modeled on Travel-Sample (motion.css + home.css)
+   ========================================================================== */
+
+/* ---------- Hero entrance & scene-gallery animations ---------- */
+@keyframes lil-hero-letter-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) scale(1);
+  }
+}
+
+.lil-hero-letter {
+  animation: lil-hero-letter-in 0.86s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes lil-hero-badge-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lil-hero-badge {
+  animation: lil-hero-badge-in 0.48s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes lil-hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lil-hero-copy-in {
+  animation: lil-hero-copy-in 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.35s backwards;
+}
+
+@keyframes lil-hero-cta-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lil-hero-cta-in {
+  animation: lil-hero-cta-in 0.72s cubic-bezier(0.4, 0, 0.2, 1) 0.48s backwards;
+}
+
+@keyframes lil-hero-postcard-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lil-hero-postcard {
+  animation: lil-hero-postcard-in 0.85s cubic-bezier(0.4, 0, 0.2, 1) 0.22s backwards;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lil-hero-dest-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lil-hero-dest-label {
+  animation: lil-hero-dest-label-in 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.55s backwards;
+}
+
+@keyframes lil-hero-dest-swap-in {
+  from {
+    opacity: 0.65;
+    transform: perspective(600px) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(600px) translateY(0);
+  }
+}
+
+.lil-hero-dest-swap {
+  animation: lil-hero-dest-swap-in 0.7s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes lil-hero-ticket-in {
+  from {
+    opacity: 0.9;
+    transform: scale(0.9) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lil-hero-ticket-in {
+  animation: lil-hero-ticket-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(0.62s + var(--step-i, 0) * 0.09s);
+}
+
+@keyframes lil-cloud-pass {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--lil-dir, 1) * 85%)) scale(1.06);
+  }
+  30% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(var(--lil-dir, 1) * -85%)) scale(1.12);
+  }
+}
+
+.lil-cloud-pass {
+  animation: lil-cloud-pass 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lil-parallax,
+.lil-parallax-cloud {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ---------- Hero destination ticket switcher ---------- */
+.lil-destination-ticket {
+  position: relative;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  color: var(--color-warm);
+  background: rgba(14, 42, 35, 0.88);
+  border: 1px solid rgba(255, 248, 235, 0.28);
+  border-radius: 12px;
+  padding: 6px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  height: 92px;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  isolation: isolate;
+  box-shadow: rgba(0, 0, 0, 0.14) 0 4px 12px;
+  transition:
+    background 0.38s,
+    color 0.38s,
+    border-color 0.38s,
+    box-shadow 0.38s,
+    transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lil-destination-ticket.is-active {
+  color: var(--color-ink);
+  background: var(--color-warm);
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 1px var(--color-accent),
+    0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lil-destination-ticket:hover {
+    transform: scale(1.03);
+  }
+  .lil-destination-ticket:active {
+    transform: scale(0.985);
+  }
+}
+
+/* ---------- Decorative bobbing loops (gated by LoopGate) ---------- */
+@keyframes lil-loop-flight-trail {
+  to {
+    transform: translate(10px, -5px) rotate(1.5deg);
+  }
+}
+
+@keyframes lil-loop-compass-wheel {
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes lil-loop-float-gentle {
+  to {
+    transform: translate(4px, -6px) rotate(-2deg);
+  }
+}
+
+.motion-flight-trail {
+  animation: lil-loop-flight-trail 12s ease-in-out infinite alternate;
+}
+
+.motion-compass-wheel {
+  animation: lil-loop-compass-wheel 18s ease-in-out infinite alternate;
+}
+
+.motion-float-gentle {
+  animation: lil-loop-float-gentle 11s ease-in-out infinite alternate;
+}
+
+/* ---------- Hanging photo gallery prints (gated by LoopGate) ---------- */
+@keyframes lil-sway-print-1 {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes lil-sway-print-2 {
+  from { transform: rotate(2deg); }
+  to { transform: rotate(-5deg); }
+}
+
+@keyframes lil-sway-print-3 {
+  from { transform: rotate(5deg); }
+  to { transform: rotate(-5deg); }
+}
+
+@keyframes lil-sway-print-4 {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes lil-sway-print-5 {
+  from { transform: rotate(4deg); }
+  to { transform: rotate(-5deg); }
+}
+
+@keyframes lil-sway-print-6 {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(5deg); }
+}
+
+.gallery-hanging-print-1 {
+  animation: lil-sway-print-1 4.4s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+.gallery-hanging-print-2 {
+  animation: lil-sway-print-2 3.2s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+.gallery-hanging-print-3 {
+  animation: lil-sway-print-3 3.6s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+.gallery-hanging-print-4 {
+  animation: lil-sway-print-4 3.4s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+.gallery-hanging-print-5 {
+  animation: lil-sway-print-5 3.8s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+.gallery-hanging-print-6 {
+  animation: lil-sway-print-6 3.5s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+  will-change: transform;
+}
+
+.motion-flight-trail,
+.motion-compass-wheel,
+.motion-float-gentle,
+.gallery-hanging-print-1,
+.gallery-hanging-print-2,
+.gallery-hanging-print-3,
+.gallery-hanging-print-4,
+.gallery-hanging-print-5,
+.gallery-hanging-print-6 {
+  animation-play-state: paused;
+}
+
+.lil-loop-inview.lil-loop-inview {
+  animation-play-state: running;
+}
+
+/* ---------- Hover states (cards + hanging prints, modeled on hover.css) ---------- */
+.lil-card-hover {
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.3, 0.64, 1),
+    box-shadow 0.4s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.lil-card-hover:hover {
+  transform: scale(1.03) !important;
+  box-shadow:
+    0 6px 14px rgba(14, 42, 35, 0.08),
+    0 22px 42px -10px rgba(14, 42, 35, 0.22);
+}
+
+.lil-card-hover:hover .lil-image-space-inner {
+  transform: scale(1.05);
+}
+
+.lil-image-space-inner {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-printed-photograph {
+  transition:
+    transform 0.68s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.68s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.gallery-hanging-print-odd:hover .gallery-printed-photograph {
+  transform: scale(1.045) rotate(3deg) !important;
+  box-shadow: 8px 20px 30px -8px rgba(62, 51, 40, 0.3) !important;
+}
+
+.gallery-hanging-print-even:hover .gallery-printed-photograph {
+  transform: scale(1.045) rotate(-3deg) !important;
+  box-shadow: 8px 20px 30px -8px rgba(62, 51, 40, 0.3) !important;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lil-hero-letter,
+  .lil-hero-badge,
+  .lil-hero-copy-in,
+  .lil-hero-cta-in,
+  .lil-hero-postcard,
+  .lil-hero-dest-label,
+  .lil-hero-dest-swap,
+  .lil-hero-ticket-in,
+  .lil-cloud-pass,
+  .motion-flight-trail,
+  .motion-compass-wheel,
+  .motion-float-gentle,
+  .gallery-hanging-print-1,
+  .gallery-hanging-print-2,
+  .gallery-hanging-print-3,
+  .gallery-hanging-print-4,
+  .gallery-hanging-print-5,
+  .gallery-hanging-print-6 {
+    animation: none !important;
+  }
+}
