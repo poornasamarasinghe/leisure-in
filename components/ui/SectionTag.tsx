@@ -19,11 +19,11 @@ export default function SectionTag({ label, tone = 'light' }: SectionTagProps) {
         opacity: '0',
         transform: 'translateY(8px) scale(0.7) rotate(-6deg)',
       }}
-      className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] shadow-sm"
+      className="inline-flex max-w-full items-center gap-2 rounded-2xl px-2 py-1 text-[11px] font-extrabold uppercase tracking-[0.11em] shadow-sm sm:rounded-full sm:px-3.5 sm:py-1.5 sm:tracking-[0.16em]"
       data-reveal-to="rotate(0deg)"
     >
       <span
-        className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 ${
+        className={`inline-flex max-w-full items-center gap-2 rounded-2xl border px-3 py-1.5 text-left sm:rounded-full sm:px-3.5 ${
           isDark
             ? 'border-white/20 bg-white/10 text-[#FECE04]'
             : 'border-[#0B7A35]/20 bg-[#EFF8F1] text-[#0B7A35]'
@@ -34,11 +34,12 @@ export default function SectionTag({ label, tone = 'light' }: SectionTagProps) {
           width="11"
           height="11"
           viewBox="0 0 16 16"
+          className="shrink-0"
           fill={isDark ? '#FECE04' : '#0369C4'}
         >
           <path d="M8 1 15 8 8 15 1 8 Z" />
         </svg>
-        <span>{label}</span>
+        <span className="leading-snug">{label}</span>
       </span>
     </div>
   );

@@ -113,6 +113,7 @@ export default function AboutPage() {
                 <ImageSpace
                   src="/zip.webp"
                   label="Adventure Slot · Ella Zipline & Highlands"
+                  objectPosition="center 35%"
                   sizes="(max-width: 640px) 100vw, 290px"
                   ratio="3:4 · Story Portrait"
                   tone="sun"

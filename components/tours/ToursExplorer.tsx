@@ -49,7 +49,7 @@ export default function ToursExplorer() {
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8">
       {/* Package Price Highlights Bar */}
-      <div className="mb-6 grid gap-3 sm:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { label: '5-Day Package', price: '$350 USD', value: '5' as const, note: 'Customizable route' },
           { label: '7-Day Package', price: '$485 USD', value: '7' as const, note: 'Culture + Hills + Yala' },

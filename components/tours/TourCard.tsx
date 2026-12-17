@@ -75,7 +75,7 @@ export default function TourCard({ tour }: { tour: TourPackage }) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 border-t border-[#D4E8DA] pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D4E8DA] pt-3">
             <div>
               <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2D5E46]">
                 Package Price

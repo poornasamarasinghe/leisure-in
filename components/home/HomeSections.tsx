@@ -13,10 +13,10 @@ import CtaButton from '@/components/ui/CtaButton';
 import TourCard from '@/components/tours/TourCard';
 import { TOUR_PACKAGES } from '@/data/tours';
 
-const TRAVEL_STYLES: { title: string; image: string; tone: ImageSpaceTone; slotLabel: string }[] = [
+const TRAVEL_STYLES: { title: string; image: string; objectPosition?: string; tone: ImageSpaceTone; slotLabel: string }[] = [
   { title: 'Culture', image: '/dambulla.webp', tone: 'earth', slotLabel: 'Style 01 · Heritage Temples' },
-  { title: 'Wildlife', image: '/yala6.webp', tone: 'sun', slotLabel: 'Style 02 · Safari Elephants' },
-  { title: 'Tea Country', image: '/anton-lecock-TPtaNsBOW9Q-unsplash.webp', tone: 'forest', slotLabel: 'Style 03 · Ella Highlands' },
+  { title: 'Wildlife', image: '/yala6.webp', objectPosition: 'center 62%', tone: 'sun', slotLabel: 'Style 02 · Safari Elephants' },
+  { title: 'Tea Country', image: '/anton-lecock-TPtaNsBOW9Q-unsplash.webp', objectPosition: 'center 65%', tone: 'forest', slotLabel: 'Style 03 · Ella Highlands' },
   { title: 'Beach & Coast', image: '/unawatuna.webp', tone: 'ocean', slotLabel: 'Style 04 · Southern Bays' },
   { title: 'Honeymoon', image: '/bentota1.webp', tone: 'emerald', slotLabel: 'Style 05 · Romantic Villas' },
   { title: 'Day Tours', image: '/colombocity.webp', tone: 'mist', slotLabel: 'Style 06 · Guided Day Trips' },
@@ -46,12 +46,12 @@ const PROMISES = [
   },
 ];
 
-const DESTINATIONS: { name: string; tag: string; image: string; tone: ImageSpaceTone; span?: string }[] = [
+const DESTINATIONS: { name: string; tag: string; image: string; objectPosition?: string; tone: ImageSpaceTone; span?: string }[] = [
   { name: 'Sigiriya & Anuradhapura', tag: 'Lion Rock, Ancient Stupas & Polonnaruwa', image: '/ancient.webp', tone: 'emerald', span: 'md:col-span-2' },
   { name: 'Kandy & Dambulla', tag: 'Sacred Tooth Temple & Cave Murals', image: '/kandy2.webp', tone: 'earth' },
   { name: 'Nuwara Eliya & Ella', tag: 'Tea Estates, Nanu Oya Train & Nine Arch', image: '/Little Adam’s Peak.webp', tone: 'forest' },
   { name: 'Yala National Park', tag: 'Dawn 4×4 Leopard & Elephant Safaris', image: '/leopard4.webp', tone: 'sun' },
-  { name: 'Weligama & Galle Fort', tag: 'Southern Palm Bays & Dutch Ramparts', image: '/men.webp', tone: 'ocean' },
+  { name: 'Weligama & Galle Fort', tag: 'Southern Palm Bays & Dutch Ramparts', image: '/men.webp', objectPosition: '58% 55%', tone: 'ocean' },
 ];
 
 export default function HomeContent() {
@@ -87,7 +87,7 @@ export default function HomeContent() {
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-[1200px] px-6 text-center sm:px-10">
           <SectionTag label="Tour Categories" />
-          <h2 className="font-display mt-4 text-4xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
+          <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
             <LetterReveal text="DISCOVER" />{' '}
             <span className="text-[#0E2A23] underline decoration-[#FECE04] decoration-4 underline-offset-8">
               <LetterReveal text="Adventures" />
@@ -127,6 +127,8 @@ export default function HomeContent() {
                   <ImageSpace
                     src={style.image}
                     label={style.slotLabel}
+                    objectPosition={style.objectPosition}
+                    loading="eager"
                     sizes="280px"
                     ratio="3:4 · Category Card"
                     tone={style.tone}
@@ -155,9 +157,9 @@ export default function HomeContent() {
       {/* 04 — Interactive Promise Signposts (modeled on Travel-Sample Section 03) */}
       <section className="bg-[#EFF8F1] py-16 sm:py-20">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 lg:grid-cols-12 sm:px-10">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <SectionTag label="Why Leisure In Lanka" />
-            <h2 className="font-display mt-4 text-4xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
+            <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
               <LetterReveal text="LOCAL CARE AT" />{' '}
               <span className="text-[#0E2A23]">
                 <LetterReveal text="EVERY MILE." />
@@ -174,6 +176,7 @@ export default function HomeContent() {
               <ImageSpace
                 src="/madu.webp"
                 label="Feature Photo · Driver-Guide & Guests"
+                objectPosition="center 60%"
                 sizes="(max-width: 1024px) 100vw, 480px"
                 ratio="16:9 · Team Moment"
                 tone="emerald"
@@ -182,7 +185,7 @@ export default function HomeContent() {
             </div>
           </div>
 
-          <div className="space-y-4 lg:col-span-7">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
             {PROMISES.map((item, idx) => (
               <PromiseSignpost
                 key={item.title}
@@ -202,7 +205,7 @@ export default function HomeContent() {
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
             <SectionTag label="Featured Packages" />
-            <h2 className="font-display mt-4 text-4xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
+            <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
               <LetterReveal text="POPULAR SRI LANKA" />{' '}
               <span className="text-[#0E2A23]">
                 <LetterReveal text="TOURS" />
@@ -227,7 +230,7 @@ export default function HomeContent() {
       {/* 06 — Scroll-Linked Plan Your Journey Route (modeled on Travel-Sample Section 06) */}
       <section className="bg-[#EFF8F1] py-16 sm:py-20">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 lg:grid-cols-12 sm:px-10">
-          <div className="relative space-y-5 lg:col-span-6">
+          <div className="relative min-w-0 space-y-5 lg:col-span-6">
             {/* Scroll-linked rotating stamp */}
             <div
               data-spin-on-scroll=""
@@ -240,7 +243,7 @@ export default function HomeContent() {
             </div>
 
             <SectionTag label="How It Works" />
-            <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
+            <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
               <LetterReveal text="FROM IDEA TO" />{' '}
               <span className="text-[#0E2A23]">
                 <LetterReveal text="ISLAND ROAD" />
@@ -278,7 +281,7 @@ export default function HomeContent() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <OpenAirFlightRoute />
           </div>
         </div>
@@ -288,7 +291,7 @@ export default function HomeContent() {
       <section className="mx-auto max-w-[1200px] px-6 py-16 sm:px-10 sm:py-20">
         <div className="text-center">
           <SectionTag label="Top Destinations" />
-          <h2 className="font-display mt-4 text-4xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
+          <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
             <LetterReveal text="PLACES WE LOVE" />{' '}
             <span className="text-[#0E2A23]">
               <LetterReveal text="TO SHOW YOU" />
@@ -311,6 +314,7 @@ export default function HomeContent() {
               <ImageSpace
                 src={dest.image}
                 label={`Destination · ${dest.name}`}
+                objectPosition={dest.objectPosition}
                 sizes={dest.span ? '(max-width: 768px) 100vw, 760px' : '(max-width: 768px) 100vw, 380px'}
                 ratio={dest.span ? '16:9 · Featured Grid' : '4:3 · Destination Grid'}
                 tone={dest.tone}
@@ -332,11 +336,11 @@ export default function HomeContent() {
       </section>
 
       {/* 08 — Traveller Stories QuoteDeck */}
-      <section className="bg-white py-12 sm:py-16">
+      <section className="overflow-x-clip bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-10">
           <div className="mb-10 text-center">
             <SectionTag label="Traveller Stories" />
-            <h2 className="font-display mt-4 text-4xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
+            <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
               <LetterReveal text="KIND WORDS FROM" />{' '}
               <span className="text-[#0E2A23]">
                 <LetterReveal text="THE ROAD" />
@@ -369,7 +373,7 @@ export default function HomeContent() {
           </div>
           <div className="relative z-10 max-w-2xl space-y-5">
             <SectionTag label="Your Next Chapter Starts Here" tone="dark" />
-            <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight sm:text-5xl">
+            <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight sm:text-5xl">
               READY TO EXPLORE{' '}
               <span className="text-[#FECE04]">OUR SRI LANKA?</span>
             </h2>

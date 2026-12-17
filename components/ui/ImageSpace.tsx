@@ -21,6 +21,8 @@ type ImageSpaceProps = {
   alt?: string;
   /** Prioritize loading for above-the-fold hero images */
   priority?: boolean;
+  /** Override native loading strategy (e.g. "eager" for horizontal Ticker items) */
+  loading?: 'lazy' | 'eager';
   /** Responsive sizes hint for next/image */
   sizes?: string;
   /** Optional CSS object-position (e.g. "center top") */
@@ -50,6 +52,7 @@ export default function ImageSpace({
   src,
   alt,
   priority = false,
+  loading,
   sizes = '(max-width: 768px) 100vw, 50vw',
   objectPosition = 'center',
   ratio = '16:10',
@@ -84,6 +87,7 @@ export default function ImageSpace({
             alt={alt || label}
             fill
             priority={priority}
+            loading={priority ? undefined : loading}
             sizes={sizes}
             className="object-cover"
             style={{ objectPosition }}

@@ -1,6 +1,53 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
+import DateRangePicker from '@/components/ui/DateRangePicker';
+import {
+  focusFirstInvalid,
+  formatDateRange,
+  HOTEL_TIERS,
+  validateChoice,
+  validateContact,
+  validateDates,
+  validateName,
+  validateTravellers,
+} from '@/lib/formValidation';
+
+type EnquiryFields = {
+  dates: string;
+  travellers: string;
+  hotelTier: string;
+  name: string;
+  contact: string;
+};
+
+type EnquiryField = keyof EnquiryFields;
+type EnquiryErrors = Partial<Record<EnquiryField, string>>;
+
+const INITIAL_FIELDS: EnquiryFields = {
+  dates: '',
+  travellers: '2',
+  hotelTier: HOTEL_TIERS[1],
+  name: '',
+  contact: '',
+};
+
+const FIELD_ORDER: EnquiryField[] = ['dates', 'travellers', 'hotelTier', 'name', 'contact'];
+
+function validateField(field: EnquiryField, value: string): string | undefined {
+  switch (field) {
+    case 'dates':
+      return validateDates(value, true);
+    case 'travellers':
+      return validateTravellers(value);
+    case 'hotelTier':
+      return validateChoice(value, HOTEL_TIERS, 'hotel tier');
+    case 'name':
+      return validateName(value);
+    case 'contact':
+      return validateContact(value);
+  }
+}
 
 export default function TourEnquiryBox({
   tourTitle,
@@ -9,10 +56,61 @@ export default function TourEnquiryBox({
   tourTitle: string;
   priceFrom: string;
 }) {
+  const uid = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [fields, setFields] = useState<EnquiryFields>(INITIAL_FIELDS);
+  const safeFields: EnquiryFields = { ...INITIAL_FIELDS, ...fields };
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [touched, setTouched] = useState<Partial<Record<EnquiryField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
 
+  const updateField = (field: EnquiryField, value: string) => {
+    setFields({ ...safeFields, [field]: value });
+    if (touched[field]) {
+      setErrors((prev) => ({ ...prev, [field]: validateField(field, value) }));
+    }
+  };
+
+  const handleBlur = (field: EnquiryField) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    setErrors((prev) => ({ ...prev, [field]: validateField(field, safeFields[field]) }));
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const nextErrors: EnquiryErrors = {};
+    const nextTouched: Partial<Record<EnquiryField, boolean>> = {};
+    for (const key of FIELD_ORDER) {
+      nextTouched[key] = true;
+      const err = validateField(key, safeFields[key]);
+      if (err) nextErrors[key] = err;
+    }
+    setTouched(nextTouched);
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(formRef.current, nextErrors, FIELD_ORDER);
+      return;
+    }
+    setSubmitted(true);
+  };
+
+  const resetForm = () => {
+    setFields(INITIAL_FIELDS);
+    setErrors({});
+    setTouched({});
+    setSubmitted(false);
+  };
+
+  const inputClass = (field: EnquiryField) =>
+    `w-full rounded-xl border px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-none ${
+      errors[field]
+        ? 'border-[#FFB4AB] bg-[#D0141B]/20 focus:border-[#FFB4AB]'
+        : 'border-white/20 bg-white/10 focus:border-[#FECE04]'
+    }`;
+
   return (
-    <aside className="sticky top-24 rounded-[24px] bg-[#0E2A23] p-6 text-[#FFF8EB] shadow-xl">
+    <aside className="rounded-[24px] bg-[#0E2A23] p-6 text-[#FFF8EB] shadow-xl lg:sticky lg:top-24">
       <div className="border-b border-white/15 pb-4">
         <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FECE04]">
           Private Tour Enquiry
@@ -31,86 +129,188 @@ export default function TourEnquiryBox({
             Sample Enquiry Received!
           </p>
           <p className="text-xs leading-relaxed text-[#FFF8EB]/90">
-            This is a static wireframe preview for <strong>{tourTitle}</strong>. In
-            production, this sends directly to your WhatsApp &amp; booking inbox.
+            Thank you, <strong>{safeFields.name.trim()}</strong>. This is a static wireframe
+            preview for <strong>{tourTitle}</strong> ({formatDateRange(safeFields.dates)} ·{' '}
+            {safeFields.travellers} travellers · {safeFields.hotelTier}). In production, this
+            sends directly to your WhatsApp &amp; booking inbox.
           </p>
           <button
             type="button"
-            onClick={() => setSubmitted(false)}
+            onClick={resetForm}
             className="rounded-full bg-[#FECE04] px-4 py-2 text-xs font-extrabold text-[#0E2A23]"
           >
             Send Another Sample Enquiry
           </button>
         </div>
       ) : (
-        <form
-          className="mt-5 space-y-3.5"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setSubmitted(true);
-          }}
-        >
+        <form ref={formRef} noValidate className="mt-5 space-y-3.5" onSubmit={handleSubmit}>
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#FFF8EB]/85">
-              Travel Dates
+            <label
+              htmlFor={`${uid}-dates`}
+              className="mb-1 block text-xs font-bold text-[#FFF8EB]/85"
+            >
+              Travel Dates <span className="text-[#FECE04]">*</span>
             </label>
-            <input
-              type="text"
-              required
-              placeholder="e.g. 12–20 Jan 2027"
-              className="w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-[#FECE04] focus:outline-none"
+            <DateRangePicker
+              id={`${uid}-dates`}
+              name="dates"
+              value={safeFields.dates}
+              onChange={(val) => updateField('dates', val)}
+              onBlur={() => handleBlur('dates')}
+              hasError={Boolean(errors.dates)}
+              errorId={errors.dates ? `${uid}-dates-error` : undefined}
+              tone="dark"
+              placeholder="Choose arrival & return dates"
             />
+            {errors.dates && (
+              <p
+                id={`${uid}-dates-error`}
+                role="alert"
+                className="mt-1 text-xs font-semibold text-[#FFB4AB]"
+              >
+                {errors.dates}
+              </p>
+            )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="mb-1 block text-xs font-bold text-[#FFF8EB]/85">
-                Travellers
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="min-w-0">
+              <label
+                htmlFor={`${uid}-travellers`}
+                className="mb-1 block text-xs font-bold text-[#FFF8EB]/85"
+              >
+                Travellers <span className="text-[#FECE04]">*</span>
               </label>
               <input
+                id={`${uid}-travellers`}
+                name="travellers"
                 type="number"
+                inputMode="numeric"
                 min={1}
-                defaultValue={2}
-                className="w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white focus:border-[#FECE04] focus:outline-none"
+                max={50}
+                step={1}
+                required
+                value={safeFields.travellers}
+                onChange={(e) => updateField('travellers', e.target.value)}
+                onBlur={() => handleBlur('travellers')}
+                aria-invalid={Boolean(errors.travellers)}
+                aria-describedby={
+                  errors.travellers ? `${uid}-travellers-error` : undefined
+                }
+                className={inputClass('travellers')}
               />
+              {errors.travellers && (
+                <p
+                  id={`${uid}-travellers-error`}
+                  role="alert"
+                  className="mt-1 text-xs font-semibold text-[#FFB4AB]"
+                >
+                  {errors.travellers}
+                </p>
+              )}
             </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold text-[#FFF8EB]/85">
+
+            <div className="min-w-0">
+              <label
+                htmlFor={`${uid}-tier`}
+                className="mb-1 block text-xs font-bold text-[#FFF8EB]/85"
+              >
                 Hotel Tier
               </label>
               <select
-                defaultValue="Boutique 4-Star"
-                className="w-full rounded-xl border border-white/20 bg-[#153a30] px-3 py-2.5 text-sm text-white focus:border-[#FECE04] focus:outline-none"
+                id={`${uid}-tier`}
+                name="hotelTier"
+                value={safeFields.hotelTier}
+                onChange={(e) => updateField('hotelTier', e.target.value)}
+                onBlur={() => handleBlur('hotelTier')}
+                aria-invalid={Boolean(errors.hotelTier)}
+                aria-describedby={errors.hotelTier ? `${uid}-tier-error` : undefined}
+                className={`w-full max-w-full rounded-xl border px-3 py-2.5 text-sm text-white focus:outline-none ${
+                  errors.hotelTier
+                    ? 'border-[#FFB4AB] bg-[#153a30] focus:border-[#FFB4AB]'
+                    : 'border-white/20 bg-[#153a30] focus:border-[#FECE04]'
+                }`}
               >
-                <option>Comfort 3-Star</option>
-                <option>Boutique 4-Star</option>
-                <option>Luxury 5-Star</option>
+                {HOTEL_TIERS.map((tier) => (
+                  <option key={tier} value={tier}>
+                    {tier}
+                  </option>
+                ))}
               </select>
+              {errors.hotelTier && (
+                <p
+                  id={`${uid}-tier-error`}
+                  role="alert"
+                  className="mt-1 text-xs font-semibold text-[#FFB4AB]"
+                >
+                  {errors.hotelTier}
+                </p>
+              )}
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#FFF8EB]/85">
-              Your Name
+            <label
+              htmlFor={`${uid}-name`}
+              className="mb-1 block text-xs font-bold text-[#FFF8EB]/85"
+            >
+              Your Name <span className="text-[#FECE04]">*</span>
             </label>
             <input
+              id={`${uid}-name`}
+              name="name"
               type="text"
               required
+              maxLength={100}
+              value={safeFields.name}
+              onChange={(e) => updateField('name', e.target.value)}
+              onBlur={() => handleBlur('name')}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? `${uid}-name-error` : undefined}
               placeholder="Full name"
-              className="w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-[#FECE04] focus:outline-none"
+              className={inputClass('name')}
             />
+            {errors.name && (
+              <p
+                id={`${uid}-name-error`}
+                role="alert"
+                className="mt-1 text-xs font-semibold text-[#FFB4AB]"
+              >
+                {errors.name}
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-bold text-[#FFF8EB]/85">
-              Email or WhatsApp
+            <label
+              htmlFor={`${uid}-contact`}
+              className="mb-1 block text-xs font-bold text-[#FFF8EB]/85"
+            >
+              Email or WhatsApp <span className="text-[#FECE04]">*</span>
             </label>
             <input
+              id={`${uid}-contact`}
+              name="contact"
               type="text"
               required
+              maxLength={254}
+              value={safeFields.contact}
+              onChange={(e) => updateField('contact', e.target.value)}
+              onBlur={() => handleBlur('contact')}
+              aria-invalid={Boolean(errors.contact)}
+              aria-describedby={errors.contact ? `${uid}-contact-error` : undefined}
               placeholder="+44 7700 000000 / email"
-              className="w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-[#FECE04] focus:outline-none"
+              className={inputClass('contact')}
             />
+            {errors.contact && (
+              <p
+                id={`${uid}-contact-error`}
+                role="alert"
+                className="mt-1 text-xs font-semibold text-[#FFB4AB]"
+              >
+                {errors.contact}
+              </p>
+            )}
           </div>
 
           <button

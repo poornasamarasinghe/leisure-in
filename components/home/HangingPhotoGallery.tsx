@@ -8,6 +8,7 @@ const PRINTS: {
   caption: string;
   slotLabel: string;
   image: string;
+  objectPosition?: string;
   tone: ImageSpaceTone;
   cls: string;
   restAngle: string;
@@ -32,6 +33,7 @@ const PRINTS: {
     caption: 'Yala waterhole',
     slotLabel: 'Print 03 · Wild Elephants',
     image: '/yala6.webp',
+    objectPosition: 'center 62%',
     tone: 'sun',
     cls: 'gallery-hanging-print-3 gallery-hanging-print-odd',
     restAngle: '5deg',
@@ -40,6 +42,7 @@ const PRINTS: {
     caption: 'Nine Arch morning',
     slotLabel: 'Print 04 · Highland Train',
     image: '/anton-lecock-TPtaNsBOW9Q-unsplash.webp',
+    objectPosition: 'center 65%',
     tone: 'earth',
     cls: 'gallery-hanging-print-4 gallery-hanging-print-even',
     restAngle: '-3deg',
@@ -72,7 +75,7 @@ export default function HangingPhotoGallery() {
     <section className="overflow-hidden bg-[#EFF8F1] py-16 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-6 text-center sm:px-10">
         <SectionTag label="Postcards From Sri Lanka" />
-        <h2 className="font-display mt-4 text-4xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
+        <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
           <LetterReveal text="COLLECT MOMENTS," />{' '}
           <span className="text-[#0E2A23]">
             <LetterReveal text="NOT THINGS." />
@@ -137,6 +140,8 @@ export default function HangingPhotoGallery() {
                     <ImageSpace
                       src={print.image}
                       label={print.slotLabel}
+                      objectPosition={print.objectPosition}
+                      loading="eager"
                       sizes="250px"
                       ratio="4:3 · Polaroid"
                       tone={print.tone}

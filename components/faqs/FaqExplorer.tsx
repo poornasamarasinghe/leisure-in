@@ -53,13 +53,13 @@ export default function FaqExplorer() {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenId(isOpen ? null : faq.id)}
-                className="flex w-full items-center justify-between gap-4 p-5 text-left hover:bg-[#EFF8F1]/60"
+                className="flex w-full items-start justify-between gap-3 p-4 text-left hover:bg-[#EFF8F1]/60 sm:items-center sm:gap-4 sm:p-5"
               >
-                <div>
+                <div className="min-w-0">
                   <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0B7A35]">
                     {faq.category}
                   </span>
-                  <h2 className="font-display mt-1 text-lg font-extrabold text-[#0E2A23]">
+                  <h2 className="font-display mt-1 text-base font-extrabold text-[#0E2A23] sm:text-lg">
                     {faq.question}
                   </h2>
                 </div>

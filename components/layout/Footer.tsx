@@ -15,15 +15,13 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand summary */}
           <div className="space-y-4 lg:col-span-4">
-            <div className="inline-flex items-center rounded-2xl bg-white/95 px-3.5 py-2 shadow-sm">
-              <Image
-                src="/leisure in logo.webp"
-                alt="Leisure In Lanka Tours"
-                width={185}
-                height={62}
-                className="h-11 w-auto object-contain"
-              />
-            </div>
+            <Image
+              src="/leisure in logo.png"
+              alt="Leisure In Lanka Tours"
+              width={195}
+              height={68}
+              className="h-12 w-auto object-contain"
+            />
             <p className="max-w-sm text-sm leading-relaxed text-[#FFF8EB]/80">
               Sample brand copy: Warm, locally guided private round tours, safaris,
               hill-country train rides, and coastal escapes crafted around your pace.

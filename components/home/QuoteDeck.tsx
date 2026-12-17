@@ -107,8 +107,8 @@ export default function QuoteDeck() {
   };
 
   return (
-    <div className="flex w-full flex-col items-center">
-      <div className="relative h-[430px] w-full max-w-[660px] sm:h-[360px]" aria-live="polite">
+    <div className="flex w-full flex-col items-center px-2 sm:px-0">
+      <div className="relative h-[460px] w-full max-w-[660px] sm:h-[360px]" aria-live="polite">
         {STORIES.map((story, i) => {
           const rank = (i - index + STORIES.length) % STORIES.length;
           const r = RANKS[rank];
@@ -171,7 +171,7 @@ export default function QuoteDeck() {
         })}
       </div>
 
-      <div className="mt-8 flex items-center gap-5 text-[#0E2A23]">
+      <div className="mt-12 flex items-center gap-5 text-[#0E2A23] sm:mt-10">
         <button
           type="button"
           aria-label="Previous traveller review"

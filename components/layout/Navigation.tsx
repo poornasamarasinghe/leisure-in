@@ -41,16 +41,14 @@ export default function Navigation({ overlay = false }: { overlay?: boolean }) {
           className="flex items-center no-underline"
           onClick={() => setMobileOpen(false)}
         >
-          <span className="inline-flex items-center rounded-xl bg-white/95 px-2.5 py-1 shadow-sm">
-            <Image
-              src="/leisure in logo.webp"
-              alt="Leisure In Lanka Tours"
-              width={160}
-              height={54}
-              priority
-              className="h-9 w-auto object-contain sm:h-10"
-            />
-          </span>
+          <Image
+            src="/leisure in logo.png"
+            alt="Leisure In Lanka Tours"
+            width={175}
+            height={61}
+            priority
+            className="h-10 w-auto max-w-[175px] object-contain sm:h-11 sm:max-w-none"
+          />
         </Link>
 
         {/* Desktop links */}
@@ -119,7 +117,7 @@ export default function Navigation({ overlay = false }: { overlay?: boolean }) {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div
-          className="mx-auto mt-2 max-w-[1200px] rounded-[20px] border p-4 shadow-2xl lg:hidden"
+          className="mx-auto mt-2 max-h-[calc(100dvh-96px)] max-w-[1200px] overflow-y-auto rounded-[20px] border p-4 shadow-2xl lg:hidden"
           style={{
             backgroundColor: 'rgba(14, 42, 35, 0.97)',
             borderColor: 'rgba(255, 248, 235, 0.2)',

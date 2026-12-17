@@ -124,7 +124,7 @@ export default function OpenAirFlightRoute() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="flex h-full w-full flex-col justify-center rounded-[24px] bg-[#0E2A23] p-6 text-[#FFF8EB] shadow-xl"
+      className="flex h-full w-full flex-col justify-center overflow-hidden rounded-[24px] bg-[#0E2A23] p-5 text-[#FFF8EB] shadow-xl sm:p-6"
     >
       <svg
         viewBox="0 0 490 385"

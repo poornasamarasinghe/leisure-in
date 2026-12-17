@@ -29,12 +29,12 @@ export default function PageHeader({
   const hasMedia = Boolean(imageSrc || imageLabel);
 
   return (
-    <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-8 sm:px-8 sm:pt-14">
-      <div className="rounded-[28px] border border-[#D4E8DA] bg-[#EFF8F1] p-6 sm:p-10">
+    <section className="mx-auto max-w-[1200px] px-4 pt-8 pb-8 sm:px-8 sm:pt-14">
+      <div className="rounded-[24px] border border-[#D4E8DA] bg-[#EFF8F1] p-5 sm:rounded-[28px] sm:p-10">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className={hasMedia ? 'lg:col-span-7' : 'lg:col-span-12'}>
             <SectionTag label={eyebrow} />
-            <h1 className="font-display mt-4 text-4xl font-extrabold uppercase tracking-tight text-[#0E2A23] sm:text-5xl lg:text-6xl">
+            <h1 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0E2A23] sm:text-5xl lg:text-6xl">
               <span className="text-[#0B7A35]">
                 <LetterReveal text={title} variant="zoom" />
               </span>

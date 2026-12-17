@@ -36,15 +36,15 @@ export default function PromiseSignpost({
       }}
       data-reveal-to="rotate(0deg)"
     >
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-3 sm:gap-4">
         <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#704623]/25 bg-white text-base font-extrabold shadow-inner"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#704623]/25 bg-white text-sm font-extrabold shadow-inner sm:h-12 sm:w-12 sm:text-base"
           style={{ color: accent }}
         >
           {String(index + 1).padStart(2, '0')}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
             <h3 className="font-display text-lg font-extrabold text-[#0E2A23] sm:text-xl">
               {title}
             </h3>

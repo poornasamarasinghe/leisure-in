@@ -44,7 +44,7 @@ export default async function TourPackageDetailPage({
       <main>
         {/* Immersive Hero Space (modeled on Travel-Sample Tour Detail Hero) */}
         <section className="mx-auto max-w-[1200px] px-5 pt-8 sm:px-8">
-          <div className="relative overflow-hidden rounded-[28px] bg-[#0E2A23] p-6 text-white shadow-xl sm:p-12">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#0E2A23] p-5 text-white shadow-xl sm:rounded-[28px] sm:p-12">
             <div className="pointer-events-none absolute inset-0 opacity-60">
               <ImageSpace
                 src={tour.imageSrc}
@@ -78,7 +78,7 @@ export default async function TourPackageDetailPage({
                 )}
               </div>
 
-              <h1 className="font-display text-4xl font-extrabold uppercase tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight sm:text-5xl lg:text-6xl">
                 <LetterReveal text={tour.title} variant="zoom" />
               </h1>
 
@@ -104,12 +104,12 @@ export default async function TourPackageDetailPage({
                   transform: 'scale(0.92) rotate(-1deg)',
                 }}
                 data-reveal-to="rotate(0deg)"
-                className="rounded-2xl border border-[#D4E8DA] bg-[#EFF8F1] p-4"
+                className="min-w-0 rounded-2xl border border-[#D4E8DA] bg-[#EFF8F1] p-4"
               >
                 <span className="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0B7A35]">
                   {fact.label}
                 </span>
-                <span className="font-display mt-1 block text-sm font-extrabold text-[#0E2A23] sm:text-base">
+                <span className="font-display mt-1 block break-words text-sm font-extrabold text-[#0E2A23] sm:text-base">
                   {fact.value}
                 </span>
               </div>
@@ -120,7 +120,7 @@ export default async function TourPackageDetailPage({
         {/* Main 2-column content + Sticky Enquiry Box */}
         <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="space-y-12 lg:col-span-8">
+            <div className="min-w-0 space-y-12 lg:col-span-8">
               {/* Overview + Destinations Covered */}
               <div className="space-y-4">
                 <SectionTag label="The Journey" />
@@ -152,7 +152,7 @@ export default async function TourPackageDetailPage({
                   {tour.gallerySpaces.map((slot) => (
                     <div
                       key={slot.label}
-                      className="lil-card-hover h-[190px] overflow-hidden rounded-[18px] border border-[#D4E8DA] shadow-sm"
+                      className="lil-card-hover h-[210px] overflow-hidden rounded-[18px] border border-[#D4E8DA] shadow-sm sm:h-[190px]"
                     >
                       <ImageSpace
                         src={slot.src}
@@ -183,7 +183,7 @@ export default async function TourPackageDetailPage({
                   </ul>
                 </div>
 
-                <div className="h-[260px] overflow-hidden rounded-[22px] border border-[#D4E8DA]">
+                <div className="h-[220px] overflow-hidden rounded-[22px] border border-[#D4E8DA] sm:h-[260px]">
                   <ImageSpace
                     label="Route Map Space · Sri Lanka Pin Trail"
                     ratio="4:3 · Interactive Map Slot"
@@ -252,7 +252,7 @@ export default async function TourPackageDetailPage({
             </div>
 
             {/* Sticky Enquiry Sidebar */}
-            <div className="lg:col-span-4">
+            <div className="min-w-0 lg:col-span-4">
               <TourEnquiryBox tourTitle={tour.title} priceFrom={tour.priceFrom} />
             </div>
           </div>

@@ -29,7 +29,7 @@ export default function ContactPage() {
 
         <section className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-7">
+            <div className="min-w-0 space-y-6 lg:col-span-7">
               <SectionTag label="Trip Enquiry Form" />
               <h2 className="font-display text-3xl font-extrabold uppercase text-[#0B7A35]">
                 Tell Us About Your Trip
@@ -37,7 +37,7 @@ export default function ContactPage() {
               <ContactForm />
             </div>
 
-            <div className="space-y-6 lg:col-span-5">
+            <div className="min-w-0 space-y-6 lg:col-span-5">
               <SectionTag label="Direct Channels" />
               <h2 className="font-display text-3xl font-extrabold uppercase text-[#0E2A23]">
                 Reach Us Directly

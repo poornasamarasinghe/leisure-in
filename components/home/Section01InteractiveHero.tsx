@@ -292,7 +292,7 @@ export default function Section01InteractiveHero({
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            paddingTop: embedded ? 36 : isPhone ? 96 : isTablet ? 98 : 106,
+            paddingTop: embedded ? 36 : isPhone ? 104 : isTablet ? 98 : 106,
             paddingBottom: isPhone ? 20 : 24,
             gap: isPhone || isTablet ? 20 : 24,
           }}
@@ -393,7 +393,7 @@ export default function Section01InteractiveHero({
           <div className="relative z-[3] mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center gap-8 px-6 md:flex-row md:items-center sm:px-10">
             <div className="min-w-0 flex-1">
               <div
-                className="lil-hero-badge mb-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFF8EB] backdrop-blur-md"
+                className="lil-hero-badge mb-4 inline-flex max-w-full items-center gap-2 rounded-2xl border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFF8EB] backdrop-blur-md sm:rounded-full sm:tracking-[0.18em]"
                 style={{
                   borderColor: 'rgba(255, 248, 235, 0.35)',
                   background: 'rgba(14, 42, 35, 0.45)',
@@ -407,18 +407,19 @@ export default function Section01InteractiveHero({
                   fill="none"
                   stroke="#FECE04"
                   strokeWidth="1.8"
+                  className="shrink-0"
                 >
                   <circle cx="12" cy="12" r="9" />
                   <path d="m15.5 8.5-2 5-5 2 2-5z" />
                 </svg>
-                <span>Private Sri Lanka Tours · {active.tag}</span>
+                <span className="leading-snug">Private Sri Lanka Tours · {active.tag}</span>
               </div>
 
               <h1
                 aria-label="Sri Lanka, your way."
                 className="font-display mb-4 max-w-[820px] font-extrabold uppercase tracking-tight text-white"
                 style={{
-                  fontSize: 'clamp(42px, 6.4vw, 88px)',
+                  fontSize: 'clamp(34px, 6.4vw, 88px)',
                   lineHeight: 1.02,
                   textShadow: '0 4px 26px rgba(14, 42, 35, 0.32)',
                 }}
@@ -625,7 +626,7 @@ export default function Section01InteractiveHero({
                       }`}
                       style={{ '--step-i': String(i) } as React.CSSProperties}
                     >
-                      <span className="relative w-[34%] shrink-0 overflow-hidden rounded-[8px] bg-[#0E2A23]">
+                      <span className="relative w-[28%] shrink-0 overflow-hidden rounded-[8px] bg-[#0E2A23] sm:w-[34%]">
                         <ImageSpace
                           src={scene.image}
                           label={scene.name}
@@ -637,17 +638,17 @@ export default function Section01InteractiveHero({
                       </span>
                       <span
                         aria-hidden="true"
-                        className="my-1.5 mx-2 w-px shrink-0 border-l border-dashed"
+                        className="my-1.5 mx-1.5 w-px shrink-0 border-l border-dashed sm:mx-2"
                         style={{
                           borderColor: isActive
                             ? 'rgba(14, 42, 35, 0.28)'
                             : 'rgba(255, 248, 235, 0.3)',
                         }}
                       />
-                      <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 pr-1">
+                      <span className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 pr-1 sm:gap-1">
                         <span className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider opacity-80">
                           <span
-                            className="h-1.5 w-1.5 rounded-full"
+                            className="h-1.5 w-1.5 shrink-0 rounded-full"
                             style={{
                               backgroundColor: isActive ? '#0B7A35' : '#FECE04',
                             }}
@@ -657,7 +658,7 @@ export default function Section01InteractiveHero({
                             {isActive ? ' / Viewing' : ' / Select'}
                           </span>
                         </span>
-                        <span className="truncate font-display text-sm font-extrabold uppercase sm:text-base">
+                        <span className="font-display text-xs font-extrabold uppercase leading-tight sm:truncate sm:text-base">
                           {scene.name}
                         </span>
                       </span>

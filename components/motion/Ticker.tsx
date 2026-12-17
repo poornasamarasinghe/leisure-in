@@ -173,8 +173,17 @@ export default function Ticker({
     };
   }, [velocity, phoneVelocity, hoverModifier, enableDrag]);
 
+  const { style: boxStyle, ...restBoxProps } = boxProps;
+
   return (
-    <div ref={boxRef} {...boxProps}>
+    <div
+      ref={boxRef}
+      {...restBoxProps}
+      style={{
+        touchAction: enableDrag ? 'pan-y' : undefined,
+        ...boxStyle,
+      }}
+    >
       <ul
         ref={ulRef}
         style={{
