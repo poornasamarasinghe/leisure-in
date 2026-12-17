@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
-import CtaButton from '@/components/ui/CtaButton';
 
 export default function Footer() {
   return (
@@ -14,7 +13,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1200px] px-6 py-14 sm:px-10">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Brand summary */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="space-y-4 lg:col-span-6">
             <Image
               src="/leisure in logo.png"
               alt="Leisure In Lanka Tours"
@@ -34,7 +33,7 @@ export default function Footer() {
           </div>
 
           {/* Explore & Information links */}
-          <div className="grid grid-cols-2 gap-8 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-8 lg:col-span-6">
             <div>
               <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.18em] text-[#FECE04]">
                 Explore
@@ -88,20 +87,6 @@ export default function Footer() {
                 </li>
               </ul>
             </div>
-          </div>
-
-          {/* Closing CTA card */}
-          <div className="rounded-2xl border border-white/20 bg-white/[0.06] p-6 lg:col-span-4">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#FECE04]">
-              ✦ Your Next Chapter
-            </p>
-            <p className="mb-5 text-sm leading-relaxed text-white/90">
-              Ready to shape your Sri Lanka route? Browse ready-made packages or share
-              your travel dates for a custom plan.
-            </p>
-            <CtaButton href="/tours" tone="yellow">
-              Explore Packages
-            </CtaButton>
           </div>
         </div>
 

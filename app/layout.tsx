@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import RouteTransitionLoader from '@/components/layout/RouteTransitionLoader';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-white text-[#0E2A23]">{children}</body>
+      <body className="min-h-full flex flex-col bg-white text-[#0E2A23]">
+        {children}
+        <RouteTransitionLoader />
+      </body>
     </html>
   );
 }

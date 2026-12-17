@@ -3,6 +3,15 @@
    ========================================================================== */
 
 /* ---------- Hero entrance & scene-gallery animations ---------- */
+@keyframes lil-loading-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
 @keyframes lil-hero-letter-in {
   from {
     opacity: 0;
