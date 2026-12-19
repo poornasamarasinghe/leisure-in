@@ -28,33 +28,6 @@ const VALUES = [
   },
 ];
 
-const GUIDES = [
-  {
-    name: 'Kasun Perera',
-    role: 'Senior Chauffeur-Guide · 11 Years',
-    languages: 'English · Sinhala',
-    bio: 'Specialist in Cultural Triangle heritage sites, wildlife photography timings, and family round tours.',
-    image: '/ritigala.webp',
-    tone: 'emerald' as const,
-  },
-  {
-    name: 'Nimali Fernando',
-    role: 'Trip Planner & Concierge Lead',
-    languages: 'English · German',
-    bio: 'Designs tailor-made itineraries, coordinates boutique stays, and keeps guests updated on WhatsApp.',
-    image: '/horton plains.webp',
-    tone: 'forest' as const,
-  },
-  {
-    name: 'Roshan Silva',
-    role: 'Highland & Safari Driver-Guide · 8 Years',
-    languages: 'English · French',
-    bio: 'Knows every scenic viewpoint between Kandy, Ella, and Yala, plus the best local lunch spots.',
-    image: '/rafting.webp',
-    tone: 'ocean' as const,
-  },
-];
-
 export default function AboutPage() {
   return (
     <PageFrame>
@@ -173,54 +146,6 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Meet Your Driver-Guides */}
-        <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8">
-          <div className="text-center">
-            <SectionTag label="Meet Your Team" />
-            <h2 className="font-display mt-3 text-3xl font-extrabold uppercase text-[#0B7A35] sm:text-4xl">
-              Driver-Guides &amp; Trip Planners
-            </h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm text-[#2D5E46]">
-              Trusted local driver-guides and planners who craft safe, authentic island road trips.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {GUIDES.map((guide) => (
-              <div
-                key={guide.name}
-                style={{
-                  willChange: 'transform',
-                  opacity: '0.9',
-                  transform: 'scale(0.94)',
-                }}
-                className="lil-card-hover overflow-hidden rounded-[22px] border border-[#D4E8DA] bg-white p-4 shadow-sm"
-              >
-                <div className="h-[220px] overflow-hidden rounded-[16px]">
-                  <ImageSpace
-                    src={guide.image}
-                    label={`Team Specialty · ${guide.name}`}
-                    sizes="(max-width: 768px) 100vw, 380px"
-                    ratio="4:3 · Guide Photo"
-                    tone={guide.tone}
-                    className="h-full w-full"
-                  />
-                </div>
-                <div className="pt-4">
-                  <span className="inline-block rounded-full bg-[#EFF8F1] px-3 py-1 text-[11px] font-extrabold text-[#0B7A35]">
-                    {guide.languages}
-                  </span>
-                  <h3 className="font-display mt-2 text-lg font-extrabold text-[#0E2A23]">
-                    {guide.name}
-                  </h3>
-                  <p className="text-xs font-bold text-[#0369C4]">{guide.role}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#2D5E46]">{guide.bio}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </section>
       </main>
