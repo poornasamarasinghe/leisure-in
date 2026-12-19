@@ -236,12 +236,18 @@ export default function GalleryPage() {
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { label: 'Wildlife · Yala & Elephant Plains', src: '/yala6.webp', ratio: '4:3', tone: 'sun' as const },
+              { label: 'Wildlife · Yala & Elephant Plains', src: '/elephants-herd.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'sun' as const },
               { label: 'Culture · Dambulla Cave Temple', src: '/dambulla.webp', ratio: '4:3', tone: 'earth' as const },
               { label: 'Coast · Stilt Fishermen Dawn', src: '/men.webp', ratio: '4:3', tone: 'ocean' as const },
               { label: 'Highlands · Horton Plains Mist', src: '/horton plains.webp', ratio: '4:3', tone: 'forest' as const },
               { label: 'Adventure · Kitulgala White Water', src: '/rafting.webp', ratio: '4:3', tone: 'emerald' as const },
               { label: 'Tea Country · Nuwara Eliya Estate', src: '/nuwaraeliya2.webp', ratio: '4:3', tone: 'mist' as const },
+              { label: 'Safari · Guests & Driver-Guide Jeep', src: '/safari-guests-jeep.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'emerald' as const },
+              { label: 'Family · Sigiriya Viewpoint', src: '/family-sigiriya.webp', objectPosition: 'center 30%', ratio: '4:3', tone: 'sun' as const },
+              { label: 'Hill Rail · Scenic Train Journey', src: '/guest-train.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'forest' as const },
+              { label: 'Local Life · Fresh King Coconut Stop', src: '/king-coconut-stop.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'earth' as const },
+              { label: 'Village Hospitality · Traditional Lunch', src: '/village-lunch.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'emerald' as const },
+              { label: 'Romance · Sunset Beach Arch', src: '/honeymoon-arch.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'ocean' as const },
             ].map((slot) => (
               <div
                 key={slot.label}
@@ -250,6 +256,7 @@ export default function GalleryPage() {
                 <ImageSpace
                   src={slot.src}
                   label={slot.label}
+                  objectPosition={slot.objectPosition}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                   ratio={slot.ratio}
                   tone={slot.tone}

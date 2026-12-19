@@ -37,8 +37,8 @@ export default function AboutPage() {
           title="WE’LL SHOW YOU"
           accentWord="OUR SRI LANKA"
           subtitle="Born in Sri Lanka with a love for unhurried road trips, Leisure In Lanka Tours pairs private chauffeur-guides with thoughtful local planning."
-          imageSrc="/yala6.webp"
-          imageLabel="About Hero · Team & Elephant Landscape"
+          imageSrc="/safari-guests-jeep.webp"
+          imageLabel="About Hero · Guests & Local Driver-Guide"
           imageTone="emerald"
         />
 

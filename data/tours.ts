@@ -43,7 +43,13 @@ export type TourPackage = {
   imageLabel: string;
   imageSrc: string;
   imageTone: ImageSpaceTone;
-  gallerySpaces: { label: string; src: string; ratio: string; tone: ImageSpaceTone }[];
+  gallerySpaces: {
+    label: string;
+    src: string;
+    objectPosition?: string;
+    ratio: string;
+    tone: ImageSpaceTone;
+  }[];
   itinerary: ItineraryDay[];
 };
 
@@ -494,9 +500,9 @@ export const TOUR_PACKAGES: TourPackage[] = [
     imageSrc: '/kandy2.webp',
     imageTone: 'earth',
     gallerySpaces: [
-      { label: 'Kandy Heritage & Arts', src: '/kandy2.webp', ratio: '16:10', tone: 'earth' },
-      { label: 'Countryside Village Boats & Crafts', src: '/madu.webp', ratio: '4:3', tone: 'emerald' },
-      { label: 'Nuwara Eliya Tea Culture', src: '/nuwaraeliya.webp', ratio: '4:3', tone: 'forest' },
+      { label: 'Kandy Sacred Lotus Offerings', src: '/temple-lotus.webp', objectPosition: 'center 45%', ratio: '16:10', tone: 'earth' },
+      { label: 'Village Cooking & Local Lunch', src: '/village-lunch.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'emerald' },
+      { label: 'Roadside King Coconut Break', src: '/king-coconut-stop.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'forest' },
     ],
     itinerary: [
       {
@@ -563,13 +569,13 @@ export const TOUR_PACKAGES: TourPackage[] = [
       'Family hotel rooms & meals (customizable by hotel tier)',
     ],
     imageLabel: 'Family Tour · Elephants, Trains & Cooking',
-    imageSrc: '/yala6.webp',
+    imageSrc: '/family-pool.webp',
     imageTone: 'sun',
     gallerySpaces: [
-      { label: 'Pinnawala & Wild Elephants', src: '/yala6.webp', ratio: '16:10', tone: 'sun' },
-      { label: 'Hill-Country Scenic Train', src: '/anton-lecock-TPtaNsBOW9Q-unsplash.webp', ratio: '4:3', tone: 'forest' },
-      { label: 'Family Tea Country Views', src: '/nuwaraeliya2.webp', ratio: '4:3', tone: 'emerald' },
-      { label: 'South Coast Turtle Hatchery', src: '/bentota2.webp', ratio: '4:3', tone: 'ocean' },
+      { label: 'Family at Sigiriya Lion Rock', src: '/family-sigiriya.webp', objectPosition: 'center 35%', ratio: '16:10', tone: 'sun' },
+      { label: 'Hill-Country Scenic Train', src: '/guest-train.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'forest' },
+      { label: 'Wild Elephants at the Waterhole', src: '/elephants-herd.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'emerald' },
+      { label: 'Natural Emerald Rock Pool', src: '/family-pool.webp', objectPosition: 'center 45%', ratio: '4:3', tone: 'ocean' },
     ],
     itinerary: [
       {
@@ -640,8 +646,8 @@ export const TOUR_PACKAGES: TourPackage[] = [
     imageTone: 'ocean',
     gallerySpaces: [
       { label: 'South Coast Cabanas & Pools', src: '/bentota1.webp', ratio: '16:10', tone: 'ocean' },
-      { label: 'Tea Plantation Sunset Hills', src: '/nuwaraeliya2.webp', ratio: '4:3', tone: 'emerald' },
-      { label: 'Ella Romantic Ridges', src: '/Little Adam’s Peak.webp', ratio: '4:3', tone: 'forest' },
+      { label: 'Sunset Beach Floral Ceremony', src: '/honeymoon-arch.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'emerald' },
+      { label: 'Tea Plantation Sunset Hills', src: '/nuwaraeliya2.webp', ratio: '4:3', tone: 'forest' },
       { label: 'Quiet Southern Beaches', src: '/unawatuna.webp', ratio: '4:3', tone: 'sun' },
     ],
     itinerary: [
@@ -858,9 +864,9 @@ export const TOUR_PACKAGES: TourPackage[] = [
     imageSrc: '/leopard4.webp',
     imageTone: 'sun',
     gallerySpaces: [
-      { label: 'Yala Leopard Territory', src: '/leopard4.webp', ratio: '16:10', tone: 'sun' },
-      { label: 'Yala Dawn Safari Track', src: '/yala safari.webp', ratio: '4:3', tone: 'earth' },
-      { label: 'Minneriya & Udawalawe Herds', src: '/yala5.webp', ratio: '4:3', tone: 'emerald' },
+      { label: 'Minneriya Wild Elephant Gathering', src: '/elephants-herd.webp', objectPosition: 'center 35%', ratio: '16:10', tone: 'sun' },
+      { label: 'Lakefront Elephant Herd at Dusk', src: '/elephants-lake.webp', objectPosition: 'center 45%', ratio: '4:3', tone: 'earth' },
+      { label: 'Guests & Tracker in 4×4 Jeep', src: '/safari-guests-jeep.webp', objectPosition: 'center 35%', ratio: '4:3', tone: 'emerald' },
       { label: 'Wild Sri Lankan Leopard', src: '/leopard3.webp', ratio: '4:3', tone: 'sun' },
     ],
     itinerary: [

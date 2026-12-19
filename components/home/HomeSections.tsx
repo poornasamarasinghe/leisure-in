@@ -174,9 +174,9 @@ export default function HomeContent() {
             </p>
             <div className="mt-6 h-[210px] overflow-hidden rounded-[22px] border border-[#D4E8DA] shadow-md">
               <ImageSpace
-                src="/madu.webp"
+                src="/safari-guests-jeep.webp"
                 label="Feature Photo · Driver-Guide & Guests"
-                objectPosition="center 60%"
+                objectPosition="center 35%"
                 sizes="(max-width: 1024px) 100vw, 480px"
                 ratio="16:9 · Team Moment"
                 tone="emerald"

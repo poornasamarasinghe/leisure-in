@@ -6,6 +6,7 @@ import ImageSpace, { ImageSpaceTone } from '@/components/ui/ImageSpace';
 const STORIES: {
   slotLabel: string;
   image: string;
+  objectPosition?: string;
   tone: ImageSpaceTone;
   quote: string;
   author: string;
@@ -15,7 +16,8 @@ const STORIES: {
 }[] = [
   {
     slotLabel: 'Guest Photo · Family at Sigiriya',
-    image: '/ritigala.webp',
+    image: '/family-sigiriya.webp',
+    objectPosition: 'center 30%',
     tone: 'emerald',
     quote:
       'Having our own driver-guide meant we climbed Sigiriya early before the heat and stopped at roadside fruit stalls whenever we wished.',
@@ -26,7 +28,8 @@ const STORIES: {
   },
   {
     slotLabel: 'Guest Photo · Ella Scenic Train',
-    image: '/zip.webp',
+    image: '/guest-train.webp',
+    objectPosition: 'center 30%',
     tone: 'forest',
     quote:
       'From Kandy’s temple drums to the misty morning train into Ella, every transfer and hotel check-in felt effortless.',
@@ -37,7 +40,8 @@ const STORIES: {
   },
   {
     slotLabel: 'Guest Photo · Yala Jeep Safari',
-    image: '/leopard3.webp',
+    image: '/elephants-herd.webp',
+    objectPosition: 'center 35%',
     tone: 'sun',
     quote:
       'Our tracker spotted elephants and a leopard at dawn in Yala, and our WhatsApp concierge adjusted our beach pickup within minutes.',
@@ -47,8 +51,9 @@ const STORIES: {
     color: '#FFF8EB',
   },
   {
-    slotLabel: 'Guest Photo · Galle Fort Sunset',
-    image: '/bentota1.webp',
+    slotLabel: 'Guest Photo · Beachfront Honeymoon',
+    image: '/honeymoon-arch.webp',
+    objectPosition: 'center 32%',
     tone: 'ocean',
     quote:
       'Warm local hospitality from start to finish. Galle Fort’s cobbled lanes and quiet coastal mornings were unforgettable.',
@@ -149,6 +154,7 @@ export default function QuoteDeck() {
                 <ImageSpace
                   src={story.image}
                   label={story.slotLabel}
+                  objectPosition={story.objectPosition}
                   sizes="(max-width: 640px) 100vw, 260px"
                   ratio="3:4 · Guest Story"
                   tone={story.tone}

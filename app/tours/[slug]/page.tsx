@@ -170,6 +170,7 @@ async function TourPackageDetailContent({
                       <ImageSpace
                         src={slot.src}
                         label={slot.label}
+                        objectPosition={slot.objectPosition}
                         sizes="(max-width: 640px) 100vw, 380px"
                         ratio={slot.ratio}
                         tone={slot.tone}
