@@ -24,12 +24,18 @@ export const COUNTRY_CODE_VALUES = COUNTRY_CODES.map((c) => c.code);
 export const HOTEL_TIERS = ['Comfort 3-Star', 'Boutique 4-Star', 'Luxury 5-Star'] as const;
 
 export const CONTACT_PACKAGES = [
-  'Custom Tailor-Made Tour',
-  '5-Day Essence Tour ($350 USD)',
-  '7-Day Classic Tour ($485 USD)',
-  '9-Day Sri Lanka Highlights Programme',
-  '14-Day Grand Odyssey ($980 USD)',
-  'Yala Wildlife Trail / Day Tour',
+  'Custom Private Tour (Flexible · Custom Quote)',
+  '5-Day Sri Lanka Highlights — Most Popular ($350 USD)',
+  '7-Day Cultural Journey ($485 USD)',
+  '10 to 14 Day Complete Sri Lanka ($980 USD · 14 Days)',
+  'Southern Coast & Galle (5 Days · From $350 USD)',
+  'Spice, Culture & Local Life (4 Days · From $280 USD)',
+  'Family Adventure Tour (7–10 Days · $485 – $700 USD)',
+  'Honeymoon Paradise Tour (7–10 Days · $485 – $700 USD)',
+  'Adventure & Outdoors Tour (7 Days · From $485 USD)',
+  'Ancient Kingdoms of the North (4–5 Days · $280 – $350 USD)',
+  'Wildlife & Safari Special (5–7 Days · $350 – $485 USD)',
+  'Tea Country Deep Dive (3–5 Days · $210 – $350 USD)',
 ] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

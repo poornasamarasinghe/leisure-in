@@ -415,24 +415,29 @@ export default function Section01InteractiveHero({
                 <span className="leading-snug">Private Sri Lanka Tours · {active.tag}</span>
               </div>
 
-              <h1
-                aria-label="Sri Lanka, your way."
-                className="font-display mb-4 max-w-[820px] font-extrabold uppercase tracking-tight text-white"
-                style={{
-                  fontSize: 'clamp(34px, 6.4vw, 88px)',
-                  lineHeight: 1.02,
-                  textShadow: '0 4px 26px rgba(14, 42, 35, 0.32)',
-                }}
-              >
-                <HeadlineText text="SRI LANKA," offset={0} />
-                <span className="block text-[#FECE04]">
-                  <HeadlineText text="YOUR WAY." offset={10} />
-                </span>
-              </h1>
+              {(() => {
+                const HeroHeading = embedded ? 'h2' : 'h1';
+                return (
+                  <HeroHeading
+                    aria-label="Sri Lanka, your way."
+                    className="font-display mb-4 max-w-[820px] font-extrabold uppercase tracking-tight text-white"
+                    style={{
+                      fontSize: 'clamp(34px, 6.4vw, 88px)',
+                      lineHeight: 1.02,
+                      textShadow: '0 4px 26px rgba(14, 42, 35, 0.32)',
+                    }}
+                  >
+                    <HeadlineText text="SRI LANKA," offset={0} />
+                    <span className="block text-[#FECE04]">
+                      <HeadlineText text="YOUR WAY." offset={10} />
+                    </span>
+                  </HeroHeading>
+                );
+              })()}
 
               <p className="lil-hero-copy-in mb-6 max-w-[560px] text-base leading-relaxed text-[#FFF8EB]/90 sm:text-lg">
-                Sample hero copy: Private tours with your own local driver-guide,
-                handpicked stays, and flexible itineraries built around your dates and pace.
+                Private tours with your own local driver-guide, handpicked stays, and
+                flexible itineraries built around your dates and pace.
               </p>
 
               <div className="lil-hero-cta-in flex flex-wrap items-center gap-3">

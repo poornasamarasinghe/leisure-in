@@ -8,7 +8,7 @@ import CtaButton from '@/components/ui/CtaButton';
 export const metadata: Metadata = {
   title: 'Tours & Packages',
   description:
-    'Browse sample private Sri Lanka tour packages: cultural round tours, wildlife safaris, tea country rail trips, coastal retreats, and day tours.',
+    'Browse private Sri Lanka tour packages: cultural round tours, wildlife safaris, tea country rail trips, coastal retreats, and bespoke journeys.',
 };
 
 export default function ToursPage() {
@@ -19,7 +19,7 @@ export default function ToursPage() {
           eyebrow="All Tour Packages"
           title="CURATED SRI LANKA"
           accentWord="PACKAGES"
-          subtitle="Sample tours page copy: Every package below is a starting blueprint—complete with private driver-guide, flexible pace, and curated Sri Lanka itineraries."
+          subtitle="Every package below is a starting blueprint—complete with private driver-guide, flexible pace, and curated Sri Lanka itineraries."
           imageSrc="/prelanding.webp"
           imageLabel="Tours Hero · Scenic Sri Lanka Route"
           imageTone="emerald"
@@ -38,7 +38,7 @@ export default function ToursPage() {
                 Want to combine destinations or adjust days?
               </h2>
               <p className="mt-1.5 text-sm text-[#FFF8EB]/80">
-                Sample text: Tell us your arrival dates and travel style—our team will
+                Tell us your arrival dates and travel style—our team will
                 build a personalised Sri Lanka route.
               </p>
             </div>

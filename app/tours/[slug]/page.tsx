@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import React from 'react';
+import React, { Suspense } from 'react';
 import PageFrame from '@/components/layout/PageFrame';
 import LetterReveal from '@/components/motion/LetterReveal';
 import SectionTag from '@/components/ui/SectionTag';
 import ImageSpace from '@/components/ui/ImageSpace';
+import LogoLoadingScreen from '@/components/ui/LogoLoadingScreen';
 import TourCard from '@/components/tours/TourCard';
 import TourItineraryAccordion from '@/components/tours/TourItineraryAccordion';
 import TourEnquiryBox from '@/components/tours/TourEnquiryBox';
@@ -28,7 +29,19 @@ export async function generateMetadata({
   };
 }
 
-export default async function TourPackageDetailPage({
+export default function TourPackageDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<LogoLoadingScreen />}>
+      <TourPackageDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function TourPackageDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -143,10 +156,10 @@ export default async function TourPackageDetailPage({
                 </div>
               </div>
 
-              {/* Photo Gallery Spaces */}
+              {/* Photo Gallery */}
               <div className="space-y-4">
                 <h2 className="font-display text-2xl font-extrabold uppercase text-[#0E2A23]">
-                  Tour Gallery Spaces
+                  Journey Highlights Gallery
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {tour.gallerySpaces.map((slot) => (
@@ -183,13 +196,32 @@ export default async function TourPackageDetailPage({
                   </ul>
                 </div>
 
-                <div className="h-[220px] overflow-hidden rounded-[22px] border border-[#D4E8DA] sm:h-[260px]">
-                  <ImageSpace
-                    label="Route Map Space · Sri Lanka Pin Trail"
-                    ratio="4:3 · Interactive Map Slot"
-                    tone="mist"
-                    className="h-full w-full"
-                  />
+                <div className="flex flex-col justify-between rounded-[22px] bg-[#0E2A23] p-6 text-white shadow-sm">
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FECE04]">
+                      Private Route Trail
+                    </span>
+                    <h2 className="font-display mt-1 text-xl font-extrabold uppercase">
+                      Stops Along This Journey
+                    </h2>
+                    <p className="mt-2 text-xs leading-relaxed text-[#FFF8EB]/80">
+                      {tour.region}
+                    </p>
+                  </div>
+
+                  <ol className="mt-4 flex flex-wrap gap-2">
+                    {tour.destinations.map((dest, idx) => (
+                      <li
+                        key={dest}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-[#FFF8EB]"
+                      >
+                        <span className="text-[10px] font-extrabold text-[#FECE04]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span>{dest}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </div>
 

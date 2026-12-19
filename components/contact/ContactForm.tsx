@@ -139,13 +139,13 @@ export default function ContactForm() {
     return (
       <div className="rounded-[24px] border border-[#0B7A35]/30 bg-[#EFF8F1] p-8 text-center">
         <span className="inline-block rounded-full bg-[#FECE04] px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0E2A23]">
-          Sample Confirmation
+          Enquiry Received
         </span>
         <h3 className="font-display mt-4 text-2xl font-extrabold text-[#0E2A23]">
           Thank you, {safeFields.name.trim()}! Your trip enquiry is ready.
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#2D5E46]">
-          Preview submitted for <strong>{safeFields.packageName}</strong> ({safeFields.guests}{' '}
+          Enquiry prepared for <strong>{safeFields.packageName}</strong> ({safeFields.guests}{' '}
           travellers
           {safeFields.dates ? ` · ${formatDateRange(safeFields.dates)}` : ''}) with Email{' '}
           <strong>{safeFields.email.trim()}</strong> and WhatsApp{' '}
@@ -159,7 +159,7 @@ export default function ContactForm() {
           onClick={resetForm}
           className="mt-6 rounded-full bg-[#0B7A35] px-6 py-2.5 text-sm font-extrabold text-white"
         >
-          Reset Sample Form
+          Send Another Enquiry
         </button>
       </div>
     );

@@ -8,11 +8,11 @@ import {
 } from '@/data/tours';
 import TourCard from './TourCard';
 
-type DurationFilter = 'all' | '5' | '7' | '9' | '14';
+type DurationFilter = 'all' | '5' | '7' | '14' | 'custom';
 
 /**
  * ToursExplorer — interactive search, category pills, duration presets,
- * and destination filters modeled on Travel-Sample's Section03TourSearchAndResults.
+ * and destination filters for all curated Sri Lanka packages.
  */
 export default function ToursExplorer() {
   const [search, setSearch] = useState('');
@@ -25,7 +25,11 @@ export default function ToursExplorer() {
     return TOUR_PACKAGES.filter((tour) => {
       const catMatch = category === 'All Tours' || tour.category === category;
       const durMatch =
-        durationFilter === 'all' || String(tour.daysCount) === durationFilter;
+        durationFilter === 'all' ||
+        (durationFilter === 'custom' && tour.daysCount === 0) ||
+        (durationFilter === '5' && tour.maxDays > 0 && tour.minDays <= 5 && tour.maxDays >= 5) ||
+        (durationFilter === '7' && tour.maxDays > 0 && tour.minDays <= 7 && tour.maxDays >= 7) ||
+        (durationFilter === '14' && tour.maxDays >= 14);
       const destMatch =
         destination === 'All' ||
         tour.destinations.some((d) => d.toLowerCase() === destination.toLowerCase());
@@ -51,10 +55,10 @@ export default function ToursExplorer() {
       {/* Package Price Highlights Bar */}
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: '5-Day Package', price: '$350 USD', value: '5' as const, note: 'Customizable route' },
-          { label: '7-Day Package', price: '$485 USD', value: '7' as const, note: 'Culture + Hills + Yala' },
-          { label: '9-Day Programme', price: 'PDF Itinerary', value: '9' as const, note: 'Colombo → Weligama' },
-          { label: '14-Day Package', price: '$980 USD', value: '14' as const, note: 'Full-island customizable' },
+          { label: '5 Days', price: '$350 USD', value: '5' as const, note: 'Highlights & Coastal routes' },
+          { label: '7 Days', price: '$485 USD', value: '7' as const, note: 'Cultural & Adventure tours' },
+          { label: '14 Days', price: '$980 USD', value: '14' as const, note: 'Complete Sri Lanka loop' },
+          { label: 'Customize', price: 'Custom Quote', value: 'custom' as const, note: 'Tailored to your interests' },
         ].map((tier) => {
           const active = durationFilter === tier.value;
           return (
@@ -119,7 +123,7 @@ export default function ToursExplorer() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search Sigiriya, Ella, Weligama..."
+              placeholder="Search Sigiriya, Ella, Mirissa..."
               className="w-full rounded-full border border-[#D4E8DA] bg-white px-4 py-2.5 text-sm font-medium text-[#0E2A23] placeholder:text-[#2D5E46]/60 focus:border-[#0B7A35] focus:outline-none"
             />
           </div>

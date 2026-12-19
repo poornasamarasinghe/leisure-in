@@ -16,40 +16,40 @@ export const metadata: Metadata = {
 const VALUES = [
   {
     title: 'Warm Local Hospitality',
-    desc: 'Sample value text: We welcome guests like visiting friends—introducing family-run kitchens, quiet viewpoints, and real island stories.',
+    desc: 'We welcome guests like visiting friends—introducing family-run kitchens, quiet viewpoints, and real island stories.',
   },
   {
     title: 'Unhurried Private Pace',
-    desc: 'Sample value text: Every route leaves room to linger at a temple courtyard, pause for street-side tea, or change plans when the weather shifts.',
+    desc: 'Every route leaves room to linger at a temple courtyard, pause for street-side tea, or adapt plans when the weather shifts.',
   },
   {
     title: 'Transparent & Safe',
-    desc: 'Sample value text: Licensed tourist vehicles, clear upfront package quotes, and attentive 24/7 WhatsApp support from arrival to departure.',
+    desc: 'Licensed tourist vehicles, clear upfront package quotes, and attentive 24/7 WhatsApp support from arrival to departure.',
   },
 ];
 
 const GUIDES = [
   {
-    name: 'Kasun Perera (Sample)',
+    name: 'Kasun Perera',
     role: 'Senior Chauffeur-Guide · 11 Years',
     languages: 'English · Sinhala',
-    bio: 'Sample bio: Specialist in Cultural Triangle heritage sites, wildlife photography timings, and family round tours.',
+    bio: 'Specialist in Cultural Triangle heritage sites, wildlife photography timings, and family round tours.',
     image: '/ritigala.webp',
     tone: 'emerald' as const,
   },
   {
-    name: 'Nimali Fernando (Sample)',
+    name: 'Nimali Fernando',
     role: 'Trip Planner & Concierge Lead',
     languages: 'English · German',
-    bio: 'Sample bio: Designs tailor-made itineraries, coordinates boutique stays, and keeps guests updated on WhatsApp.',
+    bio: 'Designs tailor-made itineraries, coordinates boutique stays, and keeps guests updated on WhatsApp.',
     image: '/horton plains.webp',
     tone: 'forest' as const,
   },
   {
-    name: 'Roshan Silva (Sample)',
+    name: 'Roshan Silva',
     role: 'Highland & Safari Driver-Guide · 8 Years',
     languages: 'English · French',
-    bio: 'Sample bio: Knows every scenic viewpoint between Kandy, Ella, and Yala, plus the best local lunch spots.',
+    bio: 'Knows every scenic viewpoint between Kandy, Ella, and Yala, plus the best local lunch spots.',
     image: '/rafting.webp',
     tone: 'ocean' as const,
   },
@@ -63,7 +63,7 @@ export default function AboutPage() {
           eyebrow="Our Story"
           title="WE’LL SHOW YOU"
           accentWord="OUR SRI LANKA"
-          subtitle="Sample About Us copy: Born in Sri Lanka with a love for unhurried road trips, Leisure In Lanka Tours pairs private chauffeur-guides with thoughtful local planning."
+          subtitle="Born in Sri Lanka with a love for unhurried road trips, Leisure In Lanka Tours pairs private chauffeur-guides with thoughtful local planning."
           imageSrc="/yala6.webp"
           imageLabel="About Hero · Team & Elephant Landscape"
           imageTone="emerald"
@@ -81,12 +81,12 @@ export default function AboutPage() {
                 </span>
               </h2>
               <p className="text-base leading-relaxed text-[#2D5E46]">
-                Sample story paragraph: Sri Lanka is compact on the map yet wonderfully
+                Sri Lanka is compact on the map yet wonderfully
                 diverse—ancient stone cities in the morning, misty tea hills by
                 afternoon, and wild elephant plains or golden beaches the next day.
               </p>
               <p className="text-base leading-relaxed text-[#2D5E46]">
-                Sample story paragraph: Instead of rigid group buses, we pair you with a
+                Instead of rigid group buses, we pair you with a
                 dedicated driver-guide and an itinerary built around your interests, so
                 every day feels relaxed, safe, and personal.
               </p>
@@ -184,7 +184,7 @@ export default function AboutPage() {
               Driver-Guides &amp; Trip Planners
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-sm text-[#2D5E46]">
-              Sample team cards with portrait image spaces ready for real team photos.
+              Trusted local driver-guides and planners who craft safe, authentic island road trips.
             </p>
           </div>
 

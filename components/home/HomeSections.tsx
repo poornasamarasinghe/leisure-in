@@ -14,12 +14,12 @@ import TourCard from '@/components/tours/TourCard';
 import { TOUR_PACKAGES } from '@/data/tours';
 
 const TRAVEL_STYLES: { title: string; image: string; objectPosition?: string; tone: ImageSpaceTone; slotLabel: string }[] = [
-  { title: 'Culture', image: '/dambulla.webp', tone: 'earth', slotLabel: 'Style 01 · Heritage Temples' },
-  { title: 'Wildlife', image: '/yala6.webp', objectPosition: 'center 62%', tone: 'sun', slotLabel: 'Style 02 · Safari Elephants' },
-  { title: 'Tea Country', image: '/anton-lecock-TPtaNsBOW9Q-unsplash.webp', objectPosition: 'center 65%', tone: 'forest', slotLabel: 'Style 03 · Ella Highlands' },
-  { title: 'Beach & Coast', image: '/unawatuna.webp', tone: 'ocean', slotLabel: 'Style 04 · Southern Bays' },
-  { title: 'Honeymoon', image: '/bentota1.webp', tone: 'emerald', slotLabel: 'Style 05 · Romantic Villas' },
-  { title: 'Day Tours', image: '/colombocity.webp', tone: 'mist', slotLabel: 'Style 06 · Guided Day Trips' },
+  { title: 'Culture', image: '/dambulla.webp', tone: 'earth', slotLabel: 'Style 01 · Ancient Kingdoms' },
+  { title: 'Wildlife', image: '/yala6.webp', objectPosition: 'center 62%', tone: 'sun', slotLabel: 'Style 02 · Safari Special' },
+  { title: 'Tea Country', image: '/anton-lecock-TPtaNsBOW9Q-unsplash.webp', objectPosition: 'center 65%', tone: 'forest', slotLabel: 'Style 03 · Tea Highlands' },
+  { title: 'Coast & Beach', image: '/unawatuna.webp', tone: 'ocean', slotLabel: 'Style 04 · Southern Coast & Galle' },
+  { title: 'Adventure', image: '/rafting.webp', tone: 'emerald', slotLabel: 'Style 05 · Outdoors & Trails' },
+  { title: 'Honeymoon', image: '/bentota1.webp', tone: 'mist', slotLabel: 'Style 06 · Honeymoon Paradise' },
 ];
 
 const PROMISES = [
@@ -27,21 +27,21 @@ const PROMISES = [
     title: 'Private Car & Licensed Driver-Guide',
     summary: 'Travel at your own pace with a local Sri Lankan host who knows every scenic shortcut.',
     detail:
-      'Sample detail: No crowded bus timetables—pause for photos, fresh king coconut stops, or hidden viewpoints whenever you wish.',
+      'No crowded bus timetables—pause for photos, fresh king coconut stops, or hidden viewpoints whenever you wish.',
     accent: '#0B7A35',
   },
   {
     title: 'Tailor-Made Around Your Dates',
     summary: 'Adjust hotel tiers, travel tempo, and regional stops before or during your trip.',
     detail:
-      'Sample detail: Travelling with kids, seniors, or on honeymoon? We balance driving hours with unhurried stays.',
+      'Travelling with kids, seniors, or on honeymoon? We balance driving hours with unhurried stays.',
     accent: '#0369C4',
   },
   {
     title: '24/7 WhatsApp Local Support',
     summary: 'Direct message access to our Colombo planning team from airport pickup to departure.',
     detail:
-      'Sample detail: Instant help with train seats, restaurant recommendations, or spontaneous itinerary tweaks.',
+      'Instant help with train seats, restaurant recommendations, or spontaneous itinerary tweaks.',
     accent: '#D0141B',
   },
 ];
@@ -51,7 +51,7 @@ const DESTINATIONS: { name: string; tag: string; image: string; objectPosition?:
   { name: 'Kandy & Dambulla', tag: 'Sacred Tooth Temple & Cave Murals', image: '/kandy2.webp', tone: 'earth' },
   { name: 'Nuwara Eliya & Ella', tag: 'Tea Estates, Nanu Oya Train & Nine Arch', image: '/Little Adam’s Peak.webp', tone: 'forest' },
   { name: 'Yala National Park', tag: 'Dawn 4×4 Leopard & Elephant Safaris', image: '/leopard4.webp', tone: 'sun' },
-  { name: 'Weligama & Galle Fort', tag: 'Southern Palm Bays & Dutch Ramparts', image: '/men.webp', objectPosition: '58% 55%', tone: 'ocean' },
+  { name: 'Mirissa & Galle Fort', tag: 'Whale Watching, Turtle Beaches & Dutch Fort', image: '/men.webp', objectPosition: '58% 55%', tone: 'ocean' },
 ];
 
 export default function HomeContent() {
@@ -66,7 +66,7 @@ export default function HomeContent() {
       <section className="mx-auto -mt-5 relative z-20 max-w-[1140px] px-4 sm:px-8">
         <div className="grid gap-3 rounded-[20px] border border-[#D4E8DA] bg-white p-4 shadow-lg sm:grid-cols-3 sm:p-5">
           {[
-            { badge: '★ 5.0 Guest Reviews (Sample)', sub: 'Verified private round tours across Sri Lanka' },
+            { badge: '★ 5.0 Guest Rated', sub: 'Verified private round tours across Sri Lanka' },
             { badge: 'Private Driver-Guides', sub: 'Licensed, English-speaking local hosts' },
             { badge: '24/7 WhatsApp Care', sub: 'Fast custom quotes & live on-trip support' },
           ].map((item) => (
@@ -98,8 +98,8 @@ export default function HomeContent() {
             className="mx-auto mt-3 max-w-xl text-base text-[#2D5E46]"
             style={{ willChange: 'transform', opacity: '0', transform: 'translateY(20px)' }}
           >
-            Sample copy: Browse Sri Lanka by mood—ancient heritage, misty highlands,
-            wildlife parks, or calm southern beaches.
+            Browse Sri Lanka by mood—ancient heritage, misty highlands, wildlife parks,
+            or calm southern beaches.
           </p>
         </div>
 
@@ -169,8 +169,8 @@ export default function HomeContent() {
               className="mt-4 text-base leading-relaxed text-[#2D5E46]"
               style={{ willChange: 'transform', opacity: '0', transform: 'translateY(20px)' }}
             >
-              Sample copy: Tap each directional signpost to preview how our private
-              driver-guides and planning team look after your trip.
+              Tap each directional signpost to see how our private driver-guides and
+              planning team look after every stage of your trip.
             </p>
             <div className="mt-6 h-[210px] overflow-hidden rounded-[22px] border border-[#D4E8DA] shadow-md">
               <ImageSpace
@@ -201,7 +201,7 @@ export default function HomeContent() {
       </section>
 
       {/* 05 — Popular Tour Packages */}
-      <section className="mx-auto max-w-[1200px] px-6 py-16 sm:px-10 sm:py-20">
+      <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
             <SectionTag label="Featured Packages" />
@@ -212,11 +212,11 @@ export default function HomeContent() {
               </span>
             </h2>
             <p className="mt-2 text-sm font-semibold text-[#2D5E46]">
-              5 Days ($350 USD) · 7 Days ($485 USD) · 9-Day Highlights · 14 Days ($980 USD) — all packages can be customized.
+              5 Days ($350 USD) · 7 Days ($485 USD) · 14 Days ($980 USD) &amp; Custom itineraries — all packages can be customized.
             </p>
           </div>
           <CtaButton href="/tours" tone="yellow">
-            View All Packages
+            View All 12 Packages
           </CtaButton>
         </div>
 
@@ -250,9 +250,8 @@ export default function HomeContent() {
               </span>
             </h2>
             <p className="text-base leading-relaxed text-[#2D5E46]">
-              Sample copy: Share your arrival dates, preferred pace, and favourite
-              stops. We map a seamless route and send a transparent package quote within
-              24 hours.
+              Share your arrival dates, preferred pace, and favourite stops. We map a
+              seamless route and send a transparent package quote within 24 hours.
             </p>
 
             <div className="grid gap-3 pt-2 sm:grid-cols-3">
@@ -347,7 +346,7 @@ export default function HomeContent() {
               </span>
             </h2>
             <p className="mx-auto mt-2 max-w-lg text-sm text-[#2D5E46]">
-              Drag the top card left or right, or use the buttons to flip through sample guest stories.
+              Drag the top card left or right, or use the buttons to flip through guest stories.
             </p>
           </div>
           <QuoteDeck />
@@ -378,15 +377,15 @@ export default function HomeContent() {
               <span className="text-[#FECE04]">OUR SRI LANKA?</span>
             </h2>
             <p className="text-base leading-relaxed text-[#FFF8EB]/90">
-              Sample closing text: Browse our curated tour packages, inspect the
-              interactive hero &amp; gallery spaces, or message our local planners directly.
+              Browse our curated tour packages, explore the Sri Lanka travel gallery, or
+              message our local planners directly for a custom quote.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <CtaButton href="/contact" tone="yellow">
                 Plan My Trip
               </CtaButton>
               <CtaButton href="/gallery" tone="outline">
-                Open Gallery Showcase
+                Open Travel Gallery
               </CtaButton>
             </div>
           </div>

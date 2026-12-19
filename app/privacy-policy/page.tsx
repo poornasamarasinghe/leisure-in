@@ -7,13 +7,13 @@ import CtaButton from '@/components/ui/CtaButton';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'Sample Privacy Policy for Leisure In Lanka Tours explaining how enquiry and booking information is handled.',
+    'Privacy Policy for Leisure In Lanka Tours explaining how enquiry and booking information is handled.',
 };
 
 const POLICY_SECTIONS = [
   {
-    title: '1. Information We Collect (Sample)',
-    body: 'When you submit a tour enquiry, contact form, or WhatsApp message, we collect only the details needed to plan your Sri Lanka itinerary—such as your name, email address or phone number, travel dates, group size, and hotel or dietary preferences.',
+    title: '1. Information We Collect',
+    body: 'When you submit a tour enquiry, contact form, or WhatsApp message, we collect only the details needed to plan your Sri Lanka itinerary—such as your name, email address or WhatsApp number, travel dates, group size, and hotel or dietary preferences.',
   },
   {
     title: '2. How We Use Your Details',
@@ -25,11 +25,11 @@ const POLICY_SECTIONS = [
   },
   {
     title: '4. Cookies & Website Analytics',
-    body: 'Sample policy clause: This wireframe preview stores zero tracking cookies. In production, essential cookies and privacy-friendly analytics may be used to understand popular tour routes and improve site speed.',
+    body: 'We keep website tracking minimal, using only essential site preferences and privacy-respecting performance telemetry to understand popular routes and improve your browsing experience.',
   },
   {
     title: '5. Data Retention & Your Rights',
-    body: 'You may request access to, correction of, or deletion of your enquiry records at any time by contacting our privacy coordinator via our Contact page or sample email.',
+    body: 'You may request access to, correction of, or deletion of your enquiry records at any time by contacting our team via the Contact page or email.',
   },
 ];
 
@@ -41,13 +41,13 @@ export default function PrivacyPolicyPage() {
           eyebrow="Legal & Trust"
           title="PRIVACY"
           accentWord="POLICY"
-          subtitle="Sample Privacy Policy text for Leisure In Lanka Tours. Replace with your final legal wording before launch."
+          subtitle="How Leisure In Lanka Tours collects, protects, and uses your travel enquiry details."
         />
 
         <section className="mx-auto max-w-[900px] px-5 py-10 sm:px-8">
           <div className="rounded-[24px] border border-[#D4E8DA] bg-white p-6 shadow-sm sm:p-10">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0B7A35]">
-              Last updated · December 2026 (Sample Draft)
+              Last updated · December 2026
             </p>
 
             <div className="mt-6 space-y-8">

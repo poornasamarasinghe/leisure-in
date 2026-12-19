@@ -19,7 +19,7 @@ export default function FaqsPage() {
           eyebrow="Helpful Answers"
           title="FREQUENTLY ASKED"
           accentWord="QUESTIONS"
-          subtitle="Sample FAQs: Quick answers on planning your Sri Lanka tour, private driver-guides, seasons, packing, and bookings."
+          subtitle="Quick answers on planning your Sri Lanka tour, private driver-guides, seasons, packing, and bookings."
           imageSrc="/anton-lecock-TPtaNsBOW9Q-unsplash.webp"
           imageLabel="FAQs Header · Scenic Train & Island Map"
           imageTone="forest"
@@ -37,7 +37,7 @@ export default function FaqsPage() {
                 Chat with our local planners
               </h2>
               <p className="mt-1 text-sm text-[#FFF8EB]/80">
-                Sample text: We are happy to clarify routes, child-friendly stays, or
+                We are happy to clarify routes, child-friendly stays, or
                 airport transfer timings.
               </p>
             </div>

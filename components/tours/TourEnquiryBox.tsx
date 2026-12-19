@@ -119,27 +119,27 @@ export default function TourEnquiryBox({
           {priceFrom}
         </p>
         <p className="text-xs text-[#FFF8EB]/75">
-          Sample indicative rate · customised to your dates &amp; hotel tier
+          Indicative starting rate · customised to your dates &amp; hotel tier
         </p>
       </div>
 
       {submitted ? (
         <div className="mt-5 space-y-3 rounded-2xl border border-[#FECE04]/40 bg-white/10 p-4 text-sm">
           <p className="font-display font-extrabold text-[#FECE04]">
-            Sample Enquiry Received!
+            Enquiry Received!
           </p>
           <p className="text-xs leading-relaxed text-[#FFF8EB]/90">
-            Thank you, <strong>{safeFields.name.trim()}</strong>. This is a static wireframe
-            preview for <strong>{tourTitle}</strong> ({formatDateRange(safeFields.dates)} ·{' '}
-            {safeFields.travellers} travellers · {safeFields.hotelTier}). In production, this
-            sends directly to your WhatsApp &amp; booking inbox.
+            Thank you, <strong>{safeFields.name.trim()}</strong>. Your enquiry summary for{' '}
+            <strong>{tourTitle}</strong> ({formatDateRange(safeFields.dates)} ·{' '}
+            {safeFields.travellers} travellers · {safeFields.hotelTier}) has been prepared
+            for our Colombo planning team.
           </p>
           <button
             type="button"
             onClick={resetForm}
             className="rounded-full bg-[#FECE04] px-4 py-2 text-xs font-extrabold text-[#0E2A23]"
           >
-            Send Another Sample Enquiry
+            Send Another Enquiry
           </button>
         </div>
       ) : (
@@ -320,7 +320,7 @@ export default function TourEnquiryBox({
             Enquire Now
           </button>
           <p className="text-center text-xs text-[#FFF8EB]/70">
-            or chat directly via WhatsApp (sample link)
+            Or reach our planners directly via the Contact page
           </p>
         </form>
       )}

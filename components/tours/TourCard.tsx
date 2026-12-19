@@ -23,7 +23,7 @@ export default function TourCard({ tour }: { tour: TourPackage }) {
         href={`/tours/${tour.slug}`}
         className="lil-card-hover group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#D4E8DA] bg-white p-3 shadow-[0_2px_5px_rgba(14,42,35,0.05),0_14px_30px_-8px_rgba(14,42,35,0.14)] no-underline"
       >
-        {/* Photo slot with Travel-Sample legibility gradient & corner pills */}
+        {/* Photo slot with legibility gradient & corner pills */}
         <div className="relative h-[230px] w-full overflow-hidden rounded-[16px]">
           <ImageSpace
             src={tour.imageSrc}
@@ -35,8 +35,13 @@ export default function TourCard({ tour }: { tour: TourPackage }) {
             badgePosition="top-right"
             className="h-full w-full"
           />
-          <div className="absolute top-3 left-3 z-20 flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-[#FECE04] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#0E2A23] shadow-sm">
+          <div className="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center gap-1.5">
+            {tour.popular && (
+              <span className="rounded-full bg-[#0B7A35] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
+                Most Popular
+              </span>
+            )}
+            <span className="rounded-full bg-[#FECE04] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0E2A23] shadow-sm">
               {tour.category}
             </span>
             {tour.customizable && (
@@ -49,16 +54,17 @@ export default function TourCard({ tour }: { tour: TourPackage }) {
             <p className="truncate text-xs font-bold uppercase tracking-wider text-[#FECE04]">
               {tour.region}
             </p>
-            <h3 className="font-display mt-0.5 text-xl font-extrabold leading-tight text-white">
+            <h3 className="font-display mt-0.5 line-clamp-2 text-xl font-extrabold leading-tight text-white">
               {tour.title}
             </h3>
           </div>
         </div>
 
         {/* Essential package details */}
-        <div className="flex flex-1 flex-col justify-between gap-4 p-3 pt-4">
-          <div className="space-y-3">
-            <p className="text-sm leading-relaxed text-[#2D5E46]">{tour.subtitle}</p>
+        <div className="flex flex-1 flex-col gap-4 p-2.5 pt-3.5 sm:p-3 sm:pt-4">
+          <p className="flex-1 text-sm leading-relaxed text-[#2D5E46]">{tour.subtitle}</p>
+
+          <div className="mt-auto space-y-3">
             <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#EFF8F1] p-3 text-xs font-bold text-[#0E2A23]">
               <div>
                 <span className="block text-[10px] uppercase tracking-wider text-[#0B7A35]">
@@ -73,20 +79,20 @@ export default function TourCard({ tour }: { tour: TourPackage }) {
                 {tour.customizable ? '100% Customizable' : tour.groupSize}
               </div>
             </div>
-          </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D4E8DA] pt-3">
-            <div>
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2D5E46]">
-                Package Price
-              </span>
-              <span className="font-display text-base font-extrabold text-[#0B7A35]">
-                {tour.priceFrom}
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#D4E8DA] pt-3">
+              <div className="min-w-0">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2D5E46]">
+                  Package Price
+                </span>
+                <span className="font-display whitespace-nowrap text-sm font-extrabold text-[#0B7A35] sm:text-[15px]">
+                  {tour.priceFrom}
+                </span>
+              </div>
+              <CtaButton as="span" tone="green" className="shrink-0 !gap-1.5 !pl-3.5 text-xs sm:text-[13px]">
+                View Package
+              </CtaButton>
             </div>
-            <CtaButton as="span" tone="green">
-              View Package
-            </CtaButton>
           </div>
         </div>
       </Link>

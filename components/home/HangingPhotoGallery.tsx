@@ -85,8 +85,8 @@ export default function HangingPhotoGallery() {
           className="mx-auto mt-3 max-w-xl text-base text-[#2D5E46]"
           style={{ willChange: 'transform', opacity: '0', transform: 'translateY(24px)' }}
         >
-          Sample gallery strip: drag or hover the hanging postcard spaces below—each
-          slot sways gently on its clothespin and pauses automatically off-screen.
+          Drag or hover the hanging postcards below—snapshots captured across Sri
+          Lanka’s hill country, heritage forts, and wildlife parks.
         </p>
       </div>
 

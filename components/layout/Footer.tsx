@@ -22,12 +22,12 @@ export default function Footer() {
               className="h-12 w-auto object-contain"
             />
             <p className="max-w-sm text-sm leading-relaxed text-[#FFF8EB]/80">
-              Sample brand copy: Warm, locally guided private round tours, safaris,
-              hill-country train rides, and coastal escapes crafted around your pace.
+              Warm, locally guided private round tours, safaris, hill-country train rides,
+              and coastal escapes crafted around your pace.
             </p>
             <div className="space-y-1 text-xs text-[#FFF8EB]/75">
-              <p>Sample WhatsApp: +94 77 000 0000</p>
-              <p>Sample Email: hello@leisureinlankatours.example</p>
+              <p>WhatsApp: +94 77 000 0000</p>
+              <p>Email: hello@leisureinlankatours.com</p>
               <p>Colombo · Sri Lanka</p>
             </div>
           </div>
@@ -47,11 +47,6 @@ export default function Footer() {
                 <li>
                   <Link href="/tours" className="text-[#FFF8EB]/90 transition-colors hover:text-[#FECE04]">
                     All Tour Packages
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/gallery" className="text-[#FFF8EB]/90 transition-colors hover:text-[#FECE04]">
-                    Hero &amp; Photo Gallery
                   </Link>
                 </li>
                 <li>

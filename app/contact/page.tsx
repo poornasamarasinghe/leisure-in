@@ -21,7 +21,7 @@ export default function ContactPage() {
           eyebrow="Plan My Trip"
           title="LET’S SHAPE YOUR"
           accentWord="SRI LANKA TRIP"
-          subtitle="Sample Contact Us page: Share your travel dates, group size, and favourite regions. Our Colombo planners respond within 24 hours with a tailored route."
+          subtitle="Share your travel dates, group size, and favourite regions. Our Colombo planners respond within 24 hours with a tailored route."
           imageSrc="/bentota1.webp"
           imageLabel="Contact Hero · Friendly Local Concierge"
           imageTone="ocean"
@@ -46,17 +46,17 @@ export default function ContactPage() {
               <div className="space-y-3">
                 {[
                   {
-                    label: 'WhatsApp (24/7 Sample)',
+                    label: 'WhatsApp · 24/7 Support',
                     value: '+94 77 000 0000',
                     note: 'Fastest for quick itinerary ideas & live flight arrival updates',
                   },
                   {
-                    label: 'Email (Sample)',
-                    value: 'hello@leisureinlankatours.example',
+                    label: 'Email',
+                    value: 'hello@leisureinlankatours.com',
                     note: 'Ideal for full multi-day round-tour quotes & hotel lists',
                   },
                   {
-                    label: 'Colombo Office (Sample)',
+                    label: 'Colombo Office',
                     value: 'No. 123 Galle Road, Colombo 03, Sri Lanka',
                     note: 'Mon–Sun · 08:00 – 20:00 IST (UTC+5:30)',
                   },
