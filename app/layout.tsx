@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import RouteTransitionLoader from '@/components/layout/RouteTransitionLoader';
 import './globals.css';
 
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-white text-[#0E2A23]">
         {children}
+        <LanguageSwitcher />
         <RouteTransitionLoader />
       </body>
     </html>

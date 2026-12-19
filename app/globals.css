@@ -37,3 +37,25 @@ body {
     linear-gradient(to bottom, rgba(14, 42, 35, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
 }
+
+/* Hide default Google Translate top bar, floating tooltips & text highlight box */
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.skiptranslate > iframe,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}

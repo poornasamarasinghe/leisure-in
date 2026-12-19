@@ -9,7 +9,7 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 function HeadlineWord({ word, start }: { word: string; start: number }) {
   return (
-    <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+    <span className="notranslate" translate="no" style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
       {Array.from(word).map((char, i) => (
         <span
           key={i}

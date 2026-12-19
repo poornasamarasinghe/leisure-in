@@ -25,7 +25,7 @@ export default function LetterReveal({ text, variant = 'pop' }: LetterRevealProp
       {words.map((word, wi) => (
         <Fragment key={wi}>
           {wi > 0 ? ' ' : null}
-          <span style={{ whiteSpace: 'nowrap', display: 'inline-block' }}>
+          <span className="notranslate" translate="no" style={{ whiteSpace: 'nowrap', display: 'inline-block' }}>
             {[...word].map((ch, ci) => (
               <span
                 key={ci}
