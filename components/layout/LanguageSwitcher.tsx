@@ -1,129 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-
-type LanguageOption = {
-  code: string;
-  short: string;
-  label: string;
-  flag: React.ReactNode;
-};
-
-function CountryFlag({ code }: { code: string }) {
-  switch (code) {
-    case 'en':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="24" height="16" fill="#012169" />
-          <path d="M0 0l24 16M24 0L0 16" stroke="#FFFFFF" strokeWidth="3.2" />
-          <path d="M0 0l24 16M24 0L0 16" stroke="#C8102E" strokeWidth="1.4" />
-          <path d="M12 0v16M0 8h24" stroke="#FFFFFF" strokeWidth="4.8" />
-          <path d="M12 0v16M0 8h24" stroke="#C8102E" strokeWidth="2.8" />
-        </svg>
-      );
-    case 'de':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="24" height="5.33" y="0" fill="#111111" />
-          <rect width="24" height="5.34" y="5.33" fill="#DD0000" />
-          <rect width="24" height="5.33" y="10.67" fill="#FFCE00" />
-        </svg>
-      );
-    case 'fr':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="8" height="16" x="0" fill="#002395" />
-          <rect width="8" height="16" x="8" fill="#FFFFFF" />
-          <rect width="8" height="16" x="16" fill="#ED2939" />
-        </svg>
-      );
-    case 'es':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="24" height="16" fill="#AA151B" />
-          <rect width="24" height="8" y="4" fill="#F1BF00" />
-          <rect width="3" height="4" x="6" y="6" rx="0.5" fill="#AA151B" />
-        </svg>
-      );
-    case 'it':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="8" height="16" x="0" fill="#009246" />
-          <rect width="8" height="16" x="8" fill="#FFFFFF" />
-          <rect width="8" height="16" x="16" fill="#CE2B37" />
-        </svg>
-      );
-    case 'nl':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="24" height="5.33" y="0" fill="#AE1C28" />
-          <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
-          <rect width="24" height="5.33" y="10.67" fill="#21468B" />
-        </svg>
-      );
-    case 'ru':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="24" height="5.33" y="0" fill="#FFFFFF" />
-          <rect width="24" height="5.34" y="5.33" fill="#0039A6" />
-          <rect width="24" height="5.33" y="10.67" fill="#D52B1E" />
-        </svg>
-      );
-    case 'zh-CN':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="24" height="16" fill="#DE2910" />
-          <polygon points="5,2.2 5.7,4.2 7.8,4.2 6.1,5.4 6.7,7.4 5,6.2 3.3,7.4 3.9,5.4 2.2,4.2 4.3,4.2" fill="#FFDE00" />
-          <circle cx="9.8" cy="2.6" r="0.8" fill="#FFDE00" />
-          <circle cx="11.2" cy="4.4" r="0.8" fill="#FFDE00" />
-          <circle cx="11.2" cy="6.6" r="0.8" fill="#FFDE00" />
-          <circle cx="9.6" cy="8.2" r="0.8" fill="#FFDE00" />
-        </svg>
-      );
-    case 'ja':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="24" height="16" fill="#FFFFFF" />
-          <circle cx="12" cy="8" r="4.5" fill="#BC002D" />
-        </svg>
-      );
-    case 'hi':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="24" height="5.33" y="0" fill="#FF9933" />
-          <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
-          <rect width="24" height="5.33" y="10.67" fill="#138808" />
-          <circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" strokeWidth="0.9" />
-          <circle cx="12" cy="8" r="0.5" fill="#000080" />
-        </svg>
-      );
-    case 'ar':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/15">
-          <rect width="24" height="5.33" y="0" fill="#00732F" />
-          <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
-          <rect width="24" height="5.33" y="10.67" fill="#000000" />
-          <rect width="6" height="16" x="0" fill="#FF0000" />
-        </svg>
-      );
-    default:
-      return null;
-  }
-}
-
-const LANGUAGES: LanguageOption[] = [
-  { code: 'en', short: 'EN', label: 'English', flag: <CountryFlag code="en" /> },
-  { code: 'de', short: 'DE', label: 'Deutsch', flag: <CountryFlag code="de" /> },
-  { code: 'fr', short: 'FR', label: 'Français', flag: <CountryFlag code="fr" /> },
-  { code: 'es', short: 'ES', label: 'Español', flag: <CountryFlag code="es" /> },
-  { code: 'it', short: 'IT', label: 'Italiano', flag: <CountryFlag code="it" /> },
-  { code: 'nl', short: 'NL', label: 'Nederlands', flag: <CountryFlag code="nl" /> },
-  { code: 'ru', short: 'RU', label: 'Русский', flag: <CountryFlag code="ru" /> },
-  { code: 'zh-CN', short: 'ZH', label: '中文', flag: <CountryFlag code="zh-CN" /> },
-  { code: 'ja', short: 'JA', label: '日本語', flag: <CountryFlag code="ja" /> },
-  { code: 'hi', short: 'HI', label: 'हिन्दी', flag: <CountryFlag code="hi" /> },
-  { code: 'ar', short: 'AR', label: 'العربية', flag: <CountryFlag code="ar" /> },
-];
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { LANGUAGES } from '@/data/languages';
+import CountryFlag from '@/components/layout/CountryFlag';
 
 declare global {
   interface Window {
@@ -132,7 +11,7 @@ declare global {
         TranslateElement?: new (
           options: {
             pageLanguage: string;
-            includedLanguages: string;
+            includedLanguages?: string;
             autoDisplay?: boolean;
           },
           containerId: string,
@@ -160,7 +39,8 @@ function getCookieLang(): string {
   if (typeof document === 'undefined') return 'en';
   const match = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);
   if (!match) return 'en';
-  const found = LANGUAGES.find((l) => l.code === decodeURIComponent(match[1]));
+  const decoded = decodeURIComponent(match[1]);
+  const found = LANGUAGES.find((l) => l.code === decoded);
   return found ? found.code : 'en';
 }
 
@@ -190,18 +70,32 @@ function dispatchGoogleCombo(code: string): boolean {
 }
 
 /**
- * LanguageSwitcher — Theme A Google Website Translator dropdown displaying
- * inline SVG country flags in front of each language, avoiding Windows emoji gaps.
+ * LanguageSwitcher — fixed right-side Google Website Translator dock offering
+ * 165 languages, live search filtering, and inline SVG country flags.
  */
 export default function LanguageSwitcher() {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const currentLang = useSyncExternalStore(
     subscribeLangCookie,
     getCookieLang,
     () => 'en',
   );
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const searchRef = useRef<HTMLInputElement | null>(null);
   const retryTimerRef = useRef<number | undefined>(undefined);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return LANGUAGES;
+    return LANGUAGES.filter(
+      (l) =>
+        l.label.toLowerCase().includes(q) ||
+        l.english.toLowerCase().includes(q) ||
+        l.code.toLowerCase().includes(q) ||
+        l.short.toLowerCase().includes(q),
+    );
+  }, [query]);
 
   useEffect(() => {
     if (!window.googleTranslateElementInit) {
@@ -212,7 +106,6 @@ export default function LanguageSwitcher() {
         new TranslateElement(
           {
             pageLanguage: 'en',
-            includedLanguages: LANGUAGES.map((l) => l.code).join(','),
             autoDisplay: false,
           },
           'google_translate_element',
@@ -257,12 +150,17 @@ export default function LanguageSwitcher() {
   const selectLanguage = (code: string) => {
     window.clearInterval(retryTimerRef.current);
     setOpen(false);
+    setQuery('');
     setGoogleTranslateCookie(code);
     notifyLangCookieChange();
 
     if (code === 'en') {
       const restored = dispatchGoogleCombo('en');
-      if (!restored || document.documentElement.classList.contains('translated-ltr') || document.documentElement.classList.contains('translated-rtl')) {
+      if (
+        !restored ||
+        document.documentElement.classList.contains('translated-ltr') ||
+        document.documentElement.classList.contains('translated-rtl')
+      ) {
         window.location.reload();
       }
       return;
@@ -298,11 +196,17 @@ export default function LanguageSwitcher() {
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`Select language (current: ${activeOption.label})`}
-        onClick={() => setOpen((v) => !v)}
+        aria-label={`Select language (current: ${activeOption.english})`}
+        onClick={() => {
+          setOpen((v) => {
+            const next = !v;
+            if (!next) setQuery('');
+            return next;
+          });
+        }}
         className="flex flex-col items-center gap-1 rounded-l-2xl border border-r-0 border-[#FECE04]/45 bg-[#0E2A23]/95 px-2 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FFF8EB] shadow-[0_12px_28px_-6px_rgba(14,42,35,0.45)] backdrop-blur-md transition-all hover:border-[#FECE04] hover:pr-3 hover:text-[#FECE04] sm:px-2.5 sm:py-3"
       >
-        {activeOption.flag}
+        <CountryFlag countryCode={activeOption.countryCode} />
         <span>{activeOption.short}</span>
         <svg
           aria-hidden="true"
@@ -322,43 +226,79 @@ export default function LanguageSwitcher() {
         <div
           role="listbox"
           aria-label="Translate website language"
-          className="absolute right-[calc(100%+8px)] top-1/2 z-50 flex max-h-[75vh] w-56 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-[#D4E8DA] bg-white p-1.5 shadow-[0_18px_40px_-10px_rgba(14,42,35,0.38)]"
+          className="absolute right-[calc(100%+8px)] top-1/2 z-50 flex max-h-[75vh] w-64 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-[#D4E8DA] bg-white p-2 shadow-[0_18px_40px_-10px_rgba(14,42,35,0.38)] sm:w-72"
         >
-          <div className="shrink-0 border-b border-[#D4E8DA] px-2.5 py-1.5">
-            <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0B7A35]">
-              Google Translate
-            </span>
+          <div className="shrink-0 space-y-2 border-b border-[#D4E8DA] pb-2">
+            <div className="flex items-center justify-between px-1">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0B7A35]">
+                Google Translate
+              </span>
+              <span className="text-[10px] font-bold text-[#2D5E46]/75">
+                {filtered.length} / {LANGUAGES.length}
+              </span>
+            </div>
+            <label htmlFor="lang-search-input" className="sr-only">
+              Search languages
+            </label>
+            <input
+              ref={searchRef}
+              id="lang-search-input"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={`Search ${LANGUAGES.length} languages...`}
+              className="w-full rounded-xl border border-[#D4E8DA] bg-[#EFF8F1]/60 px-3 py-1.5 text-xs font-medium text-[#0E2A23] placeholder:text-[#2D5E46]/60 focus:border-[#0B7A35] focus:bg-white focus:outline-none"
+            />
           </div>
-          <div className="mt-1 space-y-0.5 overflow-y-auto">
-            {LANGUAGES.map((lang) => {
-              const selected = lang.code === currentLang;
-              return (
-                <button
-                  key={lang.code}
-                  type="button"
-                  role="option"
-                  aria-selected={selected}
-                  onClick={() => selectLanguage(lang.code)}
-                  className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs font-bold transition-colors ${
-                    selected
-                      ? 'bg-[#0B7A35] text-white'
-                      : 'text-[#0E2A23] hover:bg-[#EFF8F1] hover:text-[#0B7A35]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    {lang.flag}
-                    <span>{lang.label}</span>
-                  </span>
-                  <span
-                    className={`text-[10px] font-extrabold uppercase ${
-                      selected ? 'text-[#FECE04]' : 'text-[#2D5E46]/70'
+
+          <div className="mt-1.5 space-y-0.5 overflow-y-auto pr-0.5">
+            {filtered.length > 0 ? (
+              filtered.map((lang) => {
+                const selected = lang.code === currentLang;
+                const showEnglishSub = lang.english.toLowerCase() !== lang.label.toLowerCase();
+                return (
+                  <button
+                    key={lang.code}
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    onClick={() => selectLanguage(lang.code)}
+                    className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
+                      selected
+                        ? 'bg-[#0B7A35] text-white'
+                        : 'text-[#0E2A23] hover:bg-[#EFF8F1] hover:text-[#0B7A35]'
                     }`}
                   >
-                    {lang.short}
-                  </span>
-                </button>
-              );
-            })}
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <CountryFlag countryCode={lang.countryCode} />
+                      <span className="min-w-0">
+                        <span className="block truncate font-bold">{lang.label}</span>
+                        {showEnglishSub && (
+                          <span
+                            className={`block truncate text-[10px] ${
+                              selected ? 'text-[#FFF8EB]/85' : 'text-[#2D5E46]/75'
+                            }`}
+                          >
+                            {lang.english}
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                    <span
+                      className={`shrink-0 text-[10px] font-extrabold uppercase ${
+                        selected ? 'text-[#FECE04]' : 'text-[#2D5E46]/70'
+                      }`}
+                    >
+                      {lang.short}
+                    </span>
+                  </button>
+                );
+              })
+            ) : (
+              <p className="px-2 py-4 text-center text-xs font-medium text-[#2D5E46]">
+                No languages match &ldquo;{query}&rdquo;.
+              </p>
+            )}
           </div>
         </div>
       )}

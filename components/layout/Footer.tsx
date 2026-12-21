@@ -25,9 +25,27 @@ export default function Footer() {
               Warm, locally guided private round tours, safaris, hill-country train rides,
               and coastal escapes crafted around your pace.
             </p>
-            <div className="space-y-1 text-xs text-[#FFF8EB]/75">
-              <p>WhatsApp: +94 77 000 0000</p>
-              <p>Email: hello@leisureinlankatours.com</p>
+            <div className="space-y-1.5 text-xs text-[#FFF8EB]/75">
+              <p>
+                WhatsApp:{' '}
+                <a
+                  href="https://wa.me/94770000000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#FFF8EB]/95 underline decoration-[#FECE04]/60 underline-offset-4 transition-colors hover:text-[#FECE04]"
+                >
+                  +94 77 000 0000
+                </a>
+              </p>
+              <p>
+                Email:{' '}
+                <a
+                  href="mailto:hello@leisureinlankatours.com"
+                  className="font-semibold text-[#FFF8EB]/95 underline decoration-[#FECE04]/60 underline-offset-4 transition-colors hover:text-[#FECE04]"
+                >
+                  hello@leisureinlankatours.com
+                </a>
+              </p>
               <p>Colombo · Sri Lanka</p>
             </div>
           </div>

@@ -43,41 +43,54 @@ export default function ContactPage() {
                 Reach Us Directly
               </h2>
 
-              <div className="space-y-3">
-                {[
-                  {
-                    label: 'WhatsApp · 24/7 Support',
-                    value: '+94 77 000 0000',
-                    note: 'Fastest for quick itinerary ideas & live flight arrival updates',
-                  },
-                  {
-                    label: 'Email',
-                    value: 'hello@leisureinlankatours.com',
-                    note: 'Ideal for full multi-day round-tour quotes & hotel lists',
-                  },
-                  {
-                    label: 'Colombo Office',
-                    value: 'No. 123 Galle Road, Colombo 03, Sri Lanka',
-                    note: 'Mon–Sun · 08:00 – 20:00 IST (UTC+5:30)',
-                  },
-                ].map((info) => (
-                  <div
-                    key={info.label}
-                    className="rounded-2xl border border-[#D4E8DA] bg-[#EFF8F1] p-4"
+              <div className="divide-y divide-[#D4E8DA] border-y border-[#D4E8DA]">
+                <div className="py-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
+                    WhatsApp · 24/7 Support
+                  </p>
+                  <a
+                    href="https://wa.me/94770000000"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-display mt-1 inline-block text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
                   >
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
-                      {info.label}
-                    </p>
-                    <p className="font-display mt-1 text-base font-extrabold text-[#0E2A23]">
-                      {info.value}
-                    </p>
-                    <p className="mt-1 text-xs text-[#2D5E46]">{info.note}</p>
-                  </div>
-                ))}
+                    +94 77 000 0000
+                  </a>
+                  <p className="mt-1 text-xs text-[#2D5E46]">
+                    Fastest for quick itinerary ideas &amp; live flight arrival updates
+                  </p>
+                </div>
+
+                <div className="py-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
+                    Email
+                  </p>
+                  <a
+                    href="mailto:hello@leisureinlankatours.com"
+                    className="font-display mt-1 inline-block text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
+                  >
+                    hello@leisureinlankatours.com
+                  </a>
+                  <p className="mt-1 text-xs text-[#2D5E46]">
+                    Ideal for full multi-day round-tour quotes &amp; hotel lists
+                  </p>
+                </div>
+
+                <div className="py-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
+                    Colombo Office
+                  </p>
+                  <p className="font-display mt-1 text-base font-extrabold text-[#0E2A23]">
+                    No. 123 Galle Road, Colombo 03, Sri Lanka
+                  </p>
+                  <p className="mt-1 text-xs text-[#2D5E46]">
+                    Mon–Sun · 08:00 – 20:00 IST (UTC+5:30)
+                  </p>
+                </div>
               </div>
 
-              {/* Map / Office Image Space */}
-              <div className="h-[210px] overflow-hidden rounded-[22px] border border-[#D4E8DA]">
+              {/* Colombo Photo */}
+              <div className="h-[210px] overflow-hidden rounded-2xl">
                 <ImageSpace
                   src="/colombocity.webp"
                   label="Colombo City · Leisure In Lanka Tours"
@@ -88,7 +101,7 @@ export default function ContactPage() {
                 />
               </div>
 
-              <div className="rounded-2xl border border-[#D4E8DA] bg-white p-5">
+              <div className="border-t border-[#D4E8DA] pt-5">
                 <p className="text-sm font-bold text-[#0E2A23]">
                   Have a quick question about visas, tipping, or seasons?
                 </p>

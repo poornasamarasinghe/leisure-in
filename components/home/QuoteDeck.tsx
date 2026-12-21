@@ -34,7 +34,7 @@ const STORIES: {
     quote:
       'From Kandy’s temple drums to the misty morning train into Ella, every transfer and hotel check-in felt effortless.',
     author: 'Daniel K.',
-    trip: 'Tea Country Deep Dive',
+    trip: '5-Day Sri Lanka Highlights',
     background: '#FECE04',
     color: '#0E2A23',
   },
@@ -46,7 +46,7 @@ const STORIES: {
     quote:
       'Our tracker spotted elephants and a leopard at dawn in Yala, and our WhatsApp concierge adjusted our beach pickup within minutes.',
     author: 'Elena & Tom R.',
-    trip: 'Wildlife & Safari Special',
+    trip: '7-Day Cultural Journey',
     background: '#0B7A35',
     color: '#FFF8EB',
   },
@@ -58,7 +58,7 @@ const STORIES: {
     quote:
       'Warm local hospitality from start to finish. Galle Fort’s cobbled lanes and quiet coastal mornings were unforgettable.',
     author: 'Priya & Liam D.',
-    trip: 'Honeymoon Paradise Tour',
+    trip: 'Custom Private Tour',
     background: '#0E2A23',
     color: '#FFF8EB',
   },

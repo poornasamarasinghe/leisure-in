@@ -14,8 +14,7 @@ type PageHeaderProps = {
 };
 
 /**
- * Shared sub-page header with LetterReveal title, SectionTag, and optional
- * banner ImageSpace — modeled on Travel-Sample's consistent page headers.
+ * Shared editorial sub-page header on a soft botanical wash with clean bottom rule.
  */
 export default function PageHeader({
   eyebrow,
@@ -29,10 +28,10 @@ export default function PageHeader({
   const hasMedia = Boolean(imageSrc || imageLabel);
 
   return (
-    <section className="mx-auto max-w-[1200px] px-4 pt-8 pb-8 sm:px-8 sm:pt-14">
-      <div className="rounded-[24px] border border-[#D4E8DA] bg-[#EFF8F1] p-5 sm:rounded-[28px] sm:p-10">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className={hasMedia ? 'lg:col-span-7' : 'lg:col-span-12'}>
+    <section className="border-b border-[#D4E8DA] bg-[#EFF8F1]/80 pt-10 pb-10 sm:pt-14 sm:pb-14">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className={hasMedia ? 'lg:col-span-7' : 'lg:col-span-10'}>
             <SectionTag label={eyebrow} />
             <h1 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0E2A23] sm:text-5xl lg:text-6xl">
               <span className="text-[#0B7A35]">
@@ -61,11 +60,11 @@ export default function PageHeader({
               style={{
                 willChange: 'transform',
                 opacity: '0.9',
-                transform: 'scale(0.92) rotate(-1.5deg)',
+                transform: 'scale(0.95)',
               }}
-              data-reveal-to="rotate(0deg)"
+              data-reveal-to="scale(1)"
             >
-              <div className="h-[220px] overflow-hidden rounded-[20px] border border-[#D4E8DA] shadow-md sm:h-[260px]">
+              <div className="h-[220px] overflow-hidden rounded-2xl shadow-md sm:h-[260px]">
                 <ImageSpace
                   src={imageSrc}
                   label={imageLabel || title}

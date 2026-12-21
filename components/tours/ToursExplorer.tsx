@@ -8,28 +8,19 @@ import {
 } from '@/data/tours';
 import TourCard from './TourCard';
 
-type DurationFilter = 'all' | '5' | '7' | '14' | 'custom';
-
 /**
- * ToursExplorer — interactive search, category pills, duration presets,
- * and destination filters for all curated Sri Lanka packages.
+ * ToursExplorer — clean editorial search, category pills, and destination filters
+ * placed directly on the page canvas without heavy filter container boxes.
  */
 export default function ToursExplorer() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<(typeof TOUR_CATEGORIES)[number]>('All Tours');
-  const [durationFilter, setDurationFilter] = useState<DurationFilter>('all');
   const [destination, setDestination] = useState<string>('All');
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return TOUR_PACKAGES.filter((tour) => {
       const catMatch = category === 'All Tours' || tour.category === category;
-      const durMatch =
-        durationFilter === 'all' ||
-        (durationFilter === 'custom' && tour.daysCount === 0) ||
-        (durationFilter === '5' && tour.maxDays > 0 && tour.minDays <= 5 && tour.maxDays >= 5) ||
-        (durationFilter === '7' && tour.maxDays > 0 && tour.minDays <= 7 && tour.maxDays >= 7) ||
-        (durationFilter === '14' && tour.maxDays >= 14);
       const destMatch =
         destination === 'All' ||
         tour.destinations.some((d) => d.toLowerCase() === destination.toLowerCase());
@@ -39,59 +30,20 @@ export default function ToursExplorer() {
         tour.region.toLowerCase().includes(q) ||
         tour.subtitle.toLowerCase().includes(q) ||
         tour.destinations.some((d) => d.toLowerCase().includes(q));
-      return catMatch && durMatch && destMatch && textMatch;
+      return catMatch && destMatch && textMatch;
     });
-  }, [search, category, durationFilter, destination]);
+  }, [search, category, destination]);
 
   const resetAll = () => {
     setSearch('');
     setCategory('All Tours');
-    setDurationFilter('all');
     setDestination('All');
   };
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8">
-      {/* Package Price Highlights Bar */}
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[
-          { label: '5 Days', price: '$350 USD', value: '5' as const, note: 'Highlights & Coastal routes' },
-          { label: '7 Days', price: '$485 USD', value: '7' as const, note: 'Cultural & Adventure tours' },
-          { label: '14 Days', price: '$980 USD', value: '14' as const, note: 'Complete Sri Lanka loop' },
-          { label: 'Customize', price: 'Custom Quote', value: 'custom' as const, note: 'Tailored to your interests' },
-        ].map((tier) => {
-          const active = durationFilter === tier.value;
-          return (
-            <button
-              key={tier.label}
-              type="button"
-              onClick={() => setDurationFilter(active ? 'all' : tier.value)}
-              className={`rounded-2xl border p-4 text-left transition-all ${
-                active
-                  ? 'border-[#0B7A35] bg-[#0E2A23] text-white shadow-md'
-                  : 'border-[#D4E8DA] bg-white text-[#0E2A23] hover:border-[#0B7A35]'
-              }`}
-            >
-              <span
-                className={`block text-[11px] font-extrabold uppercase tracking-wider ${
-                  active ? 'text-[#FECE04]' : 'text-[#0B7A35]'
-                }`}
-              >
-                {tier.label}
-              </span>
-              <span className="font-display mt-1 block text-xl font-extrabold">
-                {tier.price}
-              </span>
-              <span className={`mt-0.5 block text-xs ${active ? 'text-[#FFF8EB]/80' : 'text-[#2D5E46]'}`}>
-                {tier.note}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Search + Category + Destination Filter Bar */}
-      <div className="space-y-4 rounded-[24px] border border-[#D4E8DA] bg-[#EFF8F1] p-5 sm:p-6">
+      {/* Editorial Filter Bar (hairline dividers, no enclosing box) */}
+      <div className="space-y-4 border-b border-[#D4E8DA] pb-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter tour packages">
             {TOUR_CATEGORIES.map((cat) => {
@@ -104,7 +56,7 @@ export default function ToursExplorer() {
                   onClick={() => setCategory(cat)}
                   className={`rounded-full border px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition-all ${
                     active
-                      ? 'border-[#0B7A35] bg-[#0B7A35] text-white shadow-sm'
+                      ? 'border-[#0B7A35] bg-[#0B7A35] text-white'
                       : 'border-[#D4E8DA] bg-white text-[#0B7A35] hover:border-[#0B7A35]'
                   }`}
                 >
@@ -130,7 +82,7 @@ export default function ToursExplorer() {
         </div>
 
         {/* Destination chips */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-[#D4E8DA] pt-4">
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           <span className="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-[#2D5E46]">
             Destinations:
           </span>
@@ -140,7 +92,7 @@ export default function ToursExplorer() {
             className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
               destination === 'All'
                 ? 'bg-[#FECE04] text-[#0E2A23]'
-                : 'bg-white text-[#2D5E46] hover:bg-white/80'
+                : 'bg-[#EFF8F1] text-[#2D5E46] hover:text-[#0B7A35]'
             }`}
           >
             All Destinations
@@ -155,7 +107,7 @@ export default function ToursExplorer() {
                 className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
                   active
                     ? 'bg-[#FECE04] text-[#0E2A23]'
-                    : 'bg-white text-[#2D5E46] hover:text-[#0B7A35]'
+                    : 'bg-[#EFF8F1] text-[#2D5E46] hover:text-[#0B7A35]'
                 }`}
               >
                 {dest}
@@ -168,7 +120,7 @@ export default function ToursExplorer() {
           <span>
             Showing {filtered.length} of {TOUR_PACKAGES.length} customizable packages
           </span>
-          {(search || category !== 'All Tours' || durationFilter !== 'all' || destination !== 'All') && (
+          {(search || category !== 'All Tours' || destination !== 'All') && (
             <button
               type="button"
               onClick={resetAll}
@@ -182,13 +134,13 @@ export default function ToursExplorer() {
 
       {/* Results Grid */}
       {filtered.length > 0 ? (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2">
           {filtered.map((tour) => (
             <TourCard key={tour.slug} tour={tour} />
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-[24px] border border-[#D4E8DA] bg-[#EFF8F1] p-12 text-center">
+        <div className="mt-10 border-b border-[#D4E8DA] py-12 text-center">
           <h2 className="font-display text-2xl font-extrabold text-[#0E2A23]">
             No matching packages found
           </h2>

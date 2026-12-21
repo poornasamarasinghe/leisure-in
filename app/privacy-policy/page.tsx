@@ -45,12 +45,12 @@ export default function PrivacyPolicyPage() {
         />
 
         <section className="mx-auto max-w-[900px] px-5 py-10 sm:px-8">
-          <div className="rounded-[24px] border border-[#D4E8DA] bg-white p-6 shadow-sm sm:p-10">
+          <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0B7A35]">
               Last updated · December 2026
             </p>
 
-            <div className="mt-6 space-y-8">
+            <div className="mt-6 space-y-8 border-t border-[#D4E8DA] pt-6">
               {POLICY_SECTIONS.map((sec) => (
                 <article
                   key={sec.title}
@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
               ))}
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#EFF8F1] p-6">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#D4E8DA] pt-8">
               <div>
                 <h3 className="font-display text-lg font-extrabold text-[#0E2A23]">
                   Questions about your data?

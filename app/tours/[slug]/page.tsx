@@ -7,6 +7,7 @@ import SectionTag from '@/components/ui/SectionTag';
 import ImageSpace from '@/components/ui/ImageSpace';
 import LogoLoadingScreen from '@/components/ui/LogoLoadingScreen';
 import TourCard from '@/components/tours/TourCard';
+import TourRouteTimeline from '@/components/tours/TourRouteTimeline';
 import TourItineraryAccordion from '@/components/tours/TourItineraryAccordion';
 import TourEnquiryBox from '@/components/tours/TourEnquiryBox';
 import { getTourBySlug, TOUR_PACKAGES } from '@/data/tours';
@@ -101,24 +102,15 @@ async function TourPackageDetailContent({
             </div>
           </div>
 
-          {/* At-a-glance facts bar (ScrollReveal pop-in cards) */}
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {/* At-a-glance editorial facts bar (hairline divided, zero card boxes) */}
+          <div className="mt-6 grid grid-cols-2 divide-y divide-[#D4E8DA] border-y border-[#D4E8DA] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {[
               { label: 'Duration', value: tour.duration },
               { label: 'Region', value: tour.region },
               { label: 'Group Size', value: tour.groupSize },
               { label: 'Departure', value: tour.departure },
             ].map((fact) => (
-              <div
-                key={fact.label}
-                style={{
-                  willChange: 'transform',
-                  opacity: '0.9',
-                  transform: 'scale(0.92) rotate(-1deg)',
-                }}
-                data-reveal-to="rotate(0deg)"
-                className="min-w-0 rounded-2xl border border-[#D4E8DA] bg-[#EFF8F1] p-4"
-              >
+              <div key={fact.label} className="min-w-0 py-4 sm:px-5 first:sm:pl-0 last:sm:pr-0">
                 <span className="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0B7A35]">
                   {fact.label}
                 </span>
@@ -181,56 +173,29 @@ async function TourPackageDetailContent({
                 </div>
               </div>
 
-              {/* Highlights + Route Map Space */}
-              <div className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-[22px] border border-[#D4E8DA] bg-[#EFF8F1] p-6">
-                  <h2 className="font-display text-xl font-extrabold uppercase text-[#0B7A35]">
-                    Highlights
-                  </h2>
-                  <ul className="mt-4 space-y-2.5 text-sm text-[#0E2A23]">
-                    {tour.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5">
-                        <span className="mt-1 text-xs text-[#0B7A35]">◆</span>
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-col justify-between rounded-[22px] bg-[#0E2A23] p-6 text-white shadow-sm">
-                  <div>
-                    <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FECE04]">
-                      Private Route Trail
-                    </span>
-                    <h2 className="font-display mt-1 text-xl font-extrabold uppercase">
-                      Stops Along This Journey
-                    </h2>
-                    <p className="mt-2 text-xs leading-relaxed text-[#FFF8EB]/80">
-                      {tour.region}
-                    </p>
-                  </div>
-
-                  <ol className="mt-4 flex flex-wrap gap-2">
-                    {tour.destinations.map((dest, idx) => (
-                      <li
-                        key={dest}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-[#FFF8EB]"
-                      >
-                        <span className="text-[10px] font-extrabold text-[#FECE04]">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span>{dest}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
+              {/* Highlights */}
+              <div className="border-t border-[#D4E8DA] pt-8">
+                <h2 className="font-display text-2xl font-extrabold uppercase text-[#0B7A35]">
+                  Highlights
+                </h2>
+                <ul className="mt-4 grid gap-3 text-sm text-[#0E2A23] sm:grid-cols-2">
+                  {tour.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-2.5">
+                      <span className="mt-1 text-xs text-[#0B7A35]">◆</span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Day-by-Day Itinerary */}
+              {/* Vertical Numbered Route Timeline */}
+              <TourRouteTimeline steps={tour.routeStops} />
+
+              {/* Day-by-Day Itinerary Accordion */}
               <div className="space-y-4">
                 <SectionTag label="Day-by-Day Plan" />
                 <h2 className="font-display text-3xl font-extrabold uppercase text-[#0B7A35]">
-                  Itinerary
+                  Detailed Itinerary
                 </h2>
                 <TourItineraryAccordion days={tour.itinerary} />
               </div>
@@ -253,12 +218,12 @@ async function TourPackageDetailContent({
               )}
 
               {/* Included / Not Included */}
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div className="rounded-[22px] border border-[#D4E8DA] bg-white p-6 shadow-sm">
+              <div className="grid gap-8 border-t border-[#D4E8DA] pt-8 sm:grid-cols-2">
+                <div>
                   <h3 className="font-display text-lg font-extrabold uppercase text-[#0B7A35]">
                     What’s Included
                   </h3>
-                  <ul className="mt-3 space-y-2 text-sm text-[#2D5E46]">
+                  <ul className="mt-3 space-y-2.5 text-sm text-[#2D5E46]">
                     {tour.includes.map((inc) => (
                       <li key={inc} className="flex items-start gap-2">
                         <span className="font-bold text-[#0B7A35]">✓</span>
@@ -268,11 +233,11 @@ async function TourPackageDetailContent({
                   </ul>
                 </div>
 
-                <div className="rounded-[22px] border border-[#D4E8DA] bg-white p-6 shadow-sm">
+                <div>
                   <h3 className="font-display text-lg font-extrabold uppercase text-[#D0141B]">
                     Not Included
                   </h3>
-                  <ul className="mt-3 space-y-2 text-sm text-[#2D5E46]">
+                  <ul className="mt-3 space-y-2.5 text-sm text-[#2D5E46]">
                     {tour.excludes.map((exc) => (
                       <li key={exc} className="flex items-start gap-2">
                         <span className="font-bold text-[#D0141B]">×</span>

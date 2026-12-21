@@ -110,7 +110,7 @@ export default function TourEnquiryBox({
     }`;
 
   return (
-    <aside className="rounded-[24px] bg-[#0E2A23] p-6 text-[#FFF8EB] shadow-xl lg:sticky lg:top-24">
+    <aside className="rounded-[24px] bg-[#0E2A23] p-6 text-[#FFF8EB] shadow-xl lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/25">
       <div className="border-b border-white/15 pb-4">
         <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FECE04]">
           Private Tour Enquiry

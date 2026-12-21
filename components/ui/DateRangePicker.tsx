@@ -184,7 +184,7 @@ export default function DateRangePicker({
         <div
           role="dialog"
           aria-label="Choose arrival and return dates"
-          className="absolute left-0 z-40 mt-2 w-full rounded-2xl border border-[#D4E8DA] bg-white p-3 text-[#0E2A23] shadow-2xl sm:w-[310px]"
+          className="absolute left-0 z-40 mt-2 w-full max-w-full rounded-2xl border border-[#D4E8DA] bg-white p-3 text-[#0E2A23] shadow-2xl sm:w-[310px]"
         >
           {/* Month & Year Navigation */}
           <div className="mb-2.5 flex items-center justify-between gap-1.5">

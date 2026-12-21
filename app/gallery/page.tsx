@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import PageFrame from '@/components/layout/PageFrame';
-import Section01InteractiveHero from '@/components/home/Section01InteractiveHero';
-import { HERO_SCENES } from '@/data/heroScenes';
 import HangingPhotoGallery from '@/components/home/HangingPhotoGallery';
 import SectionTag from '@/components/ui/SectionTag';
 import ImageSpace from '@/components/ui/ImageSpace';
@@ -150,70 +148,6 @@ export default function GalleryPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Interactive 4-Scene Island Showcase */}
-        <section className="mx-auto max-w-[1200px] px-5 pb-14 sm:px-8">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-2xl font-extrabold uppercase text-[#0B7A35]">
-              Interactive Island Spotlight
-            </h2>
-            <span className="rounded-full bg-[#EFF8F1] px-3.5 py-1 text-xs font-extrabold text-[#0B7A35]">
-              Select a ticket or swipe to explore
-            </span>
-          </div>
-          <Section01InteractiveHero embedded />
-        </section>
-
-        {/* Four Signature Sri Lanka Scenes */}
-        <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
-          <SectionTag label="Island Highlights" />
-          <h2 className="font-display mt-4 text-3xl font-extrabold uppercase text-[#0E2A23] sm:text-4xl">
-            <LetterReveal text="FOUR SIGNATURES OF" />{' '}
-            <span className="text-[#0B7A35]">
-              <LetterReveal text="SRI LANKA" />
-            </span>
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-[#2D5E46]">
-            Discover the distinct landscapes woven into our private itineraries—ancient
-            stone citadels, emerald highland trails, wildlife parks, and warm coastal towns.
-          </p>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {HERO_SCENES.map((scene, idx) => (
-              <div
-                key={scene.name}
-                style={{
-                  willChange: 'transform',
-                  opacity: '0.9',
-                  transform: 'scale(0.93)',
-                }}
-                className="lil-card-hover overflow-hidden rounded-[22px] border border-[#D4E8DA] bg-white p-3 shadow-sm"
-              >
-                <div className="h-[220px] overflow-hidden rounded-[16px]">
-                  <ImageSpace
-                    src={scene.image}
-                    label={scene.slotLabel}
-                    sizes="(max-width: 768px) 100vw, 560px"
-                    ratio="16:9 · Island Highlight"
-                    tone={scene.tone}
-                    legibilityFade
-                    badgePosition="top-right"
-                    className="h-full w-full"
-                  />
-                </div>
-                <div className="p-3">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
-                    Region {String(idx + 1).padStart(2, '0')} · {scene.tag}
-                  </span>
-                  <h3 className="font-display mt-1 text-xl font-extrabold text-[#0E2A23]">
-                    {scene.name}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#2D5E46]">{scene.subtitle}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </section>
 

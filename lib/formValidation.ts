@@ -27,15 +27,7 @@ export const CONTACT_PACKAGES = [
   'Custom Private Tour (Flexible · Custom Quote)',
   '5-Day Sri Lanka Highlights — Most Popular ($350 USD)',
   '7-Day Cultural Journey ($485 USD)',
-  '10 to 14 Day Complete Sri Lanka ($980 USD · 14 Days)',
-  'Southern Coast & Galle (5 Days · From $350 USD)',
-  'Spice, Culture & Local Life (4 Days · From $280 USD)',
-  'Family Adventure Tour (7–10 Days · $485 – $700 USD)',
-  'Honeymoon Paradise Tour (7–10 Days · $485 – $700 USD)',
-  'Adventure & Outdoors Tour (7 Days · From $485 USD)',
-  'Ancient Kingdoms of the North (4–5 Days · $280 – $350 USD)',
-  'Wildlife & Safari Special (5–7 Days · $350 – $485 USD)',
-  'Tea Country Deep Dive (3–5 Days · $210 – $350 USD)',
+  '10 to 14 Day Complete Sri Lanka ($980 USD)',
 ] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

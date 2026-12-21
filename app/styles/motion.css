@@ -150,6 +150,20 @@
   animation: lil-cloud-pass 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes lil-hero-kenburns {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.lil-hero-kenburns {
+  animation: lil-hero-kenburns 6s ease-out forwards;
+  will-change: transform;
+}
+
 .lil-parallax,
 .lil-parallax-cloud {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);

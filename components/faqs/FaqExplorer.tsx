@@ -16,7 +16,7 @@ export default function FaqExplorer() {
     <section className="mx-auto max-w-[960px] px-5 py-10 sm:px-8">
       {/* Category Pills */}
       <div
-        className="flex flex-wrap gap-2 rounded-[20px] border border-[#D4E8DA] bg-[#EFF8F1] p-4"
+        className="flex flex-wrap gap-2 border-b border-[#D4E8DA] pb-6"
         role="group"
         aria-label="Filter FAQ categories"
       >
@@ -40,20 +40,17 @@ export default function FaqExplorer() {
         })}
       </div>
 
-      {/* Accordion List */}
-      <div className="mt-8 space-y-3">
+      {/* Accordion List (clean hairline dividers, no enclosing boxes) */}
+      <div className="mt-4 divide-y divide-[#D4E8DA] border-b border-[#D4E8DA]">
         {visible.map((faq) => {
           const isOpen = openId === faq.id;
           return (
-            <div
-              key={faq.id}
-              className="overflow-hidden rounded-[20px] border border-[#D4E8DA] bg-white shadow-sm"
-            >
+            <div key={faq.id}>
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenId(isOpen ? null : faq.id)}
-                className="flex w-full items-start justify-between gap-3 p-4 text-left hover:bg-[#EFF8F1]/60 sm:items-center sm:gap-4 sm:p-5"
+                className="flex w-full items-start justify-between gap-3 py-5 text-left transition-colors hover:text-[#0B7A35] sm:items-center sm:gap-4"
               >
                 <div className="min-w-0">
                   <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0B7A35]">
@@ -68,7 +65,7 @@ export default function FaqExplorer() {
                 </span>
               </button>
               {isOpen && (
-                <div className="border-t border-[#D4E8DA] bg-[#EFF8F1]/40 px-5 py-4 text-sm leading-relaxed text-[#2D5E46] sm:text-base">
+                <div className="pb-5 text-sm leading-relaxed text-[#2D5E46] sm:text-base">
                   {faq.answer}
                 </div>
               )}

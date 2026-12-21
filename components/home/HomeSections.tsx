@@ -55,16 +55,17 @@ const DESTINATIONS: { name: string; tag: string; image: string; objectPosition?:
 ];
 
 export default function HomeContent() {
-  const featuredTours = TOUR_PACKAGES.slice(0, 6);
+  const featuredTours = TOUR_PACKAGES.slice(0, 3);
+  const customTour = TOUR_PACKAGES.find((t) => t.daysCount === 0);
 
   return (
     <main>
       {/* 01 — Interactive Hero Image Gallery */}
       <Section01InteractiveHero />
 
-      {/* 02 — Trust Strip */}
-      <section className="mx-auto -mt-5 relative z-20 max-w-[1140px] px-4 sm:px-8">
-        <div className="grid gap-3 rounded-[20px] border border-[#D4E8DA] bg-white p-4 shadow-lg sm:grid-cols-3 sm:p-5">
+      {/* 02 — Editorial Trust Strip (clean hairline columns, zero nested boxes) */}
+      <section className="border-b border-[#D4E8DA] bg-white">
+        <div className="mx-auto grid max-w-[1200px] divide-y divide-[#D4E8DA] px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
           {[
             { badge: '★ 5.0 Guest Rated', sub: 'Verified private round tours across Sri Lanka' },
             { badge: 'Private Driver-Guides', sub: 'Licensed, English-speaking local hosts' },
@@ -72,7 +73,7 @@ export default function HomeContent() {
           ].map((item) => (
             <div
               key={item.badge}
-              className="flex flex-col justify-center rounded-xl bg-[#EFF8F1] px-4 py-3 text-center sm:text-left"
+              className="flex flex-col justify-center py-5 text-center sm:px-6 sm:text-left first:sm:pl-0 last:sm:pr-0"
             >
               <span className="font-display text-sm font-extrabold uppercase tracking-wide text-[#0B7A35]">
                 {item.badge}
@@ -212,19 +213,44 @@ export default function HomeContent() {
               </span>
             </h2>
             <p className="mt-2 text-sm font-semibold text-[#2D5E46]">
-              5 Days ($350 USD) · 7 Days ($485 USD) · 14 Days ($980 USD) &amp; Custom itineraries — all packages can be customized.
+              5 Days ($350 USD) · 7 Days ($485 USD) · 10–14 Days ($980 USD) plus a 100% Customizable Private Tour option.
             </p>
           </div>
           <CtaButton href="/tours" tone="yellow">
-            View All 12 Packages
+            View Packages &amp; Customizer
           </CtaButton>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {featuredTours.map((tour) => (
             <TourCard key={tour.slug} tour={tour} />
           ))}
         </div>
+
+        {/* Customizing Option Editorial Strip (open layout, no boxed card) */}
+        {customTour && (
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-[#D4E8DA] pt-10 lg:flex-row lg:items-center">
+            <div className="space-y-2">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0B7A35]">
+                Customizing Option · Flexible Dates
+              </p>
+              <h3 className="font-display text-2xl font-extrabold uppercase text-[#0E2A23] sm:text-3xl">
+                {customTour.title}
+              </h3>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#2D5E46]">
+                {customTour.summary}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <CtaButton href={`/tours/${customTour.slug}`} tone="green">
+                Explore Custom Option
+              </CtaButton>
+              <CtaButton href="/contact" tone="yellow">
+                Customize My Trip
+              </CtaButton>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* 06 — Scroll-Linked Plan Your Journey Route (modeled on Travel-Sample Section 06) */}
@@ -254,7 +280,7 @@ export default function HomeContent() {
               seamless route and send a transparent package quote within 24 hours.
             </p>
 
-            <div className="grid gap-3 pt-2 sm:grid-cols-3">
+            <div className="grid gap-6 pt-3 sm:grid-cols-3">
               {[
                 { step: '01', title: 'Tell Us Your Dates', desc: 'Pick a package or custom stops' },
                 { step: '02', title: 'Refine Together', desc: 'Adjust stays & travel tempo' },
@@ -262,13 +288,15 @@ export default function HomeContent() {
               ].map((s) => (
                 <div
                   key={s.step}
-                  className="rounded-2xl border border-[#D4E8DA] bg-white p-4 shadow-sm"
+                  className="border-t-2 border-[#0B7A35]/35 pt-3.5"
                 >
-                  <span className="text-xs font-extrabold text-[#0B7A35]">{s.step}</span>
-                  <h3 className="font-display mt-1 text-sm font-extrabold text-[#0E2A23]">
+                  <span className="font-display text-xs font-extrabold tracking-widest text-[#0B7A35]">
+                    {s.step}
+                  </span>
+                  <h3 className="font-display mt-1 text-base font-extrabold text-[#0E2A23]">
                     {s.title}
                   </h3>
-                  <p className="mt-1 text-xs text-[#2D5E46]">{s.desc}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#2D5E46]">{s.desc}</p>
                 </div>
               ))}
             </div>

@@ -125,7 +125,7 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-10 grid gap-8 md:grid-cols-3">
               {VALUES.map((val, i) => (
                 <div
                   key={val.title}
@@ -134,12 +134,12 @@ export default function AboutPage() {
                     opacity: '0',
                     transform: 'translateY(28px)',
                   }}
-                  className="rounded-[22px] border border-[#D4E8DA] bg-white p-6 shadow-sm"
+                  className="border-t-2 border-[#0B7A35] pt-5"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#FECE04] font-display text-sm font-extrabold text-[#0E2A23]">
+                  <span className="font-display text-sm font-extrabold tracking-widest text-[#0B7A35]">
                     0{i + 1}
                   </span>
-                  <h3 className="font-display mt-4 text-xl font-extrabold text-[#0B7A35]">
+                  <h3 className="font-display mt-2 text-xl font-extrabold text-[#0E2A23]">
                     {val.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#2D5E46]">{val.desc}</p>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useState } from 'react';
 import CtaButton from '@/components/ui/CtaButton';
+import { TOUR_PACKAGES } from '@/data/tours';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -17,6 +18,7 @@ const NAV_LINKS = [
 export default function Navigation({ overlay = false }: { overlay?: boolean }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileToursOpen, setMobileToursOpen] = useState(false);
 
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
@@ -126,11 +128,89 @@ export default function Navigation({ overlay = false }: { overlay?: boolean }) {
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
             {NAV_LINKS.map((item) => {
               const active = isActive(item.href);
+              if (item.href === '/tours') {
+                return (
+                  <div key={item.href} className="rounded-xl">
+                    <button
+                      type="button"
+                      aria-expanded={mobileToursOpen}
+                      aria-controls="mobile-tour-packages"
+                      onClick={() => setMobileToursOpen((v) => !v)}
+                      className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-base font-bold transition-colors ${
+                        active || mobileToursOpen
+                          ? 'bg-white/15 text-[#FECE04]'
+                          : 'text-[#FFF8EB] hover:bg-white/10 hover:text-[#FECE04]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className={`h-4 w-4 shrink-0 transition-transform ${
+                          mobileToursOpen ? 'rotate-180 text-[#FECE04]' : ''
+                        }`}
+                      >
+                        <path d="m5 7.5 5 5 5-5" />
+                      </svg>
+                    </button>
+
+                    {mobileToursOpen && (
+                      <div
+                        id="mobile-tour-packages"
+                        className="mt-1 ml-3 flex flex-col gap-1 border-l-2 border-[#FECE04]/45 pl-3"
+                      >
+                        <Link
+                          href="/tours"
+                          onClick={() => {
+                            setMobileOpen(false);
+                            setMobileToursOpen(false);
+                          }}
+                          className={`rounded-lg px-3 py-2 text-sm font-bold transition-colors ${
+                            pathname === '/tours'
+                              ? 'bg-white/10 text-[#FECE04]'
+                              : 'text-[#FFF8EB]/90 hover:bg-white/10 hover:text-[#FECE04]'
+                          }`}
+                        >
+                          All Tour Packages
+                        </Link>
+                        {TOUR_PACKAGES.map((pkg) => {
+                          const pkgPath = `/tours/${pkg.slug}`;
+                          return (
+                            <Link
+                              key={pkg.slug}
+                              href={pkgPath}
+                              onClick={() => {
+                                setMobileOpen(false);
+                                setMobileToursOpen(false);
+                              }}
+                              className={`rounded-lg px-3 py-2 text-sm font-semibold leading-snug transition-colors ${
+                                pathname === pkgPath
+                                  ? 'bg-white/10 text-[#FECE04]'
+                                  : 'text-[#FFF8EB]/85 hover:bg-white/10 hover:text-[#FECE04]'
+                              }`}
+                            >
+                              {pkg.title}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setMobileToursOpen(false);
+                  }}
                   className={`rounded-xl px-4 py-3 text-base font-bold transition-colors ${
                     active
                       ? 'bg-white/15 text-[#FECE04]'
