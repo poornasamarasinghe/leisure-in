@@ -42,30 +42,30 @@ const HERO_MOSAIC = [
 
 export default function GalleryPage() {
   return (
-    <PageFrame>
+    <PageFrame home>
       <main>
-        {/* Redesigned Gallery Hero Section — Theme A Emerald & Sun Yellow */}
-        <section className="mx-auto max-w-[1200px] px-4 pt-6 pb-10 sm:px-8 sm:pt-12">
+        {/* Redesigned Full-Bleed Gallery Hero Section — Theme A Emerald & Sun Yellow */}
+        <section
+          className="relative overflow-hidden text-white"
+          style={{
+            background:
+              'linear-gradient(145deg, #0E2A23 0%, #094524 58%, #0B7A35 100%)',
+          }}
+        >
+          {/* Subtle sun-yellow ambient glow */}
           <div
-            className="relative overflow-hidden rounded-[24px] border border-[#0B7A35]/40 p-6 text-white shadow-xl sm:rounded-[30px] sm:p-10 lg:p-12"
-            style={{
-              background:
-                'linear-gradient(145deg, #0E2A23 0%, #094524 58%, #0B7A35 100%)',
-            }}
-          >
-            {/* Subtle sun-yellow ambient glow */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
-              style={{ background: '#FECE04' }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full opacity-20 blur-3xl"
-              style={{ background: '#85D200' }}
-            />
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
+            style={{ background: '#FECE04' }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full opacity-20 blur-3xl"
+            style={{ background: '#85D200' }}
+          />
 
-            <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="relative z-10 mx-auto max-w-[1200px] px-5 pt-24 pb-12 sm:px-8 sm:pt-32 sm:pb-16">
+            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
               {/* Left Narrative Column */}
               <div className="min-w-0 lg:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#FECE04]/40 bg-[#0E2A23]/70 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FECE04]">

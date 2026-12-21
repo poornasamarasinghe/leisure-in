@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  DESTINATION_REGIONS,
   DESTINATIONS_DATA,
   type DestinationItem,
 } from '@/data/destinations';
@@ -11,8 +10,6 @@ import ImageSpace from '@/components/ui/ImageSpace';
 import CtaButton from '@/components/ui/CtaButton';
 
 type DestinationShowcaseProps = {
-  /** Show region filter pills (e.g. All, Cultural Triangle, Hill Country...) */
-  showFilters?: boolean;
   /** Initial grid count limit (shows a "Show All" toggle when limited) */
   initialLimit?: number;
 };
@@ -20,26 +17,19 @@ type DestinationShowcaseProps = {
 /**
  * DestinationShowcase — clean photo-first Sri Lanka destination grid.
  * Clicking any destination opens an editorial modal popup with description,
- * highlights, best time to visit, and next/prev destination navigation.
+ * highlights, and best time to visit.
  */
 export default function DestinationShowcase({
-  showFilters = true,
   initialLimit,
 }: DestinationShowcaseProps) {
-  const [region, setRegion] = useState<(typeof DESTINATION_REGIONS)[number]>('All');
   const [showAll, setShowAll] = useState(!initialLimit);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  const filtered = useMemo(() => {
-    if (region === 'All') return DESTINATIONS_DATA;
-    return DESTINATIONS_DATA.filter((d) => d.region === region);
-  }, [region]);
-
   const visible = useMemo(() => {
-    if (showAll || !initialLimit || region !== 'All') return filtered;
-    return filtered.slice(0, initialLimit);
-  }, [filtered, showAll, initialLimit, region]);
+    if (showAll || !initialLimit) return DESTINATIONS_DATA;
+    return DESTINATIONS_DATA.slice(0, initialLimit);
+  }, [showAll, initialLimit]);
 
   const selectedIndex = useMemo(
     () => DESTINATIONS_DATA.findIndex((d) => d.slug === selectedSlug),
@@ -57,16 +47,6 @@ export default function DestinationShowcase({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSelectedSlug(null);
-      } else if (e.key === 'ArrowRight') {
-        setSelectedSlug(
-          DESTINATIONS_DATA[(selectedIndex + 1) % DESTINATIONS_DATA.length].slug,
-        );
-      } else if (e.key === 'ArrowLeft') {
-        setSelectedSlug(
-          DESTINATIONS_DATA[
-            (selectedIndex - 1 + DESTINATIONS_DATA.length) % DESTINATIONS_DATA.length
-          ].slug,
-        );
       }
     };
 
@@ -75,44 +55,10 @@ export default function DestinationShowcase({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [selected, selectedIndex]);
-
-  const stepSelected = (delta: -1 | 1) => {
-    if (selectedIndex < 0) return;
-    const nextIdx =
-      (selectedIndex + delta + DESTINATIONS_DATA.length) % DESTINATIONS_DATA.length;
-    setSelectedSlug(DESTINATIONS_DATA[nextIdx].slug);
-  };
+  }, [selected]);
 
   return (
     <div>
-      {showFilters && (
-        <div
-          className="mb-8 flex flex-wrap justify-center gap-2 border-b border-[#D4E8DA] pb-6"
-          role="group"
-          aria-label="Filter Sri Lanka destinations by region"
-        >
-          {DESTINATION_REGIONS.map((item) => {
-            const active = region === item;
-            return (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setRegion(item)}
-                className={`rounded-full border px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition-colors ${
-                  active
-                    ? 'border-[#0B7A35] bg-[#0B7A35] text-white'
-                    : 'border-[#D4E8DA] bg-white text-[#0B7A35] hover:border-[#0B7A35]'
-                }`}
-              >
-                {item}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
       {/* Photo-first destination grid */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((dest) => (
@@ -157,7 +103,7 @@ export default function DestinationShowcase({
         ))}
       </div>
 
-      {initialLimit && region === 'All' && filtered.length > initialLimit && (
+      {initialLimit && DESTINATIONS_DATA.length > initialLimit && (
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
@@ -166,7 +112,7 @@ export default function DestinationShowcase({
           >
             {showAll
               ? 'Show Featured 6 Destinations'
-              : `View All ${filtered.length} Destinations`}
+              : `View All ${DESTINATIONS_DATA.length} Destinations`}
           </button>
           <Link
             href="/destinations"
@@ -188,14 +134,14 @@ export default function DestinationShowcase({
             if (e.target === e.currentTarget) setSelectedSlug(null);
           }}
         >
-          <div className="relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl">
-            {/* Hero Image Banner inside popup */}
-            <div className="relative h-52 w-full shrink-0 bg-[#0E2A23] sm:h-64">
+          <div className="relative flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl">
+            {/* Compact Hero Image Banner so description has maximum room */}
+            <div className="relative h-40 w-full shrink-0 bg-[#0E2A23] sm:h-48">
               <ImageSpace
                 src={selected.image}
                 label={selected.name}
                 objectPosition={selected.objectPosition}
-                sizes="(max-width: 768px) 100vw, 672px"
+                sizes="(max-width: 768px) 100vw, 768px"
                 ratio="16:9 · Destination Photo"
                 tone={selected.tone}
                 legibilityFade
@@ -210,26 +156,29 @@ export default function DestinationShowcase({
               >
                 ×
               </button>
-              <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-6">
+              <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:px-8 sm:py-5">
                 <span className="inline-block rounded-full bg-[#FECE04] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0E2A23]">
                   {selected.region}
                 </span>
                 <h2
                   id="dest-modal-title"
-                  className="font-display mt-2 text-2xl font-extrabold uppercase text-white sm:text-3xl"
+                  className="font-display mt-1.5 text-2xl font-extrabold uppercase text-white sm:text-3xl"
                 >
                   {selected.name}
                 </h2>
               </div>
             </div>
 
-            {/* Scrollable Body Content */}
-            <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain p-5 sm:p-7">
-              <p className="text-sm font-bold text-[#0B7A35]">{selected.tagline}</p>
-
-              <p className="text-sm leading-relaxed text-[#2D5E46] sm:text-base">
-                {selected.description}
-              </p>
+            {/* Spacious Scrollable Description Body */}
+            <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain p-5 sm:p-8">
+              <div className="space-y-2.5">
+                <p className="text-sm font-extrabold text-[#0B7A35] sm:text-base">
+                  {selected.tagline}
+                </p>
+                <p className="text-[15px] leading-relaxed text-[#2D5E46] sm:text-base sm:leading-7">
+                  {selected.description}
+                </p>
+              </div>
 
               <div className="border-t border-[#D4E8DA] pt-4">
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#0B7A35]">
@@ -255,46 +204,15 @@ export default function DestinationShowcase({
               </div>
             </div>
 
-            {/* Modal Footer Actions + Prev/Next */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D4E8DA] bg-[#EFF8F1]/60 px-5 py-4 sm:px-7">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Previous destination"
-                  onClick={() => stepSelected(-1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4E8DA] bg-white text-sm font-bold text-[#0E2A23] hover:border-[#0B7A35] hover:text-[#0B7A35]"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next destination"
-                  onClick={() => stepSelected(1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D4E8DA] bg-white text-sm font-bold text-[#0E2A23] hover:border-[#0B7A35] hover:text-[#0B7A35]"
-                >
-                  →
-                </button>
-                <span className="ml-1 text-xs font-bold text-[#2D5E46]">
-                  {selectedIndex + 1} / {DESTINATIONS_DATA.length}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                <CtaButton
-                  href="/tours"
-                  tone="green"
-                  className="!min-h-[40px] !pl-4 text-xs"
-                >
-                  View Packages
-                </CtaButton>
-                <CtaButton
-                  href="/contact"
-                  tone="yellow"
-                  className="!min-h-[40px] !pl-4 text-xs"
-                >
-                  Add to My Trip
-                </CtaButton>
-              </div>
+            {/* Clean Single-CTA Modal Footer */}
+            <div className="flex items-center justify-end border-t border-[#D4E8DA] bg-[#EFF8F1]/60 px-5 py-3.5 sm:px-8">
+              <CtaButton
+                href="/tours"
+                tone="green"
+                className="!min-h-[42px] !pl-5 text-xs sm:text-sm"
+              >
+                View Packages
+              </CtaButton>
             </div>
           </div>
         </div>

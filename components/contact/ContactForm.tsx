@@ -7,6 +7,7 @@ import {
   COUNTRY_CODES,
   focusFirstInvalid,
   formatDateRange,
+  getWhatsAppPlaceholder,
   validateChoice,
   validateCountryCode,
   validateDates,
@@ -284,7 +285,7 @@ export default function ContactForm() {
             onBlur={() => handleBlur('whatsapp')}
             aria-invalid={Boolean(errors.whatsapp)}
             aria-describedby={whatsappError ? 'c-whatsapp-error' : undefined}
-            placeholder={safeFields.countryCode === '+94' ? '77 123 4567' : 'Phone number'}
+            placeholder={getWhatsAppPlaceholder(safeFields.countryCode)}
             className={`${inputClass('whatsapp')} min-w-0 flex-1`}
           />
         </div>

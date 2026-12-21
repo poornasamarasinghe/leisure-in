@@ -62,6 +62,39 @@ export function validateCountryCode(value = ''): string | undefined {
   return undefined;
 }
 
+type CountryPhoneRule = {
+  min: number;
+  max: number;
+  example: string;
+  name: string;
+};
+
+const COUNTRY_PHONE_RULES: Record<string, CountryPhoneRule> = {
+  '+94': { min: 9, max: 9, example: '77 123 4567', name: 'Sri Lanka (+94)' },
+  '+44': { min: 10, max: 10, example: '7700 900123', name: 'UK (+44)' },
+  '+1': { min: 10, max: 10, example: '415 555 0123', name: 'USA / Canada (+1)' },
+  '+61': { min: 9, max: 9, example: '412 345 678', name: 'Australia (+61)' },
+  '+49': { min: 10, max: 11, example: '151 23456789', name: 'Germany (+49)' },
+  '+33': { min: 9, max: 9, example: '6 12 34 56 78', name: 'France (+33)' },
+  '+31': { min: 9, max: 9, example: '6 12345678', name: 'Netherlands (+31)' },
+  '+41': { min: 9, max: 9, example: '79 123 45 67', name: 'Switzerland (+41)' },
+  '+39': { min: 9, max: 10, example: '312 345 6789', name: 'Italy (+39)' },
+  '+34': { min: 9, max: 9, example: '612 34 56 78', name: 'Spain (+34)' },
+  '+91': { min: 10, max: 10, example: '98765 43210', name: 'India (+91)' },
+  '+971': { min: 9, max: 9, example: '50 123 4567', name: 'UAE (+971)' },
+  '+65': { min: 8, max: 8, example: '9123 4567', name: 'Singapore (+65)' },
+  '+60': { min: 9, max: 10, example: '12 345 6789', name: 'Malaysia (+60)' },
+  '+64': { min: 8, max: 10, example: '21 123 4567', name: 'New Zealand (+64)' },
+  '+81': { min: 9, max: 10, example: '90 1234 5678', name: 'Japan (+81)' },
+  '+82': { min: 9, max: 10, example: '10 1234 5678', name: 'South Korea (+82)' },
+  '+86': { min: 11, max: 11, example: '138 0013 8000', name: 'China (+86)' },
+};
+
+/** Return a country-specific example WhatsApp placeholder string. */
+export function getWhatsAppPlaceholder(countryCode = '+94'): string {
+  return COUNTRY_PHONE_RULES[countryCode]?.example ?? 'Phone number';
+}
+
 /** Validate a WhatsApp number against the chosen country code (E.164 rules). */
 export function validateWhatsAppNumber(
   localNumber = '',
@@ -87,8 +120,11 @@ export function validateWhatsAppNumber(
   const nationalDigits = digits.replace(/^0+/, '');
   if (!nationalDigits) return 'Please enter a valid WhatsApp number.';
 
-  if (countryCode === '+94' && nationalDigits.length !== 9) {
-    return 'Sri Lanka (+94) WhatsApp numbers should be 9 digits (e.g. 77 123 4567).';
+  const rule = COUNTRY_PHONE_RULES[countryCode];
+  if (rule && (nationalDigits.length < rule.min || nationalDigits.length > rule.max)) {
+    const countLabel =
+      rule.min === rule.max ? `${rule.min}` : `${rule.min}–${rule.max}`;
+    return `${rule.name} WhatsApp numbers should be ${countLabel} digits (e.g. ${rule.example}).`;
   }
 
   const totalE164Digits = codeDigits.length + nationalDigits.length;

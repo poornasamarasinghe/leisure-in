@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function DestinationsPage() {
   return (
-    <PageFrame>
+    <PageFrame home>
       <main>
         {/* Redesigned Editorial Hero Section — Full-bleed Jungle Emerald Canvas */}
         <section
@@ -36,7 +36,7 @@ export default function DestinationsPage() {
             style={{ background: '#85D200' }}
           />
 
-          <div className="relative z-10 mx-auto max-w-[1200px] px-5 pt-12 pb-14 sm:px-8 sm:pt-16 sm:pb-20">
+          <div className="relative z-10 mx-auto max-w-[1200px] px-5 pt-24 pb-12 sm:px-8 sm:pt-32 sm:pb-20">
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Left Narrative Column */}
               <div className="min-w-0 lg:col-span-6">
@@ -144,7 +144,7 @@ export default function DestinationsPage() {
           id="island-destinations"
           className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16"
         >
-          <DestinationShowcase showFilters />
+          <DestinationShowcase />
         </section>
 
         {/* Tailor-Made Destinations CTA */}

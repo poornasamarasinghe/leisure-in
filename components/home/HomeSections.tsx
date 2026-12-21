@@ -11,6 +11,7 @@ import SectionTag from '@/components/ui/SectionTag';
 import ImageSpace, { ImageSpaceTone } from '@/components/ui/ImageSpace';
 import CtaButton from '@/components/ui/CtaButton';
 import DestinationShowcase from '@/components/destinations/DestinationShowcase';
+import PackageRouteMap from '@/components/home/PackageRouteMap';
 import TourCard from '@/components/tours/TourCard';
 import { TOUR_PACKAGES } from '@/data/tours';
 
@@ -214,7 +215,7 @@ export default function HomeContent() {
           </CtaButton>
         </div>
 
-        <div className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {featuredTours.map((tour) => (
             <TourCard key={tour.slug} tour={tour} />
           ))}
@@ -245,6 +246,9 @@ export default function HomeContent() {
           </div>
         )}
       </section>
+
+      {/* 05B — Compact Animated Tour Package Route Map */}
+      <PackageRouteMap />
 
       {/* 06 — Scroll-Linked Plan Your Journey Route (modeled on Travel-Sample Section 06) */}
       <section className="bg-[#EFF8F1] py-16 sm:py-20">
@@ -322,7 +326,7 @@ export default function HomeContent() {
           </p>
         </div>
 
-        <DestinationShowcase showFilters initialLimit={6} />
+        <DestinationShowcase initialLimit={6} />
       </section>
 
       {/* 08 — Traveller Stories QuoteDeck */}

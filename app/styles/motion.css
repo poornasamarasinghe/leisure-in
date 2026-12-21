@@ -362,6 +362,27 @@
   box-shadow: 8px 20px 30px -8px rgba(62, 51, 40, 0.3) !important;
 }
 
+@keyframes lil-map-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.lil-map-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lil-map-pulse-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .lil-hero-letter,
@@ -373,6 +394,7 @@
   .lil-hero-dest-swap,
   .lil-hero-ticket-in,
   .lil-cloud-pass,
+  .lil-map-pulse-ring,
   .motion-flight-trail,
   .motion-compass-wheel,
   .motion-float-gentle,

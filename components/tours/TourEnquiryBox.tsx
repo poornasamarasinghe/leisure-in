@@ -3,14 +3,18 @@
 import React, { useId, useRef, useState } from 'react';
 import DateRangePicker from '@/components/ui/DateRangePicker';
 import {
+  COUNTRY_CODES,
   focusFirstInvalid,
   formatDateRange,
+  getWhatsAppPlaceholder,
   HOTEL_TIERS,
   validateChoice,
-  validateContact,
+  validateCountryCode,
   validateDates,
+  validateEmail,
   validateName,
   validateTravellers,
+  validateWhatsAppNumber,
 } from '@/lib/formValidation';
 
 type EnquiryFields = {
@@ -18,7 +22,9 @@ type EnquiryFields = {
   travellers: string;
   hotelTier: string;
   name: string;
-  contact: string;
+  email: string;
+  countryCode: string;
+  whatsapp: string;
 };
 
 type EnquiryField = keyof EnquiryFields;
@@ -29,12 +35,26 @@ const INITIAL_FIELDS: EnquiryFields = {
   travellers: '2',
   hotelTier: HOTEL_TIERS[1],
   name: '',
-  contact: '',
+  email: '',
+  countryCode: COUNTRY_CODES[0].code,
+  whatsapp: '',
 };
 
-const FIELD_ORDER: EnquiryField[] = ['dates', 'travellers', 'hotelTier', 'name', 'contact'];
+const FIELD_ORDER: EnquiryField[] = [
+  'dates',
+  'travellers',
+  'hotelTier',
+  'name',
+  'email',
+  'countryCode',
+  'whatsapp',
+];
 
-function validateField(field: EnquiryField, value: string): string | undefined {
+function validateField(
+  field: EnquiryField,
+  value: string,
+  allFields: EnquiryFields,
+): string | undefined {
   switch (field) {
     case 'dates':
       return validateDates(value, true);
@@ -44,8 +64,12 @@ function validateField(field: EnquiryField, value: string): string | undefined {
       return validateChoice(value, HOTEL_TIERS, 'hotel tier');
     case 'name':
       return validateName(value);
-    case 'contact':
-      return validateContact(value);
+    case 'email':
+      return validateEmail(value);
+    case 'countryCode':
+      return validateCountryCode(value);
+    case 'whatsapp':
+      return validateWhatsAppNumber(value, allFields.countryCode);
   }
 }
 
@@ -65,15 +89,29 @@ export default function TourEnquiryBox({
   const [submitted, setSubmitted] = useState(false);
 
   const updateField = (field: EnquiryField, value: string) => {
-    setFields({ ...safeFields, [field]: value });
+    const nextFields: EnquiryFields = { ...safeFields, [field]: value };
+    setFields(nextFields);
+
     if (touched[field]) {
-      setErrors((prev) => ({ ...prev, [field]: validateField(field, value) }));
+      setErrors((prev) => ({
+        ...prev,
+        [field]: validateField(field, value, nextFields),
+      }));
+    }
+    if (field === 'countryCode' && touched.whatsapp) {
+      setErrors((prev) => ({
+        ...prev,
+        whatsapp: validateWhatsAppNumber(nextFields.whatsapp, value),
+      }));
     }
   };
 
   const handleBlur = (field: EnquiryField) => {
     setTouched((prev) => ({ ...prev, [field]: true }));
-    setErrors((prev) => ({ ...prev, [field]: validateField(field, safeFields[field]) }));
+    setErrors((prev) => ({
+      ...prev,
+      [field]: validateField(field, safeFields[field], safeFields),
+    }));
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -82,7 +120,7 @@ export default function TourEnquiryBox({
     const nextTouched: Partial<Record<EnquiryField, boolean>> = {};
     for (const key of FIELD_ORDER) {
       nextTouched[key] = true;
-      const err = validateField(key, safeFields[key]);
+      const err = validateField(key, safeFields[key], safeFields);
       if (err) nextErrors[key] = err;
     }
     setTouched(nextTouched);
@@ -109,6 +147,8 @@ export default function TourEnquiryBox({
         : 'border-white/20 bg-white/10 focus:border-[#FECE04]'
     }`;
 
+  const whatsappError = errors.countryCode || errors.whatsapp;
+
   return (
     <aside className="rounded-[24px] bg-[#0E2A23] p-6 text-[#FFF8EB] shadow-xl lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/25">
       <div className="border-b border-white/15 pb-4">
@@ -132,7 +172,11 @@ export default function TourEnquiryBox({
             Thank you, <strong>{safeFields.name.trim()}</strong>. Your enquiry summary for{' '}
             <strong>{tourTitle}</strong> ({formatDateRange(safeFields.dates)} ·{' '}
             {safeFields.travellers} travellers · {safeFields.hotelTier}) has been prepared
-            for our Colombo planning team.
+            with Email <strong>{safeFields.email.trim()}</strong> and WhatsApp{' '}
+            <strong>
+              {safeFields.countryCode} {safeFields.whatsapp.trim()}
+            </strong>
+            .
           </p>
           <button
             type="button"
@@ -283,32 +327,90 @@ export default function TourEnquiryBox({
 
           <div>
             <label
-              htmlFor={`${uid}-contact`}
+              htmlFor={`${uid}-email`}
               className="mb-1 block text-xs font-bold text-[#FFF8EB]/85"
             >
-              Email or WhatsApp <span className="text-[#FECE04]">*</span>
+              Email Address <span className="text-[#FECE04]">*</span>
             </label>
             <input
-              id={`${uid}-contact`}
-              name="contact"
-              type="text"
+              id={`${uid}-email`}
+              name="email"
+              type="email"
+              autoComplete="email"
               required
               maxLength={254}
-              value={safeFields.contact}
-              onChange={(e) => updateField('contact', e.target.value)}
-              onBlur={() => handleBlur('contact')}
-              aria-invalid={Boolean(errors.contact)}
-              aria-describedby={errors.contact ? `${uid}-contact-error` : undefined}
-              placeholder="+44 7700 000000 / email"
-              className={inputClass('contact')}
+              value={safeFields.email}
+              onChange={(e) => updateField('email', e.target.value)}
+              onBlur={() => handleBlur('email')}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? `${uid}-email-error` : undefined}
+              placeholder="email@example.com"
+              className={inputClass('email')}
             />
-            {errors.contact && (
+            {errors.email && (
               <p
-                id={`${uid}-contact-error`}
+                id={`${uid}-email-error`}
                 role="alert"
                 className="mt-1 text-xs font-semibold text-[#FFB4AB]"
               >
-                {errors.contact}
+                {errors.email}
+              </p>
+            )}
+          </div>
+
+          <div className="min-w-0">
+            <label
+              htmlFor={`${uid}-whatsapp`}
+              className="mb-1 block text-xs font-bold text-[#FFF8EB]/85"
+            >
+              WhatsApp Number <span className="text-[#FECE04]">*</span>
+            </label>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <select
+                id={`${uid}-country-code`}
+                name="countryCode"
+                aria-label="WhatsApp country code"
+                value={safeFields.countryCode}
+                onChange={(e) => updateField('countryCode', e.target.value)}
+                onBlur={() => handleBlur('countryCode')}
+                aria-invalid={Boolean(errors.countryCode)}
+                className={`w-full max-w-full rounded-xl border px-2.5 py-2.5 text-sm font-semibold text-white focus:outline-none sm:w-[132px] sm:shrink-0 ${
+                  errors.countryCode
+                    ? 'border-[#FFB4AB] bg-[#153a30] focus:border-[#FFB4AB]'
+                    : 'border-white/20 bg-[#153a30] focus:border-[#FECE04]'
+                }`}
+              >
+                {COUNTRY_CODES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+
+              <input
+                id={`${uid}-whatsapp`}
+                name="whatsapp"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel-national"
+                required
+                maxLength={20}
+                value={safeFields.whatsapp}
+                onChange={(e) => updateField('whatsapp', e.target.value)}
+                onBlur={() => handleBlur('whatsapp')}
+                aria-invalid={Boolean(errors.whatsapp)}
+                aria-describedby={whatsappError ? `${uid}-whatsapp-error` : undefined}
+                placeholder={getWhatsAppPlaceholder(safeFields.countryCode)}
+                className={`${inputClass('whatsapp')} min-w-0 flex-1`}
+              />
+            </div>
+            {whatsappError && (
+              <p
+                id={`${uid}-whatsapp-error`}
+                role="alert"
+                className="mt-1 text-xs font-semibold text-[#FFB4AB]"
+              >
+                {whatsappError}
               </p>
             )}
           </div>

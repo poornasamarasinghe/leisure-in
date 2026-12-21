@@ -17,14 +17,14 @@ export default function TourCard({ tour }: { tour: TourPackage }) {
         transform: 'scale(0.94)',
       }}
       data-reveal-to="scale(1)"
-      className="h-full"
+      className="h-full w-full min-w-0"
     >
       <Link
         href={`/tours/${tour.slug}`}
-        className="lil-card-hover group flex h-full flex-col rounded-[22px] border border-[#D4E8DA]/80 bg-white p-3.5 shadow-[0_6px_24px_-10px_rgba(14,42,35,0.1)] no-underline"
+        className="lil-card-hover group flex h-full w-full min-w-0 flex-col rounded-[22px] border border-[#D4E8DA]/80 bg-white p-3.5 shadow-[0_6px_24px_-10px_rgba(14,42,35,0.1)] no-underline"
       >
         {/* Clean unobstructed photo */}
-        <div className="relative h-[225px] w-full overflow-hidden rounded-[16px] bg-[#0E2A23]">
+        <div className="relative h-[220px] w-full min-w-0 overflow-hidden rounded-[16px] bg-[#0E2A23]">
           <ImageSpace
             src={tour.imageSrc}
             label={tour.imageLabel}
@@ -42,7 +42,7 @@ export default function TourCard({ tour }: { tour: TourPackage }) {
         </div>
 
         {/* Centered editorial text with comfortable horizontal padding */}
-        <div className="flex flex-1 flex-col px-3 pt-5 pb-1.5 text-center">
+        <div className="flex min-w-0 flex-1 flex-col px-2.5 pt-5 pb-1.5 text-center sm:px-3">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0B7A35]">
             {tour.duration}
             {tour.customizable ? ' · 100% Customizable' : ''}
@@ -52,7 +52,7 @@ export default function TourCard({ tour }: { tour: TourPackage }) {
             {tour.title}
           </h3>
 
-          <p className="mt-1.5 truncate text-xs font-semibold text-[#2D5E46]/80">
+          <p className="mt-1.5 line-clamp-2 break-words text-xs font-semibold leading-relaxed text-[#2D5E46]/80">
             {tour.region}
           </p>
 

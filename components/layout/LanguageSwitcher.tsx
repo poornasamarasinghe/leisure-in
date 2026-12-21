@@ -182,7 +182,7 @@ export default function LanguageSwitcher() {
   return (
     <div
       ref={rootRef}
-      className="notranslate fixed right-0 top-1/2 z-50 -translate-y-1/2"
+      className="notranslate fixed right-0 bottom-5 z-50 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2"
       translate="no"
     >
       {/* Hidden mount point for Google Website Translator */}
@@ -226,7 +226,7 @@ export default function LanguageSwitcher() {
         <div
           role="listbox"
           aria-label="Translate website language"
-          className="absolute right-[calc(100%+8px)] top-1/2 z-50 flex max-h-[75vh] w-64 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-[#D4E8DA] bg-white p-2 shadow-[0_18px_40px_-10px_rgba(14,42,35,0.38)] sm:w-72"
+          className="absolute right-[calc(100%+8px)] bottom-0 z-50 flex max-h-[70vh] w-64 flex-col overflow-hidden rounded-2xl border border-[#D4E8DA] bg-white p-2 shadow-[0_18px_40px_-10px_rgba(14,42,35,0.38)] sm:bottom-auto sm:top-1/2 sm:max-h-[75vh] sm:w-72 sm:-translate-y-1/2"
         >
           <div className="shrink-0 space-y-2 border-b border-[#D4E8DA] pb-2">
             <div className="flex items-center justify-between px-1">
