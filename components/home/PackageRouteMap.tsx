@@ -259,17 +259,37 @@ export default function PackageRouteMap() {
     <section
       ref={sectionRef}
       id="package-routes"
-      className="border-t border-[#D4E8DA]/70 bg-[#F7FCF8] py-12 sm:py-16"
+      className="relative overflow-hidden border-y border-[#D4AF37]/25 bg-[#F4F0E6] py-8 sm:py-12"
+      style={{
+        backgroundImage:
+          'radial-gradient(circle at 78% 45%, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 52%), radial-gradient(circle at 14% 78%, rgba(18, 76, 54, 0.09) 0%, rgba(18, 76, 54, 0) 48%), linear-gradient(180deg, #F8F5EE 0%, #EFEAE0 100%)',
+      }}
     >
-      <div className="mx-auto grid max-w-[1140px] items-center gap-8 px-6 lg:grid-cols-12 sm:px-10">
+      {/* Subtle architectural cartographic grid + meridian rings */}
+      <div
+        aria-hidden="true"
+        className="lil-placeholder-grid-light pointer-events-none absolute inset-0 opacity-60"
+      />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 800 800"
+        fill="none"
+        className="pointer-events-none absolute -right-32 top-1/2 h-[640px] w-[640px] -translate-y-1/2 text-[#D4AF37]/20 sm:h-[760px] sm:w-[760px]"
+      >
+        <circle cx="400" cy="400" r="320" stroke="currentColor" strokeWidth="1" />
+        <circle cx="400" cy="400" r="230" stroke="currentColor" strokeWidth="0.8" strokeDasharray="5 9" />
+        <path d="M400 40V760M40 400H760" stroke="currentColor" strokeWidth="0.75" />
+      </svg>
+
+      <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-8 px-6 lg:grid-cols-12 lg:gap-12 sm:px-10">
         {/* Left: Compact Package Tabs & Animated Route Readout */}
         <div className="min-w-0 space-y-5 lg:col-span-6">
           <SectionTag label="Package Routes" />
-          <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#0E2A23] sm:text-4xl">
-            SEE WHERE EACH{' '}
-            <span className="text-[#0B7A35]">TOUR TAKES YOU</span>
+          <h2 className="font-display text-3xl font-medium tracking-tight text-[#0B221C] sm:text-4xl md:text-5xl">
+            See where each{' '}
+            <span className="italic text-[#124C36]">journey leads</span>
           </h2>
-          <p className="max-w-lg text-sm leading-relaxed text-[#2D5E46] sm:text-base">
+          <p className="max-w-lg text-sm leading-relaxed text-[#466357] sm:text-base">
             Select a package below to preview its live Sri Lanka circuit from ancient
             rock citadels and misty tea hills to wildlife safaris and southern beaches.
           </p>
@@ -289,10 +309,10 @@ export default function PackageRouteMap() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveRouteIndex(idx)}
-                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition-all sm:text-sm ${
+                  className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-all sm:text-[13px] ${
                     isSelected
-                      ? 'bg-[#0B7A35] text-white shadow-sm'
-                      : 'border border-[#D4E8DA] bg-white text-[#0E2A23] hover:border-[#0B7A35]'
+                      ? 'bg-[#0B221C] text-[#E5C158] shadow-sm'
+                      : 'border border-[#E3DED3] bg-white text-[#0B221C] hover:border-[#D4AF37]'
                   }`}
                 >
                   {pkg.label}
@@ -302,24 +322,24 @@ export default function PackageRouteMap() {
           </div>
 
           {/* Open Route Info & Stop Trail (no heavy cards) */}
-          <div className="space-y-3 border-t border-[#D4E8DA] pt-4">
+          <div className="space-y-3 border-t border-[#E3DED3] pt-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
-                <p className="font-display text-lg font-extrabold uppercase text-[#0E2A23]">
+                <p className="font-display text-xl font-semibold text-[#0B221C]">
                   {activePackage.duration}
                 </p>
-                <p className="text-xs text-[#2D5E46] sm:text-sm">
+                <p className="text-xs text-[#466357] sm:text-sm">
                   {activePackage.highlights}
                 </p>
               </div>
-              <span className="shrink-0 text-xs font-extrabold uppercase tracking-wider text-[#0B7A35]">
+              <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-[#8F6F22]">
                 ~{totalKm} km route
               </span>
             </div>
 
             {/* Live Stop Indicator */}
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="mr-1 font-bold uppercase tracking-wider text-[#0B7A35]">
+              <span className="mr-1 font-semibold uppercase tracking-wider text-[#8F6F22]">
                 {activePlace ? `Now at ${activePlace.name}:` : 'Stops:'}
               </span>
               {uniqueStopIds.map((id, idx) => {
@@ -330,18 +350,18 @@ export default function PackageRouteMap() {
                 return (
                   <React.Fragment key={id}>
                     <span
-                      className={`rounded-full px-2 py-0.5 font-semibold transition-colors ${
+                      className={`rounded-full px-2.5 py-0.5 font-medium transition-colors ${
                         isCurrent
-                          ? 'bg-[#FECE04] text-[#0E2A23] font-extrabold'
+                          ? 'bg-[#D4AF37] text-[#0B221C] font-semibold'
                           : isDone
-                          ? 'bg-[#D9EFE2] text-[#0E2A23]'
-                          : 'text-[#2D5E46]'
+                          ? 'bg-[#EBE7DC] text-[#0B221C]'
+                          : 'text-[#466357]'
                       }`}
                     >
                       {place.name}
                     </span>
                     {idx < uniqueStopIds.length - 1 && (
-                      <span aria-hidden="true" className="text-[#0B7A35]/45">
+                      <span aria-hidden="true" className="text-[#8F6F22]/45">
                         →
                       </span>
                     )}
@@ -358,9 +378,13 @@ export default function PackageRouteMap() {
           </div>
         </div>
 
-        {/* Right: Small Compact Animated Map */}
-        <div className="min-w-0 flex justify-center lg:col-span-6">
-          <div className="relative aspect-[7/10] w-full max-w-[255px] overflow-hidden rounded-3xl border border-[#144333] bg-gradient-to-br from-[#071E18] via-[#0B2E24] to-[#061813] shadow-[0_18px_45px_rgba(14,42,35,0.22)] select-none sm:max-w-[300px] lg:max-w-[325px]">
+        {/* Right: Animated Map */}
+        <div className="relative min-w-0 flex justify-center lg:col-span-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 m-auto h-[85%] w-[85%] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.14)_0%,rgba(18,76,54,0.08)_48%,transparent_72%)] blur-2xl"
+          />
+          <div className="relative aspect-[7/10] w-full max-w-[340px] overflow-hidden rounded-3xl border border-[#144333] bg-gradient-to-br from-[#071E18] via-[#0B2E24] to-[#061813] shadow-[0_22px_55px_rgba(14,42,35,0.26)] select-none sm:max-w-[380px] lg:max-w-[400px]">
             <svg
               viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
               className="block h-full w-full"
@@ -625,8 +649,8 @@ export default function PackageRouteMap() {
 
             {/* Persistent Compact Location Photo Card (preloaded per stop so images swap seamlessly) */}
             {activePlace && (
-              <div className="lil-map-postcard pointer-events-none absolute top-3 right-3 z-20 w-[108px] overflow-hidden rounded-xl border border-[#FECE04]/45 bg-[#061813]/92 p-1 shadow-[0_12px_28px_rgba(0,0,0,0.55)] backdrop-blur-md sm:w-[122px]">
-                <div className="relative h-[62px] w-full overflow-hidden rounded-lg bg-[#0B2E24] sm:h-[70px]">
+              <div className="lil-map-postcard pointer-events-none absolute top-2.5 right-2.5 z-20 w-[104px] overflow-hidden rounded-xl border border-[#FECE04]/45 bg-[#061813]/92 p-1 shadow-[0_12px_28px_rgba(0,0,0,0.55)] backdrop-blur-md sm:top-3.5 sm:right-3.5 sm:w-[152px]">
+                <div className="relative h-[60px] w-full overflow-hidden rounded-lg bg-[#0B2E24] sm:h-[92px]">
                   {uniqueStopIds.map((id) => {
                     const place = MAP_PLACE_BY_ID[id];
                     if (!place) return null;

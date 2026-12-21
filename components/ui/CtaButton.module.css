@@ -1,5 +1,4 @@
-/* CtaButton — pill CTA with colour sweep & rotating compass disc
-   modeled directly on Travel-Sample's CtaButton.module.css */
+/* CtaButton — refined luxury pill button with satin gold sweep & rotating compass arrow */
 
 .cta {
   position: relative;
@@ -10,14 +9,15 @@
   gap: 12px;
   width: fit-content;
   max-width: 100%;
-  min-height: 48px;
-  padding: 6px 6px 6px 20px;
-  border-radius: 100px;
+  min-height: 46px;
+  padding: 5px 5px 5px 20px;
+  border-radius: 999px;
   overflow: clip;
   will-change: transform;
   cursor: pointer;
   text-decoration: none;
   background-color: var(--cta-bg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
 .cta::after {
@@ -31,40 +31,40 @@
 }
 
 .yellow {
-  --cta-bg: var(--color-accent);
-  --cta-label: var(--color-ink);
-  --cta-border: rgba(14, 42, 35, 0.14);
-  --cta-sweep: var(--color-ink);
-  --cta-disc: var(--color-teal);
-  --cta-disc-border: rgba(255, 255, 255, 0.28);
-  --cta-hover-label: var(--color-warm);
-  --cta-hover-disc: var(--color-accent);
-  --cta-arrow: #ffffff;
-  --cta-hover-arrow: var(--color-ink);
+  --cta-bg: #d4af37;
+  --cta-label: #0b221c;
+  --cta-border: rgba(11, 34, 28, 0.14);
+  --cta-sweep: #0b221c;
+  --cta-disc: #0b221c;
+  --cta-disc-border: rgba(255, 255, 255, 0.18);
+  --cta-hover-label: #f8f4ea;
+  --cta-hover-disc: #e5c158;
+  --cta-arrow: #e5c158;
+  --cta-hover-arrow: #0b221c;
 }
 
 .green {
-  --cta-bg: var(--color-teal);
-  --cta-label: var(--color-white);
-  --cta-border: rgba(255, 255, 255, 0.2);
-  --cta-sweep: var(--color-accent);
-  --cta-disc: var(--color-accent);
-  --cta-disc-border: rgba(14, 42, 35, 0.15);
-  --cta-hover-label: var(--color-ink);
-  --cta-hover-disc: var(--color-ink);
-  --cta-arrow: var(--color-ink);
-  --cta-hover-arrow: var(--color-accent);
+  --cta-bg: #0b221c;
+  --cta-label: #f8f4ea;
+  --cta-border: rgba(212, 175, 55, 0.35);
+  --cta-sweep: #d4af37;
+  --cta-disc: rgba(212, 175, 55, 0.16);
+  --cta-disc-border: rgba(212, 175, 55, 0.45);
+  --cta-hover-label: #0b221c;
+  --cta-hover-disc: #0b221c;
+  --cta-arrow: #e5c158;
+  --cta-hover-arrow: #e5c158;
 }
 
 .outline {
-  --cta-bg: rgba(255, 255, 255, 0.12);
-  --cta-label: var(--color-white);
-  --cta-border: rgba(255, 255, 255, 0.45);
-  --cta-sweep: var(--color-white);
-  --cta-disc: rgba(255, 255, 255, 0.18);
-  --cta-disc-border: rgba(255, 255, 255, 0.35);
-  --cta-hover-label: var(--color-ink);
-  --cta-hover-disc: var(--color-teal);
+  --cta-bg: rgba(255, 255, 255, 0.08);
+  --cta-label: #ffffff;
+  --cta-border: rgba(255, 255, 255, 0.36);
+  --cta-sweep: #ffffff;
+  --cta-disc: rgba(255, 255, 255, 0.14);
+  --cta-disc-border: rgba(255, 255, 255, 0.32);
+  --cta-hover-label: #0b221c;
+  --cta-hover-disc: #0b221c;
   --cta-arrow: #ffffff;
   --cta-hover-arrow: #ffffff;
 }
@@ -78,12 +78,12 @@
   width: 12%;
   height: 100%;
   background-color: var(--cta-sweep);
-  border-radius: 100px;
+  border-radius: 999px;
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .label {
@@ -91,10 +91,11 @@
   z-index: 1;
   flex: none;
   white-space: nowrap;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   line-height: 1.15;
   color: var(--cta-label);
   transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1);
@@ -111,7 +112,7 @@
   height: 34px;
   background-color: var(--cta-disc);
   border: 1px solid var(--cta-disc-border);
-  border-radius: 100%;
+  border-radius: 999px;
   color: var(--cta-arrow);
   transition:
     background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
@@ -121,11 +122,15 @@
 
 .arrow {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    box-shadow: 0 10px 26px -8px rgba(11, 34, 28, 0.25);
+  }
+
   .cta:hover .sweep {
     opacity: 1;
     width: 100%;

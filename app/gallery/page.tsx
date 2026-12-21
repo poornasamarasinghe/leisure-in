@@ -6,6 +6,7 @@ import SectionTag from '@/components/ui/SectionTag';
 import ImageSpace from '@/components/ui/ImageSpace';
 import LetterReveal from '@/components/motion/LetterReveal';
 import CtaButton from '@/components/ui/CtaButton';
+import { WHATSAPP_GALLERY_IMAGES } from '@/data/galleryWhatsapp';
 
 export const metadata: Metadata = {
   title: 'Sri Lanka Travel Gallery',
@@ -64,7 +65,7 @@ export default function GalleryPage() {
             style={{ background: '#85D200' }}
           />
 
-          <div className="relative z-10 mx-auto max-w-[1200px] px-5 pt-24 pb-12 sm:px-8 sm:pt-32 sm:pb-16">
+          <div className="relative z-10 mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:px-8 sm:pt-28 sm:pb-12">
             <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
               {/* Left Narrative Column */}
               <div className="min-w-0 lg:col-span-7">
@@ -155,7 +156,7 @@ export default function GalleryPage() {
         <HangingPhotoGallery />
 
         {/* Island Regions Photo Grid */}
-        <section className="mx-auto max-w-[1200px] px-5 pt-14 sm:px-8">
+        <section className="mx-auto max-w-[1200px] px-5 pt-10 sm:px-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <SectionTag label="Island Moments" />
@@ -194,6 +195,39 @@ export default function GalleryPage() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
                   ratio={slot.ratio}
                   tone={slot.tone}
+                  className="h-full w-full"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Guest & Tour Moments (70 Photos) */}
+        <section className="mx-auto max-w-[1200px] px-5 pt-10 pb-6 sm:px-8 sm:pt-12">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <SectionTag label="On The Road" />
+              <h2 className="font-display mt-3 text-3xl font-extrabold uppercase text-[#0E2A23]">
+                Guest &amp; Tour Moments
+              </h2>
+            </div>
+            <p className="text-sm font-medium text-[#466357]">
+              {WHATSAPP_GALLERY_IMAGES.length} real snapshots from our private island journeys
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {WHATSAPP_GALLERY_IMAGES.map((src, index) => (
+              <div
+                key={src}
+                className="lil-card-hover h-[220px] overflow-hidden rounded-[20px] border border-[#D4E8DA] shadow-sm"
+              >
+                <ImageSpace
+                  src={src}
+                  label={`Sri Lanka Tour Moment ${index + 1}`}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                  ratio="4:3"
+                  tone={index % 2 === 0 ? 'emerald' : 'sun'}
                   className="h-full w-full"
                 />
               </div>

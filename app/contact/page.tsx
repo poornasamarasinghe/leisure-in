@@ -6,6 +6,7 @@ import PageHeader from '@/components/ui/PageHeader';
 import SectionTag from '@/components/ui/SectionTag';
 import ImageSpace from '@/components/ui/ImageSpace';
 import ContactForm from '@/components/contact/ContactForm';
+import { InstagramIcon, TikTokIcon } from '@/components/ui/SocialIcons';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -46,15 +47,30 @@ export default function ContactPage() {
               <div className="divide-y divide-[#D4E8DA] border-y border-[#D4E8DA]">
                 <div className="py-4">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
+                    Phone · Call Direct
+                  </p>
+                  <a
+                    href="tel:+94777861705"
+                    className="font-display mt-1 inline-block text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
+                  >
+                    +94 77 786 1705
+                  </a>
+                  <p className="mt-1 text-xs text-[#2D5E46]">
+                    Speak directly with our Sri Lanka travel coordinators
+                  </p>
+                </div>
+
+                <div className="py-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
                     WhatsApp · 24/7 Support
                   </p>
                   <a
-                    href="https://wa.me/94770000000"
+                    href="https://wa.me/94777861705"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-display mt-1 inline-block text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
                   >
-                    +94 77 000 0000
+                    +94 77 786 1705
                   </a>
                   <p className="mt-1 text-xs text-[#2D5E46]">
                     Fastest for quick itinerary ideas &amp; live flight arrival updates
@@ -73,6 +89,100 @@ export default function ContactPage() {
                   </a>
                   <p className="mt-1 text-xs text-[#2D5E46]">
                     Ideal for full multi-day round-tour quotes &amp; hotel lists
+                  </p>
+                </div>
+
+                <div className="py-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
+                    Instagram · Daily Sri Lanka Moments
+                  </p>
+                  <a
+                    href="https://www.instagram.com/leisureinlankatour"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-display mt-1 inline-flex items-center gap-1.5 text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
+                  >
+                    <InstagramIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
+                    <span>@leisureinlankatour</span>
+                  </a>
+                  <p className="mt-1 text-xs text-[#2D5E46]">
+                    Scenic highlights, stays &amp; traveller stories across the island
+                  </p>
+                </div>
+
+                <div className="py-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
+                    TikTok · Sri Lanka Tour Clips
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <a
+                      href="https://www.tiktok.com/@indika.karunadasa"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-display inline-flex items-center gap-1.5 text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
+                    >
+                      <TikTokIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
+                      <span>@indika.karunadasa</span>
+                    </a>
+                    <a
+                      href="https://www.tiktok.com/@indikakarunadasa7"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-display inline-flex items-center gap-1.5 text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
+                    >
+                      <TikTokIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
+                      <span>@indikakarunadasa7</span>
+                    </a>
+                  </div>
+                  <p className="mt-1.5 text-xs text-[#2D5E46]">
+                    Watch real Sri Lanka road trips, wildlife sightings &amp; guest moments
+                  </p>
+                </div>
+
+                <div className="py-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
+                    Instagram · Daily Sri Lanka Moments
+                  </p>
+                  <a
+                    href="https://www.instagram.com/leisureinlankatour"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-display mt-1 inline-flex items-center gap-1.5 text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
+                  >
+                    <InstagramIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
+                    <span>@leisureinlankatour</span>
+                  </a>
+                  <p className="mt-1 text-xs text-[#2D5E46]">
+                    Scenic highlights, stays &amp; traveller stories across the island
+                  </p>
+                </div>
+
+                <div className="py-4">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
+                    TikTok · Sri Lanka Tour Clips
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <a
+                      href="https://www.tiktok.com/@indika.karunadasa"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-display inline-flex items-center gap-1.5 text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
+                    >
+                      <TikTokIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
+                      <span>@indika.karunadasa</span>
+                    </a>
+                    <a
+                      href="https://www.tiktok.com/@indikakarunadasa7"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-display inline-flex items-center gap-1.5 text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
+                    >
+                      <TikTokIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
+                      <span>@indikakarunadasa7</span>
+                    </a>
+                  </div>
+                  <p className="mt-1.5 text-xs text-[#2D5E46]">
+                    Watch real Sri Lanka road trips, wildlife sightings &amp; guest moments
                   </p>
                 </div>
 

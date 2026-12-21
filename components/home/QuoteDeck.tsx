@@ -23,8 +23,8 @@ const STORIES: {
       'Having our own driver-guide meant we climbed Sigiriya early before the heat and stopped at roadside fruit stalls whenever we wished.',
     author: 'Sarah & Mark H.',
     trip: '10 to 14 Day Complete Sri Lanka',
-    background: '#FFF8EB',
-    color: '#0E2A23',
+    background: '#FFFFFF',
+    color: '#0B221C',
   },
   {
     slotLabel: 'Guest Photo · Ella Scenic Train',
@@ -35,8 +35,8 @@ const STORIES: {
       'From Kandy’s temple drums to the misty morning train into Ella, every transfer and hotel check-in felt effortless.',
     author: 'Daniel K.',
     trip: '5-Day Sri Lanka Highlights',
-    background: '#FECE04',
-    color: '#0E2A23',
+    background: '#0B221C',
+    color: '#F8F4EA',
   },
   {
     slotLabel: 'Guest Photo · Yala Jeep Safari',
@@ -47,8 +47,8 @@ const STORIES: {
       'Our tracker spotted elephants and a leopard at dawn in Yala, and our WhatsApp concierge adjusted our beach pickup within minutes.',
     author: 'Elena & Tom R.',
     trip: '7-Day Cultural Journey',
-    background: '#0B7A35',
-    color: '#FFF8EB',
+    background: '#124C36',
+    color: '#F8F4EA',
   },
   {
     slotLabel: 'Guest Photo · Beachfront Honeymoon',
@@ -59,8 +59,8 @@ const STORIES: {
       'Warm local hospitality from start to finish. Galle Fort’s cobbled lanes and quiet coastal mornings were unforgettable.',
     author: 'Priya & Liam D.',
     trip: 'Custom Private Tour',
-    background: '#0E2A23',
-    color: '#FFF8EB',
+    background: '#EBE3CE',
+    color: '#0B221C',
   },
 ];
 

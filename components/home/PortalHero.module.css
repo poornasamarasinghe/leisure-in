@@ -1,0 +1,147 @@
+/* Editorial Atelier Showcase Hero — Quiet Ceylon Luxury */
+
+.heroSection {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at 78% 34%, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0) 52%),
+    radial-gradient(circle at 14% 72%, rgba(18, 76, 54, 0.055) 0%, rgba(18, 76, 54, 0) 48%),
+    #fcfbf8;
+}
+
+.meridianBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.titleStage {
+  position: relative;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+}
+
+.titleItem {
+  position: absolute;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.titleItem[data-active='true'] {
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.actTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 5.4vw, 5.15rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: #0b221c;
+}
+
+.galleryCanvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow:
+    0 32px 72px -24px rgba(11, 34, 28, 0.24),
+    0 8px 24px -6px rgba(11, 34, 28, 0.1);
+  background: #ede9df;
+}
+
+.galleryPlate {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.galleryPlate[data-active='true'] {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.galleryPlate[data-active='true'] .galleryPhoto {
+  animation: atelierKenBurns 6.8s ease-out forwards;
+}
+
+.galleryPhoto {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+@keyframes atelierKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.chapterProgress {
+  animation: chapterFill 5.6s linear forwards;
+}
+
+@keyframes chapterFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 1023px) {
+  .titleStage {
+    min-height: 92px;
+    justify-content: center;
+  }
+
+  .titleItem {
+    text-align: center;
+  }
+
+  .actTitle {
+    font-size: clamp(2.5rem, 8.6vw, 3.85rem);
+  }
+
+  .galleryCanvas {
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleItem,
+  .galleryPlate {
+    transition: none;
+  }
+
+  .galleryPlate[data-active='true'] .galleryPhoto,
+  .chapterProgress {
+    animation: none;
+    transform: none;
+  }
+}

@@ -1,32 +1,33 @@
 /* ==========================================================================
-   DESIGN TOKENS — Leisure In Lanka Tours (Theme A: Emerald Elephant)
+   DESIGN TOKENS — Leisure In Lanka Tours (Quiet Ceylon Luxury Palette)
    ========================================================================== */
 
 :root {
-  /* Core Theme A Palette */
-  --color-ink: #0e2a23;          /* Jungle Ink: primary dark text, hero base, footer */
-  --color-teal: #0b7a35;         /* Leaf Green: headings, bands, links */
-  --color-teal-soft: #2d5e46;    /* Soft Forest: body copy, secondary text */
-  --color-accent: #fece04;       /* Sun Yellow: primary CTA buttons, badges */
-  --color-ocean: #0369c4;        /* Deep Ocean: coastal & accent highlights */
-  --color-chilli: #d0141b;       /* Chilli Red: special offer accents */
-  --color-lime: #85d200;         /* Fresh highlight */
+  /* Core Luxury Ceylon Palette */
+  --color-ink: #0b221c;          /* Deep Cypress Obsidian */
+  --color-teal: #124c36;         /* Botanical Ceylon Emerald */
+  --color-teal-soft: #466357;    /* Muted Sage Slate */
+  --color-accent: #d4af37;       /* Warm Champagne Ceylon Gold */
+  --color-accent-bright: #e5c158;
+  --color-ocean: #1b4d63;        /* Deep Coastal Indigo */
+  --color-chilli: #a62626;       /* Muted Terracotta Crimson */
+  --color-lime: #7a9a3b;
 
   /* Surfaces */
-  --color-white: #ffffff;
-  --color-cream: #eff8f1;        /* Mint Mist: soft alternating sections */
-  --color-warm: #fff8eb;         /* Warm Cream: postcards, paper tags */
-  --color-mist: #d4e8da;         /* Hairline borders */
-  --color-ice: #e6f4ea;          /* Pale green fills */
+  --color-white: #fcfbf8;        /* Warm Alabaster Ivory */
+  --color-cream: #f3f1eb;        /* Travertine Stone */
+  --color-warm: #f8f4ea;         /* Warm Linen */
+  --color-mist: #e3ded3;         /* Warm Sand Hairlines */
+  --color-ice: #ebe7dc;
 
-  /* Warm browns (signposts, wooden clothespins) */
-  --color-brown-dark: #3e3328;
+  /* Warm earth accents */
+  --color-brown-dark: #2c241d;
   --color-brown: #453528;
-  --color-brown-mid: #704623;
-  --color-brown-warm: #8e532c;
+  --color-brown-mid: #70553a;
+  --color-brown-warm: #8e6c47;
 
-  /* Typography — local-first rounded heading + readable sans + handwritten accent */
-  --font-display: 'Outfit', 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Nunito Sans', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-hand: 'Just Another Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+  /* Typography — editorial serif display + clean geometric sans */
+  --font-display: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-hand: var(--font-cormorant), Georgia, serif;
 }

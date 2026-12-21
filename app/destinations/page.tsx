@@ -36,7 +36,7 @@ export default function DestinationsPage() {
             style={{ background: '#85D200' }}
           />
 
-          <div className="relative z-10 mx-auto max-w-[1200px] px-5 pt-24 pb-12 sm:px-8 sm:pt-32 sm:pb-20">
+          <div className="relative z-10 mx-auto max-w-[1200px] px-5 pt-24 pb-10 sm:px-8 sm:pt-28 sm:pb-12">
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
               {/* Left Narrative Column */}
               <div className="min-w-0 lg:col-span-6">
@@ -142,7 +142,7 @@ export default function DestinationsPage() {
 
         <section
           id="island-destinations"
-          className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16"
+          className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 sm:py-10"
         >
           <DestinationShowcase />
         </section>

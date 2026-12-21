@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import CtaButton from '@/components/ui/CtaButton';
 import { TOUR_PACKAGES } from '@/data/tours';
 
@@ -20,9 +20,35 @@ export default function Navigation({ overlay = false }: { overlay?: boolean }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileToursOpen, setMobileToursOpen] = useState(false);
+  const [inHero, setInHero] = useState(overlay);
+
+  useEffect(() => {
+    if (!overlay) return;
+
+    const checkHero = () => {
+      const heroEl = document.querySelector('#home-hero section');
+      if (!heroEl) {
+        setInHero(window.scrollY < 560);
+        return;
+      }
+      const rect = heroEl.getBoundingClientRect();
+      setInHero(rect.bottom > 88);
+    };
+
+    const rafId = window.requestAnimationFrame(checkHero);
+    window.addEventListener('scroll', checkHero, { passive: true });
+    window.addEventListener('resize', checkHero, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', checkHero);
+      window.removeEventListener('resize', checkHero);
+    };
+  }, [overlay]);
 
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+
+  const transparentHeroHeader = overlay && inHero && !mobileOpen;
 
   return (
     <header
@@ -33,11 +59,22 @@ export default function Navigation({ overlay = false }: { overlay?: boolean }) {
       }
     >
       <div
-        className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 rounded-[20px] border px-4 py-2.5 shadow-lg backdrop-blur-md"
-        style={{
-          backgroundColor: 'rgba(14, 42, 35, 0.92)',
-          borderColor: 'rgba(255, 248, 235, 0.2)',
-        }}
+        className={`mx-auto flex max-w-[1200px] items-center justify-between gap-2 rounded-full border px-4 py-2 transition-all duration-300 sm:gap-4 sm:px-5 ${
+          transparentHeroHeader
+            ? 'border-transparent bg-transparent shadow-none backdrop-blur-none'
+            : 'shadow-[0_14px_40px_-10px_rgba(0,0,0,0.45)] backdrop-blur-xl'
+        }`}
+        style={
+          transparentHeroHeader
+            ? {
+                backgroundColor: 'transparent',
+                borderColor: 'transparent',
+              }
+            : {
+                backgroundColor: 'rgba(7, 20, 16, 0.82)',
+                borderColor: 'rgba(212, 175, 55, 0.25)',
+              }
+        }
       >
         <Link
           href="/"
@@ -50,14 +87,14 @@ export default function Navigation({ overlay = false }: { overlay?: boolean }) {
             width={175}
             height={61}
             priority
-            className="h-10 w-auto max-w-[175px] object-contain sm:h-11 sm:max-w-none"
+            className="h-10 w-auto max-w-[148px] object-contain sm:h-11 sm:max-w-none"
           />
         </Link>
 
         {/* Desktop links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-[14px] border border-white/15 bg-white/[0.04] p-1 lg:flex"
+          className="hidden items-center gap-1 lg:flex"
         >
           {NAV_LINKS.map((item) => {
             const active = isActive(item.href);
@@ -66,10 +103,10 @@ export default function Navigation({ overlay = false }: { overlay?: boolean }) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`rounded-[10px] px-3.5 py-2 text-sm font-bold transition-colors ${
+                className={`rounded-full px-3.5 py-2 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors ${
                   active
-                    ? 'bg-white/15 text-[#FECE04]'
-                    : 'text-[#FFF8EB] hover:bg-white/10 hover:text-[#FECE04]'
+                    ? 'bg-white/10 text-[#E5C158]'
+                    : 'text-[#F8F4EA]/90 hover:text-[#E5C158]'
                 }`}
               >
                 {item.label}

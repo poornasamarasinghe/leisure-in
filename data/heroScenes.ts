@@ -5,6 +5,7 @@ export type HeroScene = {
   subtitle: string;
   slotLabel: string;
   image: string;
+  objectPosition?: string;
   tone: ImageSpaceTone;
   tag: string;
 };
@@ -35,9 +36,18 @@ export const HERO_SCENES: HeroScene[] = [
     tag: 'Wildlife & Nature',
   },
   {
+    name: 'Birdlife & Lagoons',
+    subtitle: 'Golden-hour river safaris, mangroves & serene sanctuaries',
+    slotLabel: 'Hero Scene 04 · Sri Lanka River & Lagoon Birdlife',
+    image: '/hero8.webp',
+    objectPosition: '66% 40%',
+    tone: 'sun',
+    tag: 'Nature & Lagoons',
+  },
+  {
     name: 'Galle & South Coast',
     subtitle: 'UNESCO fort ramparts, turquoise bays & golden sunsets',
-    slotLabel: 'Hero Scene 04 · Galle Fort & Palm Bay',
+    slotLabel: 'Hero Scene 05 · Galle Fort & Palm Bay',
     image: '/mirissa3.webp',
     tone: 'ocean',
     tag: 'Beach & Coast',

@@ -180,7 +180,7 @@ export function validateContact(value = ''): string | undefined {
   }
 
   if (!PHONE_CHARS_RE.test(trimmed)) {
-    return 'Enter a valid email or phone/WhatsApp number (e.g. +94 77 000 0000).';
+    return 'Enter a valid email or phone/WhatsApp number (e.g. +94 77 123 4567).';
   }
   const digits = trimmed.replace(/\D/g, '');
   if (digits.length < 7 || digits.length > 15) {

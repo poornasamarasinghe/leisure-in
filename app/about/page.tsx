@@ -116,7 +116,7 @@ export default function AboutPage() {
         </section>
 
         {/* Values */}
-        <section className="bg-[#EFF8F1] py-14 sm:py-16">
+        <section className="bg-[#EFF8F1] py-10 sm:py-12">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
             <div className="text-center">
               <SectionTag label="Our Values" />

@@ -73,17 +73,17 @@ const PRINTS: {
  */
 export default function HangingPhotoGallery() {
   return (
-    <section className="overflow-hidden bg-[#EFF8F1] py-16 sm:py-20">
+    <section className="overflow-hidden bg-[#FCFBF8] py-10 sm:py-12">
       <div className="mx-auto max-w-[1200px] px-6 text-center sm:px-10">
         <SectionTag label="Postcards From Sri Lanka" />
-        <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
-          <LetterReveal text="COLLECT MOMENTS," />{' '}
-          <span className="text-[#0E2A23]">
-            <LetterReveal text="NOT THINGS." />
+        <h2 className="font-display mt-4 text-4xl font-medium tracking-tight text-[#0B221C] sm:text-5xl">
+          <LetterReveal text="Collect moments," />{' '}
+          <span className="italic text-[#124C36]">
+            <LetterReveal text="not things." />
           </span>
         </h2>
         <p
-          className="mx-auto mt-3 max-w-xl text-base text-[#2D5E46]"
+          className="mx-auto mt-3 max-w-xl text-sm text-[#466357] sm:text-base"
           style={{ willChange: 'transform', opacity: '0', transform: 'translateY(24px)' }}
         >
           Drag or hover the hanging postcards below—snapshots captured across Sri
@@ -92,7 +92,7 @@ export default function HangingPhotoGallery() {
       </div>
 
       {/* Clothesline rope + continuous Ticker */}
-      <div className="relative mt-12">
+      <div className="relative mt-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-3 z-0 h-1.5"

@@ -54,43 +54,22 @@ export default function HomeContent() {
 
   return (
     <main>
-      {/* 01 — Interactive Hero Image Gallery */}
+      {/* 01 — Compact 4-Act 3D Hero + Anchored Trust Highlights */}
       <Section01InteractiveHero />
 
-      {/* 02 — Editorial Trust Strip (clean hairline columns, zero nested boxes) */}
-      <section className="border-b border-[#D4E8DA] bg-white">
-        <div className="mx-auto grid max-w-[1200px] divide-y divide-[#D4E8DA] px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
-          {[
-            { badge: '★ 5.0 Guest Rated', sub: 'Verified private round tours across Sri Lanka' },
-            { badge: 'Private Driver-Guides', sub: 'Licensed, English-speaking local hosts' },
-            { badge: '24/7 WhatsApp Care', sub: 'Fast custom quotes & live on-trip support' },
-          ].map((item) => (
-            <div
-              key={item.badge}
-              className="flex flex-col justify-center py-5 text-center sm:px-6 sm:text-left first:sm:pl-0 last:sm:pr-0"
-            >
-              <span className="font-display text-sm font-extrabold uppercase tracking-wide text-[#0B7A35]">
-                {item.badge}
-              </span>
-              <span className="mt-0.5 text-xs font-semibold text-[#2D5E46]">{item.sub}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 03 — Travel Styles Marquee Ticker (modeled on Travel-Sample Section 02) */}
-      <section className="py-16 sm:py-20">
+      {/* 03 — Travel Styles Marquee Ticker */}
+      <section className="bg-[#FCFBF8] py-10 sm:py-12">
         <div className="mx-auto max-w-[1200px] px-6 text-center sm:px-10">
-          <SectionTag label="Tour Categories" />
-          <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
-            <LetterReveal text="DISCOVER" />{' '}
-            <span className="text-[#0E2A23] underline decoration-[#FECE04] decoration-4 underline-offset-8">
-              <LetterReveal text="Adventures" />
+          <SectionTag label="Curated Experiences" />
+          <h2 className="font-display mt-4 text-4xl font-medium tracking-tight text-[#0B221C] sm:text-5xl lg:text-6xl">
+            <LetterReveal text="Experiences" />{' '}
+            <span className="italic text-[#124C36]">
+              <LetterReveal text="crafted" />
             </span>{' '}
-            <LetterReveal text="THAT FIT YOU" />
+            <LetterReveal text="around you" />
           </h2>
           <p
-            className="mx-auto mt-3 max-w-xl text-base text-[#2D5E46]"
+            className="mx-auto mt-3 max-w-xl text-sm text-[#466357] sm:text-base"
             style={{ willChange: 'transform', opacity: '0', transform: 'translateY(20px)' }}
           >
             Browse Sri Lanka by mood—ancient heritage, misty highlands, wildlife parks,
@@ -98,7 +77,7 @@ export default function HomeContent() {
           </p>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-7">
           <Ticker
             velocity={55}
             phoneVelocity={38}
@@ -117,7 +96,7 @@ export default function HomeContent() {
               <li key={style.title} className="shrink-0">
                 <Link
                   href="/tours"
-                  className="lil-card-hover relative block h-[340px] w-[250px] overflow-hidden rounded-[20px] border border-[#D4E8DA] shadow-md no-underline sm:h-[370px] sm:w-[275px]"
+                  className="lil-card-hover relative block h-[340px] w-[250px] overflow-hidden rounded-[20px] border border-[#E3DED3] shadow-sm no-underline sm:h-[370px] sm:w-[275px]"
                 >
                   <ImageSpace
                     src={style.image}
@@ -131,14 +110,11 @@ export default function HomeContent() {
                     badgePosition="top-right"
                     className="h-full w-full"
                   />
-                  <span className="absolute top-3.5 left-3.5 z-20 rounded-md bg-[#FFF8EB] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
-                    Travel Your Way
-                  </span>
-                  <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between p-4">
-                    <h3 className="font-display text-2xl font-extrabold text-white">
+                  <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between p-5">
+                    <h3 className="font-display text-2xl font-medium italic tracking-wide text-white">
                       {style.title}
                     </h3>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FECE04] text-[#0E2A23]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/40 bg-white/10 text-xs text-white backdrop-blur-sm transition-colors hover:border-[#E5C158] hover:text-[#E5C158]">
                       →
                     </span>
                   </div>
@@ -149,25 +125,25 @@ export default function HomeContent() {
         </div>
       </section>
 
-      {/* 04 — Interactive Promise Signposts (modeled on Travel-Sample Section 03) */}
-      <section className="bg-[#EFF8F1] py-16 sm:py-20">
+      {/* 04 — Interactive Promise Signposts */}
+      <section className="bg-[#F3F1EB] py-10 sm:py-12">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 lg:grid-cols-12 sm:px-10">
           <div className="min-w-0 lg:col-span-5">
             <SectionTag label="Why Leisure In Lanka" />
-            <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
-              <LetterReveal text="LOCAL CARE AT" />{' '}
-              <span className="text-[#0E2A23]">
-                <LetterReveal text="EVERY MILE." />
+            <h2 className="font-display mt-4 text-4xl font-medium tracking-tight text-[#0B221C] sm:text-5xl">
+              <LetterReveal text="Quiet care at" />{' '}
+              <span className="italic text-[#124C36]">
+                <LetterReveal text="every mile." />
               </span>
             </h2>
             <p
-              className="mt-4 text-base leading-relaxed text-[#2D5E46]"
+              className="mt-4 text-sm leading-relaxed text-[#466357] sm:text-base"
               style={{ willChange: 'transform', opacity: '0', transform: 'translateY(20px)' }}
             >
-              Tap each directional signpost to see how our private driver-guides and
-              planning team look after every stage of your trip.
+              Tap each milestone below to see how our private driver-guides and
+              concierge team care for every detail of your island stay.
             </p>
-            <div className="mt-6 h-[210px] overflow-hidden rounded-[22px] border border-[#D4E8DA] shadow-md">
+            <div className="mt-6 h-[220px] overflow-hidden rounded-[22px] border border-[#E3DED3] shadow-sm">
               <ImageSpace
                 src="/safari-guests-jeep.webp"
                 label="Feature Photo · Driver-Guide & Guests"
@@ -196,18 +172,18 @@ export default function HomeContent() {
       </section>
 
       {/* 05 — Popular Tour Packages */}
-      <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
+      <section className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8 sm:py-12">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionTag label="Featured Packages" />
-            <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
-              <LetterReveal text="POPULAR SRI LANKA" />{' '}
-              <span className="text-[#0E2A23]">
-                <LetterReveal text="TOURS" />
+            <SectionTag label="Featured Journeys" />
+            <h2 className="font-display mt-4 text-4xl font-medium tracking-tight text-[#0B221C] sm:text-5xl lg:text-6xl">
+              <LetterReveal text="Signature Sri Lanka" />{' '}
+              <span className="italic text-[#124C36]">
+                <LetterReveal text="Tours" />
               </span>
             </h2>
-            <p className="mt-2 text-sm font-semibold text-[#2D5E46]">
-              5-Day, 7-Day, and 10–14 Day private itineraries plus a 100% Customizable Private Tour option.
+            <p className="mt-2.5 text-sm text-[#466357] sm:text-base">
+              5-Day, 7-Day, and 10–14 Day private itineraries, plus a 100% Customizable Private Tour option.
             </p>
           </div>
           <CtaButton href="/tours" tone="yellow">
@@ -215,23 +191,23 @@ export default function HomeContent() {
           </CtaButton>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
           {featuredTours.map((tour) => (
             <TourCard key={tour.slug} tour={tour} compact />
           ))}
         </div>
 
-        {/* Customizing Option Editorial Strip (open layout, no boxed card) */}
+        {/* Customizing Option Editorial Strip */}
         {customTour && (
-          <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-[#D4E8DA] pt-10 lg:flex-row lg:items-center">
+          <div className="mt-9 flex flex-col items-start justify-between gap-6 border-t border-[#E3DED3] pt-7 lg:flex-row lg:items-center">
             <div className="space-y-2">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#0B7A35]">
-                Customizing Option · Flexible Dates
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8F6F22]">
+                Bespoke Designing · Flexible Dates
               </p>
-              <h3 className="font-display text-2xl font-extrabold uppercase text-[#0E2A23] sm:text-3xl">
+              <h3 className="font-display text-3xl font-medium text-[#0B221C] sm:text-4xl">
                 {customTour.title}
               </h3>
-              <p className="max-w-2xl text-sm leading-relaxed text-[#2D5E46]">
+              <p className="max-w-2xl text-sm leading-relaxed text-[#466357]">
                 {customTour.summary}
               </p>
             </div>
@@ -250,50 +226,43 @@ export default function HomeContent() {
       {/* 05B — Compact Animated Tour Package Route Map */}
       <PackageRouteMap />
 
-      {/* 06 — Scroll-Linked Plan Your Journey Route (modeled on Travel-Sample Section 06) */}
-      <section className="bg-[#EFF8F1] py-16 sm:py-20">
+      {/* 06 — Plan Your Journey Route */}
+      <section className="bg-[#F3F1EB] py-10 sm:py-12">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 lg:grid-cols-12 sm:px-10">
-          <div className="relative min-w-0 space-y-5 lg:col-span-6">
-            {/* Scroll-linked rotating stamp */}
-            <div
-              data-spin-on-scroll=""
-              aria-hidden="true"
-              className="mb-2 inline-flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-[#0B7A35] bg-[#FECE04] text-center text-[10px] font-extrabold uppercase tracking-wider text-[#0E2A23] shadow-sm"
-            >
-              GO SEE
-              <br />
-              LANKA
-            </div>
+          <div className="min-w-0 lg:col-span-6">
+            <OpenAirFlightRoute />
+          </div>
 
+          <div className="relative min-w-0 space-y-5 lg:col-span-6">
             <SectionTag label="How It Works" />
-            <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
-              <LetterReveal text="FROM IDEA TO" />{' '}
-              <span className="text-[#0E2A23]">
-                <LetterReveal text="ISLAND ROAD" />
+            <h2 className="font-display text-4xl font-medium tracking-tight text-[#0B221C] sm:text-5xl">
+              <LetterReveal text="From quiet idea to" />{' '}
+              <span className="italic text-[#124C36]">
+                <LetterReveal text="island road" />
               </span>
             </h2>
-            <p className="text-base leading-relaxed text-[#2D5E46]">
+            <p className="text-sm leading-relaxed text-[#466357] sm:text-base">
               Share your arrival dates, preferred pace, and favourite stops. We map a
-              seamless route and send a transparent package quote within 24 hours.
+              seamless route and prepare a tailored private itinerary within 24 hours.
             </p>
 
             <div className="grid gap-6 pt-3 sm:grid-cols-3">
               {[
-                { step: '01', title: 'Tell Us Your Dates', desc: 'Pick a package or custom stops' },
+                { step: '01', title: 'Share Your Dates', desc: 'Pick a package or custom stops' },
                 { step: '02', title: 'Refine Together', desc: 'Adjust stays & travel tempo' },
-                { step: '03', title: 'Travel Carefree', desc: 'Meet your guide at Colombo Airport' },
+                { step: '03', title: 'Arrive Carefree', desc: 'Meet your guide at Colombo Airport' },
               ].map((s) => (
                 <div
                   key={s.step}
-                  className="border-t-2 border-[#0B7A35]/35 pt-3.5"
+                  className="border-t border-[#D4AF37]/45 pt-4"
                 >
-                  <span className="font-display text-xs font-extrabold tracking-widest text-[#0B7A35]">
+                  <span className="font-display text-xl italic text-[#8F6F22]">
                     {s.step}
                   </span>
-                  <h3 className="font-display mt-1 text-base font-extrabold text-[#0E2A23]">
+                  <h3 className="font-display mt-1 text-lg font-semibold text-[#0B221C]">
                     {s.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#2D5E46]">{s.desc}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#466357]">{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -304,25 +273,21 @@ export default function HomeContent() {
               </CtaButton>
             </div>
           </div>
-
-          <div className="min-w-0 lg:col-span-6">
-            <OpenAirFlightRoute />
-          </div>
         </div>
       </section>
 
       {/* 07 — Top Sri Lanka Destinations with Interactive Detail Popup */}
-      <section id="destinations" className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mb-8 text-center">
+      <section id="destinations" className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8 sm:py-12">
+        <div className="mb-7 text-center">
           <SectionTag label="Top Destinations" />
-          <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
-            <LetterReveal text="PLACES WE LOVE" />{' '}
-            <span className="text-[#0E2A23]">
-              <LetterReveal text="TO SHOW YOU" />
+          <h2 className="font-display mt-4 text-4xl font-medium tracking-tight text-[#0B221C] sm:text-5xl lg:text-6xl">
+            <LetterReveal text="Places we love" />{' '}
+            <span className="italic text-[#124C36]">
+              <LetterReveal text="to show you" />
             </span>
           </h2>
-          <p className="mx-auto mt-2.5 max-w-xl text-sm text-[#2D5E46]">
-            Click any Sri Lanka destination below to read local insights, highlights, and best times to visit.
+          <p className="mx-auto mt-2.5 max-w-xl text-sm text-[#466357] sm:text-base">
+            Select any Sri Lanka destination below to read local insights, highlights, and best times to visit.
           </p>
         </div>
 
@@ -330,17 +295,17 @@ export default function HomeContent() {
       </section>
 
       {/* 08 — Traveller Stories QuoteDeck */}
-      <section className="overflow-x-clip bg-white py-12 sm:py-16">
+      <section className="overflow-x-clip bg-[#F3F1EB] py-10 sm:py-12">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-10">
-          <div className="mb-10 text-center">
-            <SectionTag label="Traveller Stories" />
-            <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
-              <LetterReveal text="KIND WORDS FROM" />{' '}
-              <span className="text-[#0E2A23]">
-                <LetterReveal text="THE ROAD" />
+          <div className="mb-7 text-center">
+            <SectionTag label="Guest Reflections" />
+            <h2 className="font-display mt-4 text-4xl font-medium tracking-tight text-[#0B221C] sm:text-5xl">
+              <LetterReveal text="Kind words from" />{' '}
+              <span className="italic text-[#124C36]">
+                <LetterReveal text="the road" />
               </span>
             </h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm text-[#2D5E46]">
+            <p className="mx-auto mt-2 max-w-lg text-sm text-[#466357]">
               Drag the top card left or right, or use the buttons to flip through guest stories.
             </p>
           </div>
@@ -348,13 +313,13 @@ export default function HomeContent() {
         </div>
       </section>
 
-      {/* 09 — Hanging Photo Gallery Clothesline */}
+      {/* 09 — Hanging Photo Gallery */}
       <HangingPhotoGallery />
 
       {/* 10 — Closing CTA Banner */}
-      <section className="mx-auto max-w-[1200px] px-6 pt-16 sm:px-10">
-        <div className="relative overflow-hidden rounded-[28px] bg-[#0E2A23] p-8 text-white shadow-xl sm:p-14">
-          <div className="pointer-events-none absolute inset-0 opacity-35">
+      <section className="mx-auto max-w-[1200px] px-6 pt-10 pb-4 sm:px-10">
+        <div className="relative overflow-hidden rounded-[28px] border border-[#D4AF37]/25 bg-[#071A15] p-8 text-[#F8F4EA] shadow-xl sm:p-14">
+          <div className="pointer-events-none absolute inset-0 opacity-30">
             <ImageSpace
               src="/bentota2.webp"
               label="Closing Banner · Sri Lanka Coastal Sunset"
@@ -366,14 +331,14 @@ export default function HomeContent() {
             />
           </div>
           <div className="relative z-10 max-w-2xl space-y-5">
-            <SectionTag label="Your Next Chapter Starts Here" tone="dark" />
-            <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight sm:text-5xl">
-              READY TO EXPLORE{' '}
-              <span className="text-[#FECE04]">OUR SRI LANKA?</span>
+            <SectionTag label="Private Concierge" tone="dark" />
+            <h2 className="font-display text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+              Ready to experience{' '}
+              <span className="italic text-[#E5C158]">our Sri Lanka?</span>
             </h2>
-            <p className="text-base leading-relaxed text-[#FFF8EB]/90">
+            <p className="text-sm leading-relaxed text-[#F8F4EA]/85 sm:text-base">
               Browse our curated tour packages, explore the Sri Lanka travel gallery, or
-              message our local planners directly for a custom quote.
+              message our local planners directly for a bespoke itinerary.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <CtaButton href="/contact" tone="yellow">
