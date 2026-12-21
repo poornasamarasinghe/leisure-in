@@ -383,6 +383,21 @@
   animation: lil-map-pulse-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+@keyframes lil-map-postcard-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lil-map-postcard {
+  animation: lil-map-postcard-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .lil-hero-letter,
@@ -395,6 +410,7 @@
   .lil-hero-ticket-in,
   .lil-cloud-pass,
   .lil-map-pulse-ring,
+  .lil-map-postcard,
   .motion-flight-trail,
   .motion-compass-wheel,
   .motion-float-gentle,

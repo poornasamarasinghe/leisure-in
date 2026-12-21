@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import React, {
   useCallback,
   useEffect,
@@ -37,8 +38,8 @@ interface AnimSnapshot {
 }
 
 const BASE_PX_PER_SEC = 140;
-const DWELL_STOP_MS = 850;
-const DWELL_FINISH_MS = 1400;
+const DWELL_STOP_MS = 1350;
+const DWELL_FINISH_MS = 1600;
 
 function getLabelOffset(pos: MapPlace['labelPos']): {
   dx: number;
@@ -406,7 +407,7 @@ export default function PackageRouteMap() {
               </g>
 
               {/* Compact Compass */}
-              <g transform="translate(595, 108)" opacity="0.55">
+              <g transform="translate(86, 86)" opacity="0.55">
                 <circle r="28" fill="none" stroke="#34D399" strokeOpacity="0.25" strokeWidth="1" />
                 <polygon points="0,-24 4.5,-5 0,-9 -4.5,-5" fill="#FECE04" />
                 <polygon points="0,24 4.5,5 0,9 -4.5,5" fill="#64748B" />
@@ -621,6 +622,36 @@ export default function PackageRouteMap() {
                 </g>
               )}
             </svg>
+
+            {/* Persistent Compact Location Photo Card (preloaded per stop so images swap seamlessly) */}
+            {activePlace && (
+              <div className="lil-map-postcard pointer-events-none absolute top-3 right-3 z-20 w-[108px] overflow-hidden rounded-xl border border-[#FECE04]/45 bg-[#061813]/92 p-1 shadow-[0_12px_28px_rgba(0,0,0,0.55)] backdrop-blur-md sm:w-[122px]">
+                <div className="relative h-[62px] w-full overflow-hidden rounded-lg bg-[#0B2E24] sm:h-[70px]">
+                  {uniqueStopIds.map((id) => {
+                    const place = MAP_PLACE_BY_ID[id];
+                    if (!place) return null;
+                    const isCurrent = id === activePlace.id;
+                    return (
+                      <Image
+                        key={id}
+                        src={place.image}
+                        alt={place.name}
+                        fill
+                        sizes="130px"
+                        loading="eager"
+                        className={`object-cover transition-opacity duration-300 ${
+                          isCurrent ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      />
+                    );
+                  })}
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#061813]/85 via-transparent to-transparent" />
+                  <span className="absolute bottom-1 left-1.5 right-1.5 z-20 truncate font-display text-[10px] font-extrabold leading-tight text-white">
+                    {activePlace.name}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

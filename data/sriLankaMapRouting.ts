@@ -6,6 +6,7 @@ export interface MapPlace {
   id: string;
   name: string;
   region: string;
+  image: string;
   lat: number;
   lng: number;
   x: number;
@@ -14,11 +15,12 @@ export interface MapPlace {
 }
 
 const MAP_PLACE_SEEDS: Array<Omit<MapPlace, 'x' | 'y'>> = [
-  { id: 'jaffna', name: 'Jaffna', region: 'North', lat: 9.6615, lng: 80.0255, labelPos: 'right' },
+  { id: 'jaffna', name: 'Jaffna', region: 'North', image: '/temple-lotus.webp', lat: 9.6615, lng: 80.0255, labelPos: 'right' },
   {
     id: 'anuradhapura',
     name: 'Anuradhapura',
     region: 'Cultural Triangle',
+    image: '/ancient.webp',
     lat: 8.3114,
     lng: 80.4037,
     labelPos: 'left',
@@ -27,6 +29,7 @@ const MAP_PLACE_SEEDS: Array<Omit<MapPlace, 'x' | 'y'>> = [
     id: 'trincomalee',
     name: 'Trincomalee',
     region: 'East Coast',
+    image: '/unawatuna.webp',
     lat: 8.5874,
     lng: 81.2152,
     labelPos: 'right',
@@ -35,6 +38,7 @@ const MAP_PLACE_SEEDS: Array<Omit<MapPlace, 'x' | 'y'>> = [
     id: 'sigiriya',
     name: 'Sigiriya',
     region: 'Cultural Triangle',
+    image: '/pidurangala.webp',
     lat: 7.957,
     lng: 80.7603,
     labelPos: 'left',
@@ -43,32 +47,35 @@ const MAP_PLACE_SEEDS: Array<Omit<MapPlace, 'x' | 'y'>> = [
     id: 'polonnaruwa',
     name: 'Polonnaruwa',
     region: 'Cultural Triangle',
+    image: '/ritigala.webp',
     lat: 7.9403,
     lng: 81.0188,
     labelPos: 'right',
   },
-  { id: 'kandy', name: 'Kandy', region: 'Highlands', lat: 7.2906, lng: 80.6337, labelPos: 'left' },
-  { id: 'colombo', name: 'Colombo', region: 'Gateway', lat: 6.9271, lng: 79.8612, labelPos: 'left' },
+  { id: 'kandy', name: 'Kandy', region: 'Highlands', image: '/kandy2.webp', lat: 7.2906, lng: 80.6337, labelPos: 'left' },
+  { id: 'colombo', name: 'Colombo', region: 'Gateway', image: '/colombocity.webp', lat: 6.9271, lng: 79.8612, labelPos: 'left' },
   {
     id: 'nuwara-eliya',
     name: 'Nuwara Eliya',
     region: 'Tea Country',
+    image: '/nuwaraeliya.webp',
     lat: 6.9497,
     lng: 80.7891,
     labelPos: 'top',
   },
-  { id: 'ella', name: 'Ella', region: 'Uva Hills', lat: 6.8667, lng: 81.0466, labelPos: 'right' },
+  { id: 'ella', name: 'Ella', region: 'Uva Hills', image: '/Little Adam’s Peak.webp', lat: 6.8667, lng: 81.0466, labelPos: 'right' },
   {
     id: 'arugam-bay',
     name: 'Arugam Bay',
     region: 'East Coast',
+    image: '/bentota1.webp',
     lat: 6.8402,
     lng: 81.8369,
     labelPos: 'right',
   },
-  { id: 'yala', name: 'Yala', region: 'Safari', lat: 6.3728, lng: 81.5185, labelPos: 'right' },
-  { id: 'mirissa', name: 'Mirissa', region: 'South Coast', lat: 5.9483, lng: 80.4716, labelPos: 'bottom' },
-  { id: 'galle', name: 'Galle', region: 'South Coast', lat: 6.0329, lng: 80.2168, labelPos: 'left' },
+  { id: 'yala', name: 'Yala', region: 'Safari', image: '/leopard4.webp', lat: 6.3728, lng: 81.5185, labelPos: 'right' },
+  { id: 'mirissa', name: 'Mirissa', region: 'South Coast', image: '/mirissa3.webp', lat: 5.9483, lng: 80.4716, labelPos: 'bottom' },
+  { id: 'galle', name: 'Galle', region: 'South Coast', image: '/men.webp', lat: 6.0329, lng: 80.2168, labelPos: 'left' },
 ];
 
 export const MAP_PLACES: MapPlace[] = MAP_PLACE_SEEDS.map((p) => {

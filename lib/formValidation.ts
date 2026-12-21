@@ -23,6 +23,39 @@ export const COUNTRY_CODE_VALUES = COUNTRY_CODES.map((c) => c.code);
 
 export const HOTEL_TIERS = ['Comfort 3-Star', 'Boutique 4-Star', 'Luxury 5-Star'] as const;
 
+export const CUSTOM_DURATION_OPTIONS = [
+  '4–5 Days',
+  '6–8 Days',
+  '9–12 Days',
+  '13–16 Days',
+  '17+ Days / Flexible',
+] as const;
+
+export const TRAVEL_STYLES = [
+  'Balanced Culture, Hills & Beach',
+  'Relaxed & Slow Travel',
+  'Honeymoon & Romantic Stays',
+  'Family Adventure',
+  'Wildlife & Nature Safaris',
+  'Heritage & Local Culture',
+] as const;
+
+export const CUSTOM_DESTINATION_OPTIONS = [
+  'Recommend Best Route',
+  'Colombo',
+  'Sigiriya',
+  'Anuradhapura',
+  'Polonnaruwa',
+  'Kandy',
+  'Nuwara Eliya',
+  'Ella',
+  'Yala Safari',
+  'Mirissa',
+  'Galle',
+  'Bentota',
+  'Trincomalee',
+] as const;
+
 export const CONTACT_PACKAGES = [
   'Custom Private Tour (Flexible · Custom Quote)',
   '5-Day Sri Lanka Highlights — Most Popular ($350 USD)',

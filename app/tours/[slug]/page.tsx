@@ -251,7 +251,11 @@ async function TourPackageDetailContent({
 
             {/* Sticky Enquiry Sidebar */}
             <div className="min-w-0 lg:col-span-4">
-              <TourEnquiryBox tourTitle={tour.title} priceFrom={tour.priceFrom} />
+              <TourEnquiryBox
+                tourTitle={tour.title}
+                priceFrom={tour.priceFrom}
+                isCustomTour={tour.slug === 'custom-private-tour'}
+              />
             </div>
           </div>
         </section>
