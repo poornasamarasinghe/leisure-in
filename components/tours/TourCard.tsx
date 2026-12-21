@@ -8,7 +8,17 @@ import CtaButton from '@/components/ui/CtaButton';
  * TourCard — balanced package card with clean photography, centered & padded
  * editorial text below the photo, and aligned bottom price + CTA bar.
  */
-export default function TourCard({ tour }: { tour: TourPackage }) {
+export default function TourCard({
+  tour,
+  showPrice = true,
+  compact = false,
+}: {
+  tour: TourPackage;
+  showPrice?: boolean;
+  compact?: boolean;
+}) {
+  const showFooterPrice = showPrice && !compact;
+
   return (
     <div
       style={{
@@ -45,30 +55,44 @@ export default function TourCard({ tour }: { tour: TourPackage }) {
         <div className="flex min-w-0 flex-1 flex-col px-2.5 pt-5 pb-1.5 text-center sm:px-3">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0B7A35]">
             {tour.duration}
-            {tour.customizable ? ' · 100% Customizable' : ''}
+            {!compact && tour.customizable ? ' · 100% Customizable' : ''}
           </p>
 
-          <h3 className="font-display mt-1.5 text-xl font-extrabold leading-snug text-[#0E2A23] transition-colors group-hover:text-[#0B7A35]">
+          <h3
+            className={`font-display mt-1.5 text-xl font-extrabold leading-snug text-[#0E2A23] transition-colors group-hover:text-[#0B7A35] ${
+              compact ? 'flex-1' : ''
+            }`}
+          >
             {tour.title}
           </h3>
 
-          <p className="mt-1.5 line-clamp-2 break-words text-xs font-semibold leading-relaxed text-[#2D5E46]/80">
-            {tour.region}
-          </p>
+          {!compact && (
+            <>
+              <p className="mt-1.5 line-clamp-2 break-words text-xs font-semibold leading-relaxed text-[#2D5E46]/80">
+                {tour.region}
+              </p>
 
-          <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#2D5E46]">
-            {tour.subtitle}
-          </p>
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-[#2D5E46]">
+                {tour.subtitle}
+              </p>
+            </>
+          )}
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#D4E8DA] pt-3.5 text-left">
-            <div className="min-w-0">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2D5E46]/75">
-                Package Price
-              </span>
-              <span className="font-display whitespace-nowrap text-base font-extrabold text-[#0B7A35]">
-                {tour.priceFrom}
-              </span>
-            </div>
+          <div
+            className={`mt-5 flex flex-wrap items-center gap-2 border-t border-[#D4E8DA] pt-3.5 ${
+              showFooterPrice ? 'justify-between text-left' : 'justify-center'
+            }`}
+          >
+            {showFooterPrice && (
+              <div className="min-w-0">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#2D5E46]/75">
+                  Package Price
+                </span>
+                <span className="font-display whitespace-nowrap text-base font-extrabold text-[#0B7A35]">
+                  {tour.priceFrom}
+                </span>
+              </div>
+            )}
             <CtaButton as="span" tone="green" className="shrink-0 !gap-1.5 !pl-3.5 text-xs sm:text-[13px]">
               View Package
             </CtaButton>

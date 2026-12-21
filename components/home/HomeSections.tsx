@@ -207,7 +207,7 @@ export default function HomeContent() {
               </span>
             </h2>
             <p className="mt-2 text-sm font-semibold text-[#2D5E46]">
-              5 Days ($350 USD) · 7 Days ($485 USD) · 10–14 Days ($980 USD) plus a 100% Customizable Private Tour option.
+              5-Day, 7-Day, and 10–14 Day private itineraries plus a 100% Customizable Private Tour option.
             </p>
           </div>
           <CtaButton href="/tours" tone="yellow">
@@ -217,7 +217,7 @@ export default function HomeContent() {
 
         <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
           {featuredTours.map((tour) => (
-            <TourCard key={tour.slug} tour={tour} />
+            <TourCard key={tour.slug} tour={tour} compact />
           ))}
         </div>
 

@@ -13,6 +13,7 @@ import {
   validateDates,
   validateEmail,
   validateName,
+  validateOptionalNotes,
   validateTravellers,
   validateWhatsAppNumber,
 } from '@/lib/formValidation';
@@ -25,6 +26,7 @@ type EnquiryFields = {
   email: string;
   countryCode: string;
   whatsapp: string;
+  requirements: string;
 };
 
 type EnquiryField = keyof EnquiryFields;
@@ -38,6 +40,7 @@ const INITIAL_FIELDS: EnquiryFields = {
   email: '',
   countryCode: COUNTRY_CODES[0].code,
   whatsapp: '',
+  requirements: '',
 };
 
 const FIELD_ORDER: EnquiryField[] = [
@@ -48,6 +51,7 @@ const FIELD_ORDER: EnquiryField[] = [
   'email',
   'countryCode',
   'whatsapp',
+  'requirements',
 ];
 
 function validateField(
@@ -70,6 +74,8 @@ function validateField(
       return validateCountryCode(value);
     case 'whatsapp':
       return validateWhatsAppNumber(value, allFields.countryCode);
+    case 'requirements':
+      return validateOptionalNotes(value);
   }
 }
 
@@ -178,6 +184,12 @@ export default function TourEnquiryBox({
             </strong>
             .
           </p>
+          {safeFields.requirements.trim() && (
+            <p className="rounded-xl border border-white/15 bg-black/20 px-3 py-2 text-xs text-[#FFF8EB]/85">
+              <strong className="text-[#FECE04]">Requirements:</strong>{' '}
+              {safeFields.requirements.trim()}
+            </p>
+          )}
           <button
             type="button"
             onClick={resetForm}
@@ -411,6 +423,40 @@ export default function TourEnquiryBox({
                 className="mt-1 text-xs font-semibold text-[#FFB4AB]"
               >
                 {whatsappError}
+              </p>
+            )}
+          </div>
+
+          <div className="min-w-0">
+            <label
+              htmlFor={`${uid}-requirements`}
+              className="mb-1 block text-xs font-bold text-[#FFF8EB]/85"
+            >
+              Other Requirements{' '}
+              <span className="font-normal text-[#FFF8EB]/55">(Optional)</span>
+            </label>
+            <textarea
+              id={`${uid}-requirements`}
+              name="requirements"
+              rows={3}
+              maxLength={1500}
+              value={safeFields.requirements}
+              onChange={(e) => updateField('requirements', e.target.value)}
+              onBlur={() => handleBlur('requirements')}
+              aria-invalid={Boolean(errors.requirements)}
+              aria-describedby={
+                errors.requirements ? `${uid}-requirements-error` : undefined
+              }
+              placeholder="Any custom stops, dietary needs, accessibility requests, child seats, or hotel preferences..."
+              className={`${inputClass('requirements')} resize-y`}
+            />
+            {errors.requirements && (
+              <p
+                id={`${uid}-requirements-error`}
+                role="alert"
+                className="mt-1 text-xs font-semibold text-[#FFB4AB]"
+              >
+                {errors.requirements}
               </p>
             )}
           </div>

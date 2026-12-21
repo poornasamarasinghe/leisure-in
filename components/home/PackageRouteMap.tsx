@@ -305,7 +305,7 @@ export default function PackageRouteMap() {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <p className="font-display text-lg font-extrabold uppercase text-[#0E2A23]">
-                  {activePackage.duration} · {activePackage.priceLabel}
+                  {activePackage.duration}
                 </p>
                 <p className="text-xs text-[#2D5E46] sm:text-sm">
                   {activePackage.highlights}

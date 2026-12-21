@@ -536,7 +536,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
     priceFrom: 'Custom Quote',
     customizable: true,
     summary:
-      'Start from our 5-Day ($350 USD), 7-Day ($485 USD), or 10–14 Day ($980 USD) packages and swap stops, add extra coastal or safari days, or design a completely custom private Sri Lanka route from scratch.',
+      'Shape your Sri Lanka journey around the places, pace, and stays you love—extend your beach escape, add a wildlife safari, linger longer in the tea highlands, or build a fresh route from arrival to departure.',
     highlights: [
       'Add, swap, or extend days across any cultural, hill, safari & beach stops',
       'Tailored for honeymoons, family trips, wildlife lovers & slow travel',

@@ -237,6 +237,13 @@ export function validateDates(value = '', required = false): string | undefined 
   return undefined;
 }
 
+/** Validate optional special requirements / extra trip notes. */
+export function validateOptionalNotes(value = ''): string | undefined {
+  const trimmed = (value ?? '').trim();
+  if (trimmed.length > 1500) return 'Requirements must be 1,500 characters or fewer.';
+  return undefined;
+}
+
 /** Validate trip notes / message length. */
 export function validateMessage(value = '', minLength = 10): string | undefined {
   const trimmed = (value ?? '').trim();

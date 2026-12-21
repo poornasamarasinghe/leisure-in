@@ -190,7 +190,7 @@ export default function Section01InteractiveHero({
             return (
               <HeroHeading
                 aria-label="Sri Lanka, your way."
-                className="font-display mb-5 font-extrabold uppercase tracking-tight text-white"
+                className="font-display mb-7 font-extrabold uppercase tracking-tight text-white"
                 style={{
                   fontSize: 'clamp(38px, 6.8vw, 90px)',
                   lineHeight: 1.01,
@@ -204,11 +204,6 @@ export default function Section01InteractiveHero({
               </HeroHeading>
             );
           })()}
-
-          <p className="lil-hero-copy-in mb-7 max-w-[560px] text-base leading-relaxed text-[#FFF8EB]/90 sm:text-lg">
-            Private tours with your own local driver-guide, handpicked stays, and flexible
-            5, 7, and 10–14 day itineraries built around your dates and pace.
-          </p>
 
           <div className="lil-hero-cta-in flex flex-wrap items-center gap-3.5">
             <CtaButton href="/contact" tone="yellow">

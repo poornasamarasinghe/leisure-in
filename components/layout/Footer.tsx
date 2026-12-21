@@ -32,7 +32,7 @@ export default function Footer() {
                   href="https://wa.me/94770000000"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#FFF8EB]/95 underline decoration-[#FECE04]/60 underline-offset-4 transition-colors hover:text-[#FECE04]"
+                  className="font-semibold text-[#FFF8EB]/95 transition-colors hover:text-[#FECE04]"
                 >
                   +94 77 000 0000
                 </a>
@@ -41,7 +41,7 @@ export default function Footer() {
                 Email:{' '}
                 <a
                   href="mailto:hello@leisureinlankatours.com"
-                  className="font-semibold text-[#FFF8EB]/95 underline decoration-[#FECE04]/60 underline-offset-4 transition-colors hover:text-[#FECE04]"
+                  className="font-semibold text-[#FFF8EB]/95 transition-colors hover:text-[#FECE04]"
                 >
                   hello@leisureinlankatours.com
                 </a>
