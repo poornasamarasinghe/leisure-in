@@ -10,6 +10,7 @@ import LetterReveal from '@/components/motion/LetterReveal';
 import SectionTag from '@/components/ui/SectionTag';
 import ImageSpace, { ImageSpaceTone } from '@/components/ui/ImageSpace';
 import CtaButton from '@/components/ui/CtaButton';
+import DestinationShowcase from '@/components/destinations/DestinationShowcase';
 import TourCard from '@/components/tours/TourCard';
 import { TOUR_PACKAGES } from '@/data/tours';
 
@@ -44,14 +45,6 @@ const PROMISES = [
       'Instant help with train seats, restaurant recommendations, or spontaneous itinerary tweaks.',
     accent: '#D0141B',
   },
-];
-
-const DESTINATIONS: { name: string; tag: string; image: string; objectPosition?: string; tone: ImageSpaceTone; span?: string }[] = [
-  { name: 'Sigiriya & Anuradhapura', tag: 'Lion Rock, Ancient Stupas & Polonnaruwa', image: '/ancient.webp', tone: 'emerald', span: 'md:col-span-2' },
-  { name: 'Kandy & Dambulla', tag: 'Sacred Tooth Temple & Cave Murals', image: '/kandy2.webp', tone: 'earth' },
-  { name: 'Nuwara Eliya & Ella', tag: 'Tea Estates, Nanu Oya Train & Nine Arch', image: '/Little Adam’s Peak.webp', tone: 'forest' },
-  { name: 'Yala National Park', tag: 'Dawn 4×4 Leopard & Elephant Safaris', image: '/leopard4.webp', tone: 'sun' },
-  { name: 'Mirissa & Galle Fort', tag: 'Whale Watching, Turtle Beaches & Dutch Fort', image: '/men.webp', objectPosition: '58% 55%', tone: 'ocean' },
 ];
 
 export default function HomeContent() {
@@ -314,9 +307,9 @@ export default function HomeContent() {
         </div>
       </section>
 
-      {/* 07 — Top Sri Lanka Destinations Image Spaces */}
-      <section className="mx-auto max-w-[1200px] px-6 py-16 sm:px-10 sm:py-20">
-        <div className="text-center">
+      {/* 07 — Top Sri Lanka Destinations with Interactive Detail Popup */}
+      <section id="destinations" className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mb-8 text-center">
           <SectionTag label="Top Destinations" />
           <h2 className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#0B7A35] sm:text-5xl">
             <LetterReveal text="PLACES WE LOVE" />{' '}
@@ -324,42 +317,12 @@ export default function HomeContent() {
               <LetterReveal text="TO SHOW YOU" />
             </span>
           </h2>
+          <p className="mx-auto mt-2.5 max-w-xl text-sm text-[#2D5E46]">
+            Click any Sri Lanka destination below to read local insights, highlights, and best times to visit.
+          </p>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {DESTINATIONS.map((dest) => (
-            <Link
-              key={dest.name}
-              href="/tours"
-              className={`lil-card-hover relative block h-[250px] overflow-hidden rounded-[22px] border border-[#D4E8DA] shadow-md no-underline ${dest.span || ''}`}
-              style={{
-                willChange: 'transform',
-                opacity: '0.9',
-                transform: 'scale(0.94)',
-              }}
-            >
-              <ImageSpace
-                src={dest.image}
-                label={`Destination · ${dest.name}`}
-                objectPosition={dest.objectPosition}
-                sizes={dest.span ? '(max-width: 768px) 100vw, 760px' : '(max-width: 768px) 100vw, 380px'}
-                ratio={dest.span ? '16:9 · Featured Grid' : '4:3 · Destination Grid'}
-                tone={dest.tone}
-                legibilityFade
-                badgePosition="top-right"
-                className="h-full w-full"
-              />
-              <div className="absolute inset-x-0 bottom-0 z-20 p-5">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-[#FECE04]">
-                  {dest.tag}
-                </p>
-                <h3 className="font-display mt-0.5 text-2xl font-extrabold text-white">
-                  {dest.name}
-                </h3>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <DestinationShowcase showFilters initialLimit={6} />
       </section>
 
       {/* 08 — Traveller Stories QuoteDeck */}

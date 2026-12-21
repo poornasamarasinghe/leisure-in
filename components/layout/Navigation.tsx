@@ -10,6 +10,7 @@ import { TOUR_PACKAGES } from '@/data/tours';
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/tours', label: 'Tours' },
+  { href: '/destinations', label: 'Destinations' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/about', label: 'About Us' },
   { href: '/contact', label: 'Contact' },
