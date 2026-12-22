@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import React, {
   useCallback,
   useEffect,
@@ -37,9 +38,9 @@ interface AnimSnapshot {
   dwellElapsed: number;
 }
 
-const BASE_PX_PER_SEC = 140;
+const BASE_PX_PER_SEC = 148;
 const DWELL_STOP_MS = 1350;
-const DWELL_FINISH_MS = 1600;
+const DWELL_FINISH_MS = 1650;
 
 function getLabelOffset(pos: MapPlace['labelPos']): {
   dx: number;
@@ -48,19 +49,20 @@ function getLabelOffset(pos: MapPlace['labelPos']): {
 } {
   switch (pos) {
     case 'left':
-      return { dx: -14, dy: 4, anchor: 'end' };
+      return { dx: -15, dy: 4, anchor: 'end' };
     case 'right':
-      return { dx: 14, dy: 4, anchor: 'start' };
+      return { dx: 15, dy: 4, anchor: 'start' };
     case 'top':
-      return { dx: 0, dy: -16, anchor: 'middle' };
+      return { dx: 0, dy: -17, anchor: 'middle' };
     case 'bottom':
-      return { dx: 0, dy: 22, anchor: 'middle' };
+      return { dx: 0, dy: 23, anchor: 'middle' };
   }
 }
 
 export default function PackageRouteMap() {
   const [activeRouteIndex, setActiveRouteIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const [legLengths, setLegLengths] = useState<number[]>([]);
@@ -69,6 +71,8 @@ export default function PackageRouteMap() {
   const [activeStopIndex, setActiveStopIndex] = useState(0);
   const [carPose, setCarPose] = useState<CarPose | null>(null);
   const [visitedIds, setVisitedIds] = useState<Set<string>>(() => new Set(['colombo']));
+  const [hoveredPlaceId, setHoveredPlaceId] = useState<string | null>(null);
+  const [previewPlaceId, setPreviewPlaceId] = useState<string | null>(null);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const legPathRefs = useRef<Array<SVGPathElement | null>>([]);
@@ -119,6 +123,30 @@ export default function PackageRouteMap() {
     [legs.length, selectedIds]
   );
 
+  const jumpToStop = useCallback(
+    (rawStopIdx: number) => {
+      if (legs.length === 0 || selectedIds.length === 0) return;
+      const stopIdx = Math.max(0, Math.min(selectedIds.length - 1, rawStopIdx));
+      const atFinal = stopIdx >= selectedIds.length - 1;
+      const nextLegIdx = atFinal ? legs.length - 1 : stopIdx;
+      const nextDist = atFinal ? legLengths[nextLegIdx] || 0 : 0;
+
+      animRef.current = {
+        mode: 'dwelling',
+        legIndex: nextLegIdx,
+        legDist: nextDist,
+        dwellElapsed: 0,
+      };
+      setPreviewPlaceId(null);
+      setCurrentLegIndex(nextLegIdx);
+      setCurrentLegProgressPx(nextDist);
+      setActiveStopIndex(stopIdx);
+      setVisitedIds(new Set(selectedIds.slice(0, stopIdx + 1)));
+      setCarPose(sampleCarPose(nextLegIdx, nextDist, legLengths));
+    },
+    [legLengths, legs.length, sampleCarPose, selectedIds]
+  );
+
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => setReducedMotion(mq.matches);
@@ -145,6 +173,7 @@ export default function PackageRouteMap() {
       return el ? el.getTotalLength() : 0;
     });
     setLegLengths(measured);
+    setPreviewPlaceId(null);
 
     if (reducedMotion && legs.length > 0) {
       const lastIdx = legs.length - 1;
@@ -171,7 +200,13 @@ export default function PackageRouteMap() {
   }, [legs, selectedIds, reducedMotion, sampleCarPose]);
 
   useEffect(() => {
-    if (reducedMotion || !isVisible || legs.length === 0 || legLengths.length === 0) {
+    if (
+      reducedMotion ||
+      isPaused ||
+      !isVisible ||
+      legs.length === 0 ||
+      legLengths.length === 0
+    ) {
       return;
     }
 
@@ -192,7 +227,6 @@ export default function PackageRouteMap() {
 
         if (state.dwellElapsed >= limitMs) {
           if (atFinalStop) {
-            // Seamlessly restart loop from Stop 1
             state.legIndex = 0;
             state.legDist = 0;
             state.dwellElapsed = 0;
@@ -249,17 +283,48 @@ export default function PackageRouteMap() {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [reducedMotion, isVisible, legs.length, legLengths, selectedIds, sampleCarPose]);
+  }, [reducedMotion, isPaused, isVisible, legs.length, legLengths, selectedIds, sampleCarPose]);
 
   const activePlaceId = selectedIds[activeStopIndex] ?? selectedIds[0];
   const activePlace = activePlaceId ? MAP_PLACE_BY_ID[activePlaceId] : null;
+  const spotlightPlaceId = previewPlaceId ?? activePlaceId;
+  const spotlightPlace = spotlightPlaceId ? MAP_PLACE_BY_ID[spotlightPlaceId] : activePlace;
+  const isCustomPreview = Boolean(previewPlaceId && !selectedOrderMap.has(previewPlaceId));
   const uniqueStopIds = useMemo(() => Array.from(selectedOrderMap.keys()), [selectedOrderMap]);
+
+  // Overall route completion fraction (0..1)
+  const totalPathPx = useMemo(
+    () => legLengths.reduce((sum, l) => sum + l, 0),
+    [legLengths]
+  );
+  const traveledPathPx = useMemo(() => {
+    let sum = 0;
+    for (let i = 0; i < currentLegIndex; i++) {
+      sum += legLengths[i] || 0;
+    }
+    sum += currentLegProgressPx;
+    return sum;
+  }, [currentLegIndex, currentLegProgressPx, legLengths]);
+  const routePercent = totalPathPx > 0 ? Math.min(100, Math.round((traveledPathPx / totalPathPx) * 100)) : 0;
+
+  const handlePinClick = (placeId: string) => {
+    const firstIdx = selectedIds.indexOf(placeId);
+    if (firstIdx !== -1) {
+      // If already on stop 0 (Colombo) and user clicks Colombo again on a round-trip, toggle return leg if present
+      const lastIdx = selectedIds.lastIndexOf(placeId);
+      const targetIdx =
+        activeStopIndex === firstIdx && lastIdx > firstIdx ? lastIdx : firstIdx;
+      jumpToStop(targetIdx);
+      return;
+    }
+    setPreviewPlaceId((prev) => (prev === placeId ? null : placeId));
+  };
 
   return (
     <section
       ref={sectionRef}
       id="package-routes"
-      className="relative overflow-hidden border-y border-[#D4AF37]/25 bg-[#F4F0E6] py-8 sm:py-12"
+      className="relative overflow-hidden border-y border-[#D4AF37]/25 bg-[#F4F0E6] py-10 sm:py-14"
       style={{
         backgroundImage:
           'radial-gradient(circle at 78% 45%, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 52%), radial-gradient(circle at 14% 78%, rgba(18, 76, 54, 0.09) 0%, rgba(18, 76, 54, 0) 48%), linear-gradient(180deg, #F8F5EE 0%, #EFEAE0 100%)',
@@ -281,20 +346,21 @@ export default function PackageRouteMap() {
         <path d="M400 40V760M40 400H760" stroke="currentColor" strokeWidth="0.75" />
       </svg>
 
-      <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-8 px-6 lg:grid-cols-12 lg:gap-12 sm:px-10">
-        {/* Left: Compact Package Tabs & Animated Route Readout */}
+      <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+        {/* Left: Package Tabs & Interactive Stop Trail */}
         <div className="min-w-0 space-y-5 lg:col-span-6">
-          <SectionTag label="Package Routes" />
+          <SectionTag label="Interactive Island Atlas" />
           <h2 className="font-display text-3xl font-medium tracking-tight text-[#0B221C] sm:text-4xl md:text-5xl">
-            See where each{' '}
+            Trace where each{' '}
             <span className="italic text-[#124C36]">journey leads</span>
           </h2>
           <p className="max-w-lg text-sm leading-relaxed text-[#466357] sm:text-base">
-            Select a package below to preview its live Sri Lanka circuit from ancient
-            rock citadels and misty tea hills to wildlife safaris and southern beaches.
+            Switch between routes or click any destination pin on the atlas—from
+            ancient rock citadels and misty tea hills to wildlife safaris and southern
+            beaches.
           </p>
 
-          {/* 3 Package Tabs (clean open selector tabs) */}
+          {/* 3 Package Tabs */}
           <div
             role="tablist"
             aria-label="Select Sri Lanka tour package route"
@@ -311,7 +377,7 @@ export default function PackageRouteMap() {
                   onClick={() => setActiveRouteIndex(idx)}
                   className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-all sm:text-[13px] ${
                     isSelected
-                      ? 'bg-[#0B221C] text-[#E5C158] shadow-sm'
+                      ? 'bg-[#0B221C] text-[#E5C158] shadow-sm ring-1 ring-[#D4AF37]/40'
                       : 'border border-[#E3DED3] bg-white text-[#0B221C] hover:border-[#D4AF37]'
                   }`}
                 >
@@ -321,8 +387,8 @@ export default function PackageRouteMap() {
             })}
           </div>
 
-          {/* Open Route Info & Stop Trail (no heavy cards) */}
-          <div className="space-y-3 border-t border-[#E3DED3] pt-4">
+          {/* Open Route Info & Clickable Stop Trail */}
+          <div className="space-y-3.5 border-t border-[#E3DED3] pt-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <p className="font-display text-xl font-semibold text-[#0B221C]">
@@ -332,12 +398,12 @@ export default function PackageRouteMap() {
                   {activePackage.highlights}
                 </p>
               </div>
-              <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-[#8F6F22]">
-                ~{totalKm} km route
+              <span className="shrink-0 rounded-full border border-[#D4AF37]/40 bg-[#F9F6EE] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8F6F22]">
+                ~{totalKm} km circuit
               </span>
             </div>
 
-            {/* Live Stop Indicator */}
+            {/* Interactive Stop Pills — clicking jumps the map directly to that stop */}
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="mr-1 font-semibold uppercase tracking-wider text-[#8F6F22]">
                 {activePlace ? `Now at ${activePlace.name}:` : 'Stops:'}
@@ -345,21 +411,25 @@ export default function PackageRouteMap() {
               {uniqueStopIds.map((id, idx) => {
                 const place = MAP_PLACE_BY_ID[id];
                 if (!place) return null;
-                const isCurrent = activePlaceId === id;
+                const isCurrent = activePlaceId === id && !isCustomPreview;
                 const isDone = visitedIds.has(id);
                 return (
                   <React.Fragment key={id}>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 font-medium transition-colors ${
+                    <button
+                      type="button"
+                      onClick={() => handlePinClick(id)}
+                      onMouseEnter={() => setHoveredPlaceId(id)}
+                      onMouseLeave={() => setHoveredPlaceId(null)}
+                      className={`cursor-pointer rounded-full px-2.5 py-1 font-medium transition-all ${
                         isCurrent
-                          ? 'bg-[#D4AF37] text-[#0B221C] font-semibold'
+                          ? 'bg-[#0B221C] text-[#E5C158] font-semibold shadow-sm ring-1 ring-[#D4AF37]'
                           : isDone
-                          ? 'bg-[#EBE7DC] text-[#0B221C]'
-                          : 'text-[#466357]'
+                          ? 'bg-[#E6E0D2] text-[#0B221C] hover:bg-[#D4AF37]/30'
+                          : 'bg-white/60 text-[#466357] hover:bg-white hover:text-[#0B221C]'
                       }`}
                     >
                       {place.name}
-                    </span>
+                    </button>
                     {idx < uniqueStopIds.length - 1 && (
                       <span aria-hidden="true" className="text-[#8F6F22]/45">
                         →
@@ -370,58 +440,89 @@ export default function PackageRouteMap() {
               })}
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <CtaButton href={`/tours/${activePackage.slug}`} tone="green">
                 View {activePackage.label}
               </CtaButton>
+              <Link
+                href="/contact"
+                className="text-xs font-semibold uppercase tracking-[0.16em] text-[#124C36] underline-offset-4 hover:underline"
+              >
+                Customize This Route →
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Right: Animated Map */}
+        {/* Right: Interactive Luxury Expedition Atlas Map */}
         <div className="relative min-w-0 flex justify-center lg:col-span-6">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 m-auto h-[85%] w-[85%] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.14)_0%,rgba(18,76,54,0.08)_48%,transparent_72%)] blur-2xl"
+            className="pointer-events-none absolute inset-0 m-auto h-[88%] w-[88%] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.2)_0%,rgba(18,76,54,0.1)_48%,transparent_72%)] blur-2xl"
           />
-          <div className="relative aspect-[7/10] w-full max-w-[340px] overflow-hidden rounded-3xl border border-[#144333] bg-gradient-to-br from-[#071E18] via-[#0B2E24] to-[#061813] shadow-[0_22px_55px_rgba(14,42,35,0.26)] select-none sm:max-w-[380px] lg:max-w-[400px]">
-            <svg
-              viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
-              className="block h-full w-full"
-              preserveAspectRatio="xMidYMid meet"
-              aria-label={`Animated map of the ${activePackage.label} Sri Lanka tour route`}
-            >
+
+          <div className="relative w-full max-w-[355px] overflow-hidden rounded-[26px] border border-[#D4AF37]/40 bg-gradient-to-br from-[#051713] via-[#09271F] to-[#04110E] shadow-[0_28px_68px_-14px_rgba(11,34,28,0.42)] select-none sm:max-w-[405px] lg:max-w-[435px]">
+            {/* Inner subtle champagne brass hairline border */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-2 z-10 rounded-[18px] border border-[#D4AF37]/15"
+            />
+
+            <div className="relative aspect-[7/10] w-full">
+              <svg
+                viewBox={`0 0 ${MAP_VIEWBOX.width} ${MAP_VIEWBOX.height}`}
+                className="block h-full w-full"
+                preserveAspectRatio="xMidYMid meet"
+                aria-label={`Interactive animated Sri Lanka atlas for ${activePackage.label}`}
+              >
               <defs>
+                <radialGradient id="lilOceanGlow" cx="48%" cy="54%" r="55%">
+                  <stop offset="0%" stopColor="#124C36" stopOpacity="0.45" />
+                  <stop offset="65%" stopColor="#071F18" stopOpacity="0.2" />
+                  <stop offset="100%" stopColor="#04110E" stopOpacity="0" />
+                </radialGradient>
+
                 <linearGradient id="lilMapLand" x1="15%" y1="0%" x2="85%" y2="100%">
-                  <stop offset="0%" stopColor="#1B5E3F" />
-                  <stop offset="50%" stopColor="#124731" />
-                  <stop offset="100%" stopColor="#0D3526" />
+                  <stop offset="0%" stopColor="#1A5C40" />
+                  <stop offset="52%" stopColor="#114430" />
+                  <stop offset="100%" stopColor="#0B3123" />
                 </linearGradient>
 
-                <radialGradient id="lilHighlandGlow" cx="54%" cy="67%" r="24%">
-                  <stop offset="0%" stopColor="#34D399" stopOpacity="0.26" />
-                  <stop offset="60%" stopColor="#10B981" stopOpacity="0.08" />
+                <radialGradient id="lilHighlandGlow" cx="54%" cy="67%" r="25%">
+                  <stop offset="0%" stopColor="#E5C158" stopOpacity="0.2" />
+                  <stop offset="45%" stopColor="#34D399" stopOpacity="0.16" />
                   <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
                 </radialGradient>
 
                 <linearGradient id="lilRouteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FECE04" />
-                  <stop offset="55%" stopColor="#F97316" />
+                  <stop offset="0%" stopColor="#FFF3C4" />
+                  <stop offset="50%" stopColor="#E5C158" />
                   <stop offset="100%" stopColor="#34D399" />
                 </linearGradient>
 
                 <linearGradient id="lilHeadlight" x1="0%" y1="50%" x2="100%" y2="50%">
-                  <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.58" />
+                  <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.65" />
                   <stop offset="100%" stopColor="#FEF08A" stopOpacity="0" />
                 </linearGradient>
 
                 <filter id="lilMapShadow" x="-40%" y="-40%" width="180%" height="180%">
-                  <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#000" floodOpacity="0.55" />
+                  <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#000" floodOpacity="0.6" />
+                </filter>
+
+                <filter id="lilGoldGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3.2" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
                 </filter>
               </defs>
 
-              {/* Subtle latitude/longitude graticule */}
-              <g stroke="#34D399" strokeOpacity="0.08" strokeWidth="1" strokeDasharray="3 7">
+              {/* Subtle ocean radial atmosphere */}
+              <rect width="700" height="1000" fill="url(#lilOceanGlow)" />
+
+              {/* Champagne-gold cartographic graticule */}
+              <g stroke="#D4AF37" strokeOpacity="0.1" strokeWidth="1" strokeDasharray="3 8">
                 {[180, 340, 500, 660, 820].map((y) => (
                   <line key={`lat-${y}`} x1="25" y1={y} x2="675" y2={y} />
                 ))}
@@ -430,38 +531,59 @@ export default function PackageRouteMap() {
                 ))}
               </g>
 
-              {/* Compact Compass */}
-              <g transform="translate(86, 86)" opacity="0.55">
-                <circle r="28" fill="none" stroke="#34D399" strokeOpacity="0.25" strokeWidth="1" />
-                <polygon points="0,-24 4.5,-5 0,-9 -4.5,-5" fill="#FECE04" />
-                <polygon points="0,24 4.5,5 0,9 -4.5,5" fill="#64748B" />
+              {/* Subtle cartographic coordinate ticks */}
+              <g fill="#D4AF37" fillOpacity="0.32" fontSize="10" fontWeight="600" letterSpacing="1.5">
+                <text x="34" y="335">8°N</text>
+                <text x="34" y="655">7°N</text>
+                <text x="285" y="44">80°E</text>
+                <text x="425" y="44">81°E</text>
+              </g>
+
+              {/* Refined 8-point Nautical Compass Rose */}
+              <g transform="translate(88, 92)" opacity="0.72">
+                <circle r="31" fill="none" stroke="#D4AF37" strokeOpacity="0.28" strokeWidth="1" />
+                <circle r="23" fill="none" stroke="#D4AF37" strokeOpacity="0.18" strokeWidth="0.8" strokeDasharray="2 3" />
+                <polygon points="0,-24 4.5,-5 0,-9 -4.5,-5" fill="#E5C158" />
+                <polygon points="0,24 4.5,5 0,9 -4.5,5" fill="#4B6B5F" />
+                <polygon points="24,0 5,4.5 9,0 5,-4.5" fill="#4B6B5F" />
+                <polygon points="-24,0 -5,4.5 -9,0 -5,-4.5" fill="#4B6B5F" />
+                <circle r="2.5" fill="#E5C158" />
                 <text
                   x="0"
-                  y="-30"
+                  y="-34"
                   textAnchor="middle"
-                  fill="#FECE04"
-                  fontSize="10"
+                  fill="#E5C158"
+                  fontSize="11"
                   fontWeight="700"
+                  letterSpacing="1.5"
                 >
                   N
                 </text>
               </g>
 
-              {/* Coastal halo + Sri Lanka island fill */}
+              {/* Layered bathymetry ripples & coastal outline */}
               <path
                 d={SRI_LANKA_OUTLINE_PATH}
                 fill="none"
                 stroke="#34D399"
-                strokeOpacity="0.18"
-                strokeWidth="12"
+                strokeOpacity="0.06"
+                strokeWidth="30"
+                strokeLinejoin="round"
+              />
+              <path
+                d={SRI_LANKA_OUTLINE_PATH}
+                fill="none"
+                stroke="#6EE7B7"
+                strokeOpacity="0.13"
+                strokeWidth="15"
                 strokeLinejoin="round"
               />
               <path
                 d={SRI_LANKA_OUTLINE_PATH}
                 fill="url(#lilMapLand)"
-                stroke="#6EE7B7"
-                strokeOpacity="0.55"
-                strokeWidth="1.8"
+                stroke="#D4AF37"
+                strokeOpacity="0.58"
+                strokeWidth="1.9"
                 strokeLinejoin="round"
               />
               <g>
@@ -470,8 +592,8 @@ export default function PackageRouteMap() {
                     key={prov.name}
                     d={prov.path}
                     fill="transparent"
-                    stroke="#A7F3D0"
-                    strokeOpacity="0.15"
+                    stroke="#E5C158"
+                    strokeOpacity="0.14"
                     strokeWidth="0.9"
                     strokeLinejoin="round"
                   />
@@ -479,7 +601,7 @@ export default function PackageRouteMap() {
               </g>
               <path d={SRI_LANKA_OUTLINE_PATH} fill="url(#lilHighlandGlow)" pointerEvents="none" />
 
-              {/* Full dashed package corridor */}
+              {/* Full dashed planned corridor */}
               <g>
                 {legs.map((leg, idx) => (
                   <path
@@ -489,14 +611,29 @@ export default function PackageRouteMap() {
                     }}
                     d={leg.pathD}
                     fill="none"
-                    stroke="#A7F3D0"
-                    strokeOpacity="0.32"
-                    strokeWidth="3.4"
+                    stroke="#E5C158"
+                    strokeOpacity="0.25"
+                    strokeWidth="3.2"
                     strokeLinecap="round"
-                    strokeDasharray="6 7"
+                    strokeDasharray="5 8"
                   />
                 ))}
               </g>
+
+              {/* Flowing directional energy shimmer along the current active leg */}
+              {legs[currentLegIndex] && (
+                <path
+                  d={legs[currentLegIndex].pathD}
+                  fill="none"
+                  stroke="#FFF3C4"
+                  strokeOpacity="0.48"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeDasharray="7 11"
+                  className="lil-map-route-flow"
+                  pointerEvents="none"
+                />
+              )}
 
               {/* Animated illuminated traveled ribbon */}
               <g>
@@ -515,90 +652,138 @@ export default function PackageRouteMap() {
                       d={leg.pathD}
                       fill="none"
                       stroke="url(#lilRouteGrad)"
-                      strokeWidth="5"
+                      strokeWidth="5.2"
                       strokeLinecap="round"
                       strokeDasharray={len || 1}
                       strokeDashoffset={isLegVisible ? dashOffset : len || 1}
-                      style={{
-                        opacity: isLegVisible ? 1 : 0,
-                        filter: 'drop-shadow(0 0 6px rgba(254, 206, 4, 0.55))',
-                      }}
+                      filter="url(#lilGoldGlow)"
+                      style={{ opacity: isLegVisible ? 1 : 0 }}
                     />
                   );
                 })}
               </g>
 
-              {/* City markers (package stops highlighted, other context dots understated) */}
+              {/* Interactive Destination Pins & Discovery Extension Markers */}
               <g>
                 {MAP_PLACES.map((place) => {
                   const order = selectedOrderMap.get(place.id);
                   const isSelected = order !== undefined;
-                  const isActive = activePlaceId === place.id;
+                  const isActive = activePlaceId === place.id && !isCustomPreview;
+                  const isPreviewing = previewPlaceId === place.id;
+                  const isHovered = hoveredPlaceId === place.id;
                   const isVisited = visitedIds.has(place.id);
                   const label = getLabelOffset(place.labelPos);
+                  const showLabel = isSelected || isHovered || isPreviewing;
 
                   return (
-                    <g key={place.id} transform={`translate(${place.x}, ${place.y})`}>
-                      {isActive && (
+                    <g
+                      key={place.id}
+                      transform={`translate(${place.x}, ${place.y})`}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={
+                        isSelected
+                          ? `Jump route map to ${place.name}`
+                          : `Preview ${place.name} destination`
+                      }
+                      onClick={() => handlePinClick(place.id)}
+                      onMouseEnter={() => setHoveredPlaceId(place.id)}
+                      onMouseLeave={() => setHoveredPlaceId(null)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handlePinClick(place.id);
+                        }
+                      }}
+                      className="cursor-pointer outline-none"
+                    >
+                      {/* Generous invisible tap target for mobile */}
+                      <circle r="20" fill="transparent" />
+
+                      {(isActive || isPreviewing) && (
                         <>
                           <circle
-                            r="17"
+                            r="18"
                             fill="none"
-                            stroke="#FECE04"
+                            stroke="#E5C158"
                             strokeWidth="2.2"
                             className="lil-map-pulse-ring"
                           />
-                          <circle r="13" fill="#FECE04" fillOpacity="0.2" />
+                          <circle r="13.5" fill="#E5C158" fillOpacity="0.24" />
                         </>
                       )}
 
                       {isSelected ? (
-                        <g filter="url(#lilMapShadow)">
+                        <g
+                          filter="url(#lilMapShadow)"
+                          transform={isHovered && !isActive ? 'scale(1.16)' : undefined}
+                        >
                           <circle
-                            r={isActive ? 11.5 : 9.5}
-                            fill={isActive ? '#FECE04' : isVisited ? '#10B981' : '#062018'}
-                            stroke={isActive ? '#FFFBEB' : isVisited ? '#A7F3D0' : '#FECE04'}
+                            r={isActive ? 12.5 : 10}
+                            fill={
+                              isActive
+                                ? '#E5C158'
+                                : isVisited
+                                ? '#10B981'
+                                : '#062018'
+                            }
+                            stroke={
+                              isActive
+                                ? '#FFFBEB'
+                                : isHovered
+                                ? '#FDE68A'
+                                : isVisited
+                                ? '#A7F3D0'
+                                : '#E5C158'
+                            }
                             strokeWidth="2.2"
                           />
                           <text
                             y="3.6"
                             textAnchor="middle"
                             fill={isActive || isVisited ? '#06131F' : '#FEF3C7'}
-                            fontSize="10"
+                            fontSize="10.5"
                             fontWeight="800"
                           >
                             {order}
                           </text>
                         </g>
                       ) : (
-                        <circle
-                          r="3.2"
-                          fill="#1E4D3B"
-                          stroke="#6EE7B7"
-                          strokeOpacity="0.35"
-                          strokeWidth="1"
-                        />
+                        <g transform={isHovered || isPreviewing ? 'scale(1.3)' : undefined}>
+                          <circle
+                            r="6.5"
+                            fill={isPreviewing ? '#E5C158' : '#0B2E24'}
+                            stroke="#E5C158"
+                            strokeOpacity={isHovered || isPreviewing ? 0.95 : 0.45}
+                            strokeWidth="1.4"
+                          />
+                          <circle
+                            r="2.2"
+                            fill={isPreviewing ? '#0B221C' : '#E5C158'}
+                            fillOpacity={isHovered || isPreviewing ? 1 : 0.75}
+                          />
+                        </g>
                       )}
 
-                      {isSelected && (
-                        <g transform={`translate(${label.dx}, ${label.dy})`}>
+                      {showLabel && (
+                        <g transform={`translate(${label.dx}, ${label.dy})`} pointerEvents="none">
                           <text
                             textAnchor={label.anchor}
-                            fontSize="12"
+                            fontSize="12.5"
                             fontWeight="700"
                             fill="#04120D"
                             stroke="#04120D"
-                            strokeWidth="3.8"
+                            strokeWidth="4.2"
                             strokeLinejoin="round"
-                            opacity="0.92"
+                            opacity="0.94"
                           >
                             {place.name}
                           </text>
                           <text
                             textAnchor={label.anchor}
-                            fontSize="12"
+                            fontSize="12.5"
                             fontWeight="700"
-                            fill={isActive ? '#FECE04' : '#F8FAFC'}
+                            fill={isActive || isPreviewing || isHovered ? '#E5C158' : '#F8FAFC'}
                           >
                             {place.name}
                           </text>
@@ -609,7 +794,7 @@ export default function PackageRouteMap() {
                 })}
               </g>
 
-              {/* Animated Expedition Vehicle */}
+              {/* Champagne-Gold & Obsidian Luxury Tour Cruiser */}
               {carPose && (
                 <g
                   transform={`translate(${carPose.x}, ${carPose.y}) rotate(${carPose.angle})`}
@@ -617,51 +802,49 @@ export default function PackageRouteMap() {
                   style={{ pointerEvents: 'none' }}
                 >
                   <polygon
-                    points="14,-5 54,-17 54,17 14,5"
+                    points="15,-5 62,-19 62,19 15,5"
                     fill="url(#lilHeadlight)"
                     opacity="0.92"
                   />
-                  <rect x="-15" y="-9.5" width="30" height="19" rx="6" fill="#000" fillOpacity="0.45" />
-                  <rect x="-11" y="-10" width="7" height="2.5" rx="1" fill="#0F172A" />
-                  <rect x="4" y="-10" width="7" height="2.5" rx="1" fill="#0F172A" />
-                  <rect x="-11" y="7.5" width="7" height="2.5" rx="1" fill="#0F172A" />
-                  <rect x="4" y="7.5" width="7" height="2.5" rx="1" fill="#0F172A" />
+                  <rect x="-15" y="-9.5" width="31" height="19" rx="6" fill="#000" fillOpacity="0.45" />
+                  <rect x="-11" y="-10" width="7" height="2.4" rx="1" fill="#0F172A" />
+                  <rect x="4" y="-10" width="7" height="2.4" rx="1" fill="#0F172A" />
+                  <rect x="-11" y="7.6" width="7" height="2.4" rx="1" fill="#0F172A" />
+                  <rect x="4" y="7.6" width="7" height="2.4" rx="1" fill="#0F172A" />
                   <rect
                     x="-14"
                     y="-8"
-                    width="28"
+                    width="29"
                     height="16"
                     rx="5"
-                    fill="#F97316"
-                    stroke="#FFF7ED"
+                    fill="#E5C158"
+                    stroke="#FFFBEB"
                     strokeWidth="1.2"
                   />
-                  <rect x="4" y="-5" width="8" height="10" rx="2" fill="#EA580C" />
-                  <path d="M2,-6.2 L7,-5 L7,5 L2,6.2 Z" fill="#BAE6FD" opacity="0.92" />
-                  <rect x="-9" y="-5.5" width="10.5" height="11" rx="2.5" fill="#FB923C" />
-                  <circle cx="13.5" cy="-4.8" r="1.5" fill="#FEF08A" />
-                  <circle cx="13.5" cy="4.8" r="1.5" fill="#FEF08A" />
+                  <rect x="4" y="-5" width="8" height="10" rx="2" fill="#C89F32" />
+                  <path d="M1,-6.2 L7.2,-5 L7.2,5 L1,6.2 Z" fill="#0B221C" opacity="0.92" />
+                  <rect x="-9" y="-5.5" width="9.5" height="11" rx="2.5" fill="#FBF5DF" />
+                  <circle cx="14" cy="-4.8" r="1.5" fill="#FEF08A" />
+                  <circle cx="14" cy="4.8" r="1.5" fill="#FEF08A" />
                   <circle cx="-13.6" cy="-5" r="1.2" fill="#EF4444" />
                   <circle cx="-13.6" cy="5" r="1.2" fill="#EF4444" />
                 </g>
               )}
             </svg>
 
-            {/* Persistent Compact Location Photo Card (preloaded per stop so images swap seamlessly) */}
-            {activePlace && (
-              <div className="lil-map-postcard pointer-events-none absolute top-2.5 right-2.5 z-20 w-[104px] overflow-hidden rounded-xl border border-[#FECE04]/45 bg-[#061813]/92 p-1 shadow-[0_12px_28px_rgba(0,0,0,0.55)] backdrop-blur-md sm:top-3.5 sm:right-3.5 sm:w-[152px]">
-                <div className="relative h-[60px] w-full overflow-hidden rounded-lg bg-[#0B2E24] sm:h-[92px]">
-                  {uniqueStopIds.map((id) => {
-                    const place = MAP_PLACE_BY_ID[id];
-                    if (!place) return null;
-                    const isCurrent = id === activePlace.id;
+            {/* Interactive Destination Spotlight Card in Bay of Bengal open water */}
+            {spotlightPlace && (
+              <div className="lil-map-postcard pointer-events-auto absolute top-3 right-3 z-20 w-[124px] overflow-hidden rounded-2xl border border-[#D4AF37]/50 bg-[#061813]/92 p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.6)] backdrop-blur-md sm:top-4 sm:right-4 sm:w-[168px]">
+                <div className="relative h-[74px] w-full overflow-hidden rounded-xl bg-[#0B2E24] sm:h-[100px]">
+                  {MAP_PLACES.map((place) => {
+                    const isCurrent = place.id === spotlightPlace.id;
                     return (
                       <Image
-                        key={id}
+                        key={place.id}
                         src={place.image}
                         alt={place.name}
                         fill
-                        sizes="130px"
+                        sizes="170px"
                         loading="eager"
                         className={`object-cover transition-opacity duration-300 ${
                           isCurrent ? 'opacity-100' : 'opacity-0'
@@ -669,13 +852,80 @@ export default function PackageRouteMap() {
                       />
                     );
                   })}
-                  <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#061813]/85 via-transparent to-transparent" />
-                  <span className="absolute bottom-1 left-1.5 right-1.5 z-20 truncate font-display text-[10px] font-extrabold leading-tight text-white">
-                    {activePlace.name}
-                  </span>
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#051410]/90 via-[#051410]/20 to-transparent" />
+                  {isCustomPreview && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewPlaceId(null)}
+                      aria-label="Return to active tour route"
+                      className="absolute top-1.5 right-1.5 z-20 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-black/55 text-[11px] font-bold text-white hover:bg-[#D4AF37] hover:text-[#0B221C]"
+                    >
+                      ×
+                    </button>
+                  )}
+                  <div className="absolute bottom-1.5 left-2 right-2 z-20">
+                    <span className="block text-[9px] font-semibold uppercase tracking-[0.14em] text-[#E5C158] sm:text-[10px]">
+                      {isCustomPreview ? 'Extension Stop' : spotlightPlace.region}
+                    </span>
+                    <span className="block truncate font-display text-sm font-semibold leading-tight text-white sm:text-base">
+                      {spotlightPlace.name}
+                    </span>
+                  </div>
                 </div>
+                {isCustomPreview && (
+                  <Link
+                    href="/contact"
+                    className="mt-1.5 block rounded-lg bg-[#D4AF37]/15 py-1 text-center text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E5C158] transition-colors hover:bg-[#D4AF37] hover:text-[#0B221C] no-underline"
+                  >
+                    Add to Custom Tour →
+                  </Link>
+                )}
               </div>
             )}
+            </div>
+
+            {/* Docked Bottom Atlas Playback & Progress HUD (never covers Southern Coast stops) */}
+            <div className="relative z-20 flex items-center gap-2.5 border-t border-[#D4AF37]/25 bg-[#04130F]/95 px-3.5 py-2.5 backdrop-blur-md">
+              <button
+                type="button"
+                onClick={() => jumpToStop(activeStopIndex === 0 ? selectedIds.length - 1 : activeStopIndex - 1)}
+                aria-label="Previous stop"
+                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-sm text-[#F8F4EA] transition-colors hover:border-[#D4AF37] hover:text-[#E5C158]"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsPaused((p) => !p)}
+                aria-label={isPaused ? 'Resume route animation' : 'Pause route animation'}
+                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-[#0B221C] shadow-sm transition-transform hover:scale-105"
+              >
+                {isPaused ? '▶' : '❚❚'}
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpToStop((activeStopIndex + 1) % selectedIds.length)}
+                aria-label="Next stop"
+                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-sm text-[#F8F4EA] transition-colors hover:border-[#D4AF37] hover:text-[#E5C158]"
+              >
+                ›
+              </button>
+
+              <div className="min-w-0 flex-1 pl-0.5">
+                <div className="flex items-center justify-between text-[11px] font-medium tracking-wider text-[#F8F4EA]/85">
+                  <span className="truncate font-semibold text-[#E5C158]">
+                    Stop {activeStopIndex + 1}/{selectedIds.length} · {activePlace?.name}
+                  </span>
+                  <span className="ml-2 shrink-0 text-[10px] text-white/60">{routePercent}%</span>
+                </div>
+                <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/15">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-[#34D399] transition-[width] duration-150"
+                    style={{ width: `${routePercent}%` }}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

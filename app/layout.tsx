@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
+import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import RouteTransitionLoader from '@/components/layout/RouteTransitionLoader';
 import './globals.css';
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-[#FCFBF8] text-[#0B221C]">
         {children}
+        <FloatingWhatsApp />
         <LanguageSwitcher />
         <RouteTransitionLoader />
       </body>

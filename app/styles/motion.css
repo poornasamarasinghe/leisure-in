@@ -398,6 +398,19 @@
   animation: lil-map-postcard-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes lil-map-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.lil-map-route-flow {
+  animation: lil-map-dash-flow 1.4s linear infinite;
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .lil-hero-letter,
@@ -411,6 +424,7 @@
   .lil-cloud-pass,
   .lil-map-pulse-ring,
   .lil-map-postcard,
+  .lil-map-route-flow,
   .motion-flight-trail,
   .motion-compass-wheel,
   .motion-float-gentle,
