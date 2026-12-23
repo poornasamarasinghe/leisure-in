@@ -13,6 +13,7 @@ import CtaButton from '@/components/ui/CtaButton';
 import DestinationShowcase from '@/components/destinations/DestinationShowcase';
 import PackageRouteMap from '@/components/home/PackageRouteMap';
 import TourCard from '@/components/tours/TourCard';
+import { TripAdvisorIcon } from '@/components/ui/SocialIcons';
 import { TOUR_PACKAGES } from '@/data/tours';
 
 const TRAVEL_STYLES: { title: string; image: string; objectPosition?: string; tone: ImageSpaceTone; slotLabel: string }[] = [
@@ -308,6 +309,17 @@ export default function HomeContent() {
             <p className="mx-auto mt-2 max-w-lg text-sm text-[#466357]">
               Drag the top card left or right, or use the buttons to flip through guest stories.
             </p>
+            <div className="mt-4 flex justify-center">
+              <a
+                href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d18979948-Reviews-Leisure_in_Lanka_Tours-Colombo_Western_Province.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/45 bg-white/80 px-4 py-1.5 text-xs font-semibold text-[#0B221C] shadow-xs transition-all hover:border-[#124C36] hover:bg-[#0B221C] hover:text-[#E5C158] no-underline"
+              >
+                <TripAdvisorIcon className="h-4 w-4 text-[#124C36] transition-colors group-hover:text-[#E5C158]" />
+                <span>Read Verified Reviews on TripAdvisor →</span>
+              </a>
+            </div>
           </div>
           <QuoteDeck />
         </div>

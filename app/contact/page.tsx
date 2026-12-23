@@ -6,7 +6,7 @@ import PageHeader from '@/components/ui/PageHeader';
 import SectionTag from '@/components/ui/SectionTag';
 import ImageSpace from '@/components/ui/ImageSpace';
 import ContactForm from '@/components/contact/ContactForm';
-import { InstagramIcon, TikTokIcon } from '@/components/ui/SocialIcons';
+import { InstagramIcon, TikTokIcon, TripAdvisorIcon } from '@/components/ui/SocialIcons';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -82,10 +82,10 @@ export default function ContactPage() {
                     Email
                   </p>
                   <a
-                    href="mailto:hello@leisureinlankatours.com"
-                    className="font-display mt-1 inline-block text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
+                    href="mailto:leisureinlankatours@gmail.com"
+                    className="font-display mt-1 inline-block break-all text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
                   >
-                    hello@leisureinlankatours.com
+                    leisureinlankatours@gmail.com
                   </a>
                   <p className="mt-1 text-xs text-[#2D5E46]">
                     Ideal for full multi-day round-tour quotes &amp; hotel lists
@@ -141,48 +141,19 @@ export default function ContactPage() {
 
                 <div className="py-4">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
-                    Instagram · Daily Sri Lanka Moments
+                    TripAdvisor · Verified Guest Reviews
                   </p>
                   <a
-                    href="https://www.instagram.com/leisureinlankatour"
+                    href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d18979948-Reviews-Leisure_in_Lanka_Tours-Colombo_Western_Province.html"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-display mt-1 inline-flex items-center gap-1.5 text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
                   >
-                    <InstagramIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
-                    <span>@leisureinlankatour</span>
+                    <TripAdvisorIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
+                    <span>Leisure in Lanka Tours on TripAdvisor</span>
                   </a>
                   <p className="mt-1 text-xs text-[#2D5E46]">
-                    Scenic highlights, stays &amp; traveller stories across the island
-                  </p>
-                </div>
-
-                <div className="py-4">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
-                    TikTok · Sri Lanka Tour Clips
-                  </p>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <a
-                      href="https://www.tiktok.com/@indika.karunadasa"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-display inline-flex items-center gap-1.5 text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
-                    >
-                      <TikTokIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
-                      <span>@indika.karunadasa</span>
-                    </a>
-                    <a
-                      href="https://www.tiktok.com/@indikakarunadasa7"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-display inline-flex items-center gap-1.5 text-base font-extrabold text-[#0E2A23] underline decoration-[#FECE04] underline-offset-4 hover:text-[#0B7A35]"
-                    >
-                      <TikTokIcon className="h-4 w-4 shrink-0 text-[#0B7A35]" />
-                      <span>@indikakarunadasa7</span>
-                    </a>
-                  </div>
-                  <p className="mt-1.5 text-xs text-[#2D5E46]">
-                    Watch real Sri Lanka road trips, wildlife sightings &amp; guest moments
+                    Read independent traveller reviews and private round-tour feedback
                   </p>
                 </div>
 

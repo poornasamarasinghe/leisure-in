@@ -26,3 +26,25 @@ export function InstagramIcon({ className = 'h-3.5 w-3.5 shrink-0' }: { classNam
     </svg>
   );
 }
+
+export function TripAdvisorIcon({ className = 'h-3.5 w-3.5 shrink-0' }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M3.5 8.5c4.5-2.6 12.5-2.6 17 0" />
+      <circle cx="7.5" cy="14" r="4.5" />
+      <circle cx="16.5" cy="14" r="4.5" />
+      <circle cx="7.5" cy="14" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="16.5" cy="14" r="1.6" fill="currentColor" stroke="none" />
+      <path d="m10.8 17.5 1.2 2 1.2-2" />
+    </svg>
+  );
+}

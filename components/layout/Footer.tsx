@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
-import { InstagramIcon, TikTokIcon } from '@/components/ui/SocialIcons';
+import { InstagramIcon, TikTokIcon, TripAdvisorIcon } from '@/components/ui/SocialIcons';
 
 const TOUR_LINKS = [
   { label: '5-Day Highlights', href: '/tours/5-day-sri-lanka-highlights' },
@@ -90,6 +90,15 @@ export default function Footer() {
                 <TikTokIcon className="h-3.5 w-3.5 text-[#FECE04]" />
                 <span>@indikakarunadasa7</span>
               </a>
+              <a
+                href="https://www.tripadvisor.co.uk/Attraction_Review-g293962-d18979948-Reviews-Leisure_in_Lanka_Tours-Colombo_Western_Province.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-[#FFF8EB]/90 transition-all hover:border-[#FECE04]/60 hover:bg-white/[0.09] hover:text-[#FECE04]"
+              >
+                <TripAdvisorIcon className="h-4 w-4 text-[#FECE04]" />
+                <span>TripAdvisor</span>
+              </a>
             </div>
           </div>
         </div>
@@ -131,10 +140,10 @@ export default function Footer() {
                   Email Desk
                 </span>
                 <a
-                  href="mailto:hello@leisureinlankatours.com"
+                  href="mailto:leisureinlankatours@gmail.com"
                   className="break-all text-sm font-semibold text-[#FFF8EB] transition-colors hover:text-[#FECE04]"
                 >
-                  hello@leisureinlankatours.com
+                  leisureinlankatours@gmail.com
                 </a>
               </div>
             </div>
