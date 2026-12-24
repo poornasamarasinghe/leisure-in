@@ -6,6 +6,8 @@ import SectionTag from '@/components/ui/SectionTag';
 import LetterReveal from '@/components/motion/LetterReveal';
 import ImageSpace from '@/components/ui/ImageSpace';
 import CtaButton from '@/components/ui/CtaButton';
+import CertificationBadges from '@/components/ui/CertificationBadges';
+import VerifiedCertificateCard from '@/components/ui/VerifiedCertificateCard';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -115,6 +117,31 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Our Aim */}
+        <section
+          aria-labelledby="about-aim-heading"
+          className="border-y border-[#D4AF37]/25 bg-[#F4F0E6] py-12 sm:py-16"
+        >
+          <div className="mx-auto max-w-[920px] px-5 text-center sm:px-8">
+            <SectionTag label="Our Aim" />
+            <h2
+              id="about-aim-heading"
+              className="font-display mt-4 text-3xl font-medium tracking-tight text-[#0B221C] sm:text-4xl md:text-5xl"
+            >
+              Built around the traveller,{' '}
+              <span className="italic text-[#124C36]">never a fixed package</span>
+            </h2>
+            <p className="font-display mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-[#0B221C]/90 sm:text-xl md:text-2xl">
+              To plan luxury and adventure Sri Lanka holidays the way we’d want them planned
+              for our own family. Properly researched, personally considered, and built around
+              the traveller rather than a fixed package. We’re a Colombo-based travel agency,
+              which means our team is on the ground year-round ready for 24/7 seamless
+              service.
+            </p>
+            <div className="mx-auto mt-7 h-px w-24 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
+          </div>
+        </section>
+
         {/* Values */}
         <section className="bg-[#EFF8F1] py-10 sm:py-12">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
@@ -148,6 +175,14 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        {/* Official Accreditations & Verified Travelife Certificate */}
+        <CertificationBadges
+          eyebrow="Licensed & Accredited Island Travel"
+          showCaptions
+        >
+          <VerifiedCertificateCard />
+        </CertificationBadges>
       </main>
     </PageFrame>
   );

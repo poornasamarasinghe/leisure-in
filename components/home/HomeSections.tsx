@@ -13,6 +13,7 @@ import CtaButton from '@/components/ui/CtaButton';
 import DestinationShowcase from '@/components/destinations/DestinationShowcase';
 import PackageRouteMap from '@/components/home/PackageRouteMap';
 import TourCard from '@/components/tours/TourCard';
+import CertificationBadges from '@/components/ui/CertificationBadges';
 import { TripAdvisorIcon } from '@/components/ui/SocialIcons';
 import { TOUR_PACKAGES } from '@/data/tours';
 
@@ -327,6 +328,9 @@ export default function HomeContent() {
 
       {/* 09 — Hanging Photo Gallery */}
       <HangingPhotoGallery />
+
+      {/* 09B — Official Tourism & Sustainability Accreditations */}
+      <CertificationBadges />
 
       {/* 10 — Closing CTA Banner */}
       <section className="mx-auto max-w-[1200px] px-6 pt-10 pb-4 sm:px-10">
