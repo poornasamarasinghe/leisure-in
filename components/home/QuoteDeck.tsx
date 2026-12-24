@@ -1,68 +1,14 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import ImageSpace, { ImageSpaceTone } from '@/components/ui/ImageSpace';
+import type { LeisureReview } from '@/lib/supabase/reviews';
 
-const STORIES: {
-  slotLabel: string;
-  image: string;
-  objectPosition?: string;
-  tone: ImageSpaceTone;
-  quote: string;
-  author: string;
-  trip: string;
-  background: string;
-  color: string;
-}[] = [
-  {
-    slotLabel: 'Guest Photo · Family at Sigiriya',
-    image: '/family-sigiriya.webp',
-    objectPosition: 'center 30%',
-    tone: 'emerald',
-    quote:
-      'Having our own driver-guide meant we climbed Sigiriya early before the heat and stopped at roadside fruit stalls whenever we wished.',
-    author: 'Sarah & Mark H.',
-    trip: '10 to 14 Day Complete Sri Lanka',
-    background: '#FFFFFF',
-    color: '#0B221C',
-  },
-  {
-    slotLabel: 'Guest Photo · Ella Scenic Train',
-    image: '/guest-train.webp',
-    objectPosition: 'center 30%',
-    tone: 'forest',
-    quote:
-      'From Kandy’s temple drums to the misty morning train into Ella, every transfer and hotel check-in felt effortless.',
-    author: 'Daniel K.',
-    trip: '5-Day Sri Lanka Highlights',
-    background: '#0B221C',
-    color: '#F8F4EA',
-  },
-  {
-    slotLabel: 'Guest Photo · Yala Jeep Safari',
-    image: '/elephants-herd.webp',
-    objectPosition: 'center 35%',
-    tone: 'sun',
-    quote:
-      'Our tracker spotted elephants and a leopard at dawn in Yala, and our WhatsApp concierge adjusted our beach pickup within minutes.',
-    author: 'Elena & Tom R.',
-    trip: '7-Day Cultural Journey',
-    background: '#124C36',
-    color: '#F8F4EA',
-  },
-  {
-    slotLabel: 'Guest Photo · Beachfront Honeymoon',
-    image: '/honeymoon-arch.webp',
-    objectPosition: 'center 32%',
-    tone: 'ocean',
-    quote:
-      'Warm local hospitality from start to finish. Galle Fort’s cobbled lanes and quiet coastal mornings were unforgettable.',
-    author: 'Priya & Liam D.',
-    trip: 'Custom Private Tour',
-    background: '#EBE3CE',
-    color: '#0B221C',
-  },
-];
+const CARD_THEMES = [
+  { background: '#FFFFFF', color: '#0B221C' },
+  { background: '#0B221C', color: '#F8F4EA' },
+  { background: '#124C36', color: '#F8F4EA' },
+  { background: '#EBE3CE', color: '#0B221C' },
+] as const;
 
 const RANKS = [
   { x: 0, y: 0, rotate: -1.6, scale: 1, z: 4 },
@@ -73,22 +19,52 @@ const RANKS = [
 
 const SWIPE_THRESHOLD = 55;
 
+function formatReviewDate(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(iso));
+  } catch {
+    return '';
+  }
+}
+
+interface QuoteDeckProps {
+  reviews: LeisureReview[];
+  loading: boolean;
+  error: string | null;
+  onRetry: () => void;
+}
+
 /**
- * QuoteDeck — interactive draggable & clickable stacked card deck
- * modeled directly on Travel-Sample's QuoteDeck.tsx (using ImageSpace).
+ * QuoteDeck — interactive draggable & clickable stacked card deck displaying
+ * verified guest reviews fetched newest-first from `public.leisure_reviews`.
  */
-export default function QuoteDeck() {
+export default function QuoteDeck({
+  reviews,
+  loading,
+  error,
+  onRetry,
+}: QuoteDeckProps) {
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const startX = useRef(0);
   const dragRef = useRef(0);
 
-  const go = (delta: number) =>
-    setIndex((i) => (i + delta + STORIES.length) % STORIES.length);
+  const count = reviews.length;
+  const safeIndex = count > 0 ? index % count : 0;
+
+  const go = (delta: number) => {
+    if (count <= 1) return;
+    setIndex((i) => (i + delta + count) % count);
+  };
 
   const onPointerDown = (event: React.PointerEvent<HTMLElement>) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || count <= 1) return;
     startX.current = event.clientX;
     dragRef.current = 0;
     setDragging(true);
@@ -111,18 +87,75 @@ export default function QuoteDeck() {
     else if (distance >= SWIPE_THRESHOLD) go(-1);
   };
 
+  if (loading) {
+    return (
+      <div className="flex w-full flex-col items-center px-2 sm:px-0">
+        <div
+          aria-busy="true"
+          aria-label="Loading guest reviews"
+          className="flex h-[320px] w-full max-w-[660px] animate-pulse flex-col gap-5 rounded-[24px] border border-[#E3DED3] bg-white p-6 shadow-sm sm:flex-row"
+        >
+          <div className="h-[130px] w-full shrink-0 rounded-[16px] bg-[#E8E2D4] sm:h-full sm:w-[36%]" />
+          <div className="flex flex-1 flex-col justify-between py-2">
+            <div className="space-y-3">
+              <div className="h-4 w-4/5 rounded bg-[#E8E2D4]" />
+              <div className="h-4 w-full rounded bg-[#E8E2D4]" />
+              <div className="h-4 w-2/3 rounded bg-[#E8E2D4]" />
+            </div>
+            <div className="space-y-2">
+              <div className="h-4 w-32 rounded bg-[#E8E2D4]" />
+              <div className="h-3 w-24 rounded bg-[#E8E2D4]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="mx-auto w-full max-w-[660px] rounded-[24px] border border-[#D0141B]/25 bg-white p-6 text-center shadow-sm sm:p-8">
+        <p className="text-sm font-semibold text-[#991B1B]">{error}</p>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-4 inline-flex cursor-pointer items-center justify-center rounded-full bg-[#0B221C] px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#E5C158] transition-colors hover:bg-[#124C36]"
+        >
+          Retry Loading Reviews
+        </button>
+      </div>
+    );
+  }
+
+  if (count === 0) {
+    return (
+      <div className="mx-auto w-full max-w-[660px] rounded-[24px] border border-[#E3DED3] bg-white p-8 text-center shadow-sm">
+        <p className="font-display text-2xl font-medium text-[#0B221C]">
+          No guest stories published yet
+        </p>
+        <p className="mt-2 text-sm text-[#466357]">
+          Be the first traveller to share a review from your Sri Lanka journey below.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex w-full flex-col items-center px-2 sm:px-0">
       <div className="relative h-[460px] w-full max-w-[660px] sm:h-[360px]" aria-live="polite">
-        {STORIES.map((story, i) => {
-          const rank = (i - index + STORIES.length) % STORIES.length;
-          const r = RANKS[rank];
+        {reviews.map((story, i) => {
+          const rank = (i - safeIndex + count) % count;
+          const visible = rank < RANKS.length;
+          const r = visible ? RANKS[rank] : RANKS[RANKS.length - 1];
           const top = rank === 0;
           const x = r.x + (top ? drag : 0);
+          const theme = CARD_THEMES[i % CARD_THEMES.length];
+          const showImage = Boolean(story.image_url && !failedImages[story.id]);
+          const dateLabel = formatReviewDate(story.created_at);
 
           return (
             <figure
-              key={story.author}
+              key={story.id}
               onPointerDown={top ? onPointerDown : undefined}
               onPointerMove={top ? onPointerMove : undefined}
               onPointerUp={top ? onPointerUp : undefined}
@@ -135,41 +168,52 @@ export default function QuoteDeck() {
                 transition:
                   dragging && top
                     ? 'none'
-                    : 'transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease',
-                zIndex: r.z,
-                background: story.background,
-                color: story.color,
+                    : 'transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease',
+                zIndex: visible ? r.z : 0,
+                opacity: visible ? 1 : 0,
+                background: theme.background,
+                color: theme.color,
                 boxShadow: top
                   ? '0 26px 55px -18px rgba(14,42,35,0.42)'
                   : '0 12px 24px -12px rgba(14,42,35,0.22)',
-                cursor: top ? (dragging ? 'grabbing' : 'grab') : 'default',
+                cursor: top && count > 1 ? (dragging ? 'grabbing' : 'grab') : 'default',
                 touchAction: top ? 'pan-y' : 'auto',
                 userSelect: 'none',
                 pointerEvents: top ? 'auto' : 'none',
               }}
               aria-hidden={!top}
-              className="flex flex-col gap-4 overflow-hidden rounded-[24px] p-3.5 sm:flex-row sm:gap-6"
+              className="flex flex-col gap-4 overflow-hidden rounded-[24px] p-4 sm:flex-row sm:gap-6 sm:p-5"
             >
-              <div className="h-[140px] w-full shrink-0 overflow-hidden rounded-[16px] sm:h-full sm:w-[38%]">
-                <ImageSpace
-                  src={story.image}
-                  label={story.slotLabel}
-                  objectPosition={story.objectPosition}
-                  sizes="(max-width: 640px) 100vw, 260px"
-                  ratio="3:4 · Guest Story"
-                  tone={story.tone}
-                  className="h-full w-full"
-                />
-              </div>
+              {showImage && (
+                <div className="relative h-[160px] w-full shrink-0 overflow-hidden rounded-[16px] bg-black/10 sm:h-full sm:w-[38%]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={story.image_url!}
+                    alt={`Travel photo shared by ${story.name}`}
+                    draggable={false}
+                    loading={top ? 'eager' : 'lazy'}
+                    onError={() =>
+                      setFailedImages((prev) => ({ ...prev, [story.id]: true }))
+                    }
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              )}
 
-              <div className="flex min-w-0 flex-1 flex-col justify-between py-2 pr-2">
-                <blockquote className="text-base font-semibold leading-snug sm:text-xl">
+              <div
+                className={`flex min-w-0 flex-1 flex-col justify-between py-2 ${
+                  showImage ? 'pr-2' : 'px-2 sm:px-4'
+                }`}
+              >
+                <blockquote className="line-clamp-6 text-base font-semibold leading-snug sm:text-xl">
                   <span className="block text-3xl leading-none opacity-80">“</span>
-                  {story.quote}
+                  {story.review}
                 </blockquote>
                 <figcaption className="mt-4 flex flex-col gap-0.5">
-                  <span className="font-display text-base font-extrabold">{story.author}</span>
-                  <span className="text-xs font-semibold opacity-75">{story.trip}</span>
+                  <span className="font-display text-base font-extrabold">{story.name}</span>
+                  <span className="text-xs font-semibold opacity-75">
+                    {dateLabel ? `Verified Guest · ${dateLabel}` : 'Verified Guest Review'}
+                  </span>
                 </figcaption>
               </div>
             </figure>
@@ -181,8 +225,9 @@ export default function QuoteDeck() {
         <button
           type="button"
           aria-label="Previous traveller review"
+          disabled={count <= 1}
           onClick={() => go(-1)}
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-[#0E2A23]/30 bg-white transition-transform hover:scale-105"
+          className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#0E2A23]/30 bg-white transition-transform hover:scale-105 disabled:cursor-default disabled:opacity-45 disabled:hover:scale-100"
         >
           <svg
             width="18"
@@ -202,14 +247,15 @@ export default function QuoteDeck() {
         </button>
 
         <span className="min-w-[60px] text-center text-sm font-extrabold tabular-nums">
-          {String(index + 1).padStart(2, '0')} / {String(STORIES.length).padStart(2, '0')}
+          {String(safeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
         </span>
 
         <button
           type="button"
           aria-label="Next traveller review"
+          disabled={count <= 1}
           onClick={() => go(1)}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FECE04] text-[#0E2A23] shadow-sm transition-transform hover:scale-105"
+          className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#FECE04] text-[#0E2A23] shadow-sm transition-transform hover:scale-105 disabled:cursor-default disabled:opacity-45 disabled:hover:scale-100"
         >
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
             <path

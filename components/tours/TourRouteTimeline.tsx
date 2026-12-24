@@ -3,7 +3,7 @@ import type { RouteStop } from '@/data/tours';
 
 /**
  * TourRouteTimeline — vertical numbered route timeline ("Your Route") rendered
- * cleanly on the page canvas with dark markers, amber rail, and day highlights.
+ * cleanly on the page canvas with day stops, highlights, summaries, and overnight stays.
  */
 export default function TourRouteTimeline({
   steps,
@@ -39,17 +39,34 @@ export default function TourRouteTimeline({
                 {idx + 1}
               </span>
 
-              {/* Day label, route stops with arrows, and activity highlights */}
+              {/* Day label, route stops with arrows, summary, highlights & overnight stay */}
               <div className="min-w-0 flex-1 pt-0.5">
-                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#D97706]">
-                  {step.dayLabel}
-                </p>
-                <h3 className="font-display mt-0.5 text-base font-extrabold leading-snug text-[#0E2A23] sm:text-lg">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#D97706]">
+                    {step.dayLabel}
+                  </p>
+                  {step.stay && (
+                    <span className="rounded-full border border-[#D4E8DA] bg-[#EFF8F1] px-2.5 py-0.5 text-[11px] font-bold text-[#0B7A35]">
+                      {step.stay === 'Tour Ends'
+                        ? 'Tour Ends'
+                        : `Overnight: ${step.stay}`}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="font-display mt-1 text-base font-extrabold leading-snug text-[#0E2A23] sm:text-lg">
                   {step.route}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#2D5E46]">
+
+                <p className="mt-1 text-sm font-semibold text-[#0B7A35]">
                   {step.highlights}
                 </p>
+
+                {step.summary && (
+                  <p className="mt-1 text-sm leading-relaxed text-[#2D5E46]">
+                    {step.summary}
+                  </p>
+                )}
               </div>
             </li>
           );

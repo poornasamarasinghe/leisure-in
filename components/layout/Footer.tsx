@@ -146,9 +146,19 @@ export default function Footer() {
                   leisureinlankatours@gmail.com
                 </a>
               </div>
+              <div className="flex flex-wrap items-start justify-between gap-2 py-3">
+                <span className="text-xs font-medium uppercase tracking-wider text-[#FFF8EB]/60">
+                  Address
+                </span>
+                <address className="text-right text-sm font-semibold not-italic leading-snug text-[#FFF8EB]/95">
+                  No.167/03, Kalawila Road,
+                  <br />
+                  Galhena, Beruwala
+                </address>
+              </div>
             </div>
             <p className="text-xs tracking-wide text-[#FFF8EB]/60">
-              Colombo, Sri Lanka · Private Chauffeur Operations Island-Wide
+              Beruwala, Sri Lanka · Private Chauffeur Operations Island-Wide
             </p>
           </div>
 

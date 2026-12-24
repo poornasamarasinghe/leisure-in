@@ -8,7 +8,6 @@ import ImageSpace from '@/components/ui/ImageSpace';
 import LogoLoadingScreen from '@/components/ui/LogoLoadingScreen';
 import TourCard from '@/components/tours/TourCard';
 import TourRouteTimeline from '@/components/tours/TourRouteTimeline';
-import TourItineraryAccordion from '@/components/tours/TourItineraryAccordion';
 import TourEnquiryBox from '@/components/tours/TourEnquiryBox';
 import { getTourBySlug, TOUR_PACKAGES } from '@/data/tours';
 
@@ -190,15 +189,6 @@ async function TourPackageDetailContent({
 
               {/* Vertical Numbered Route Timeline */}
               <TourRouteTimeline steps={tour.routeStops} />
-
-              {/* Day-by-Day Itinerary Accordion */}
-              <div className="space-y-4">
-                <SectionTag label="Day-by-Day Plan" />
-                <h2 className="font-display text-3xl font-extrabold uppercase text-[#0B7A35]">
-                  Detailed Itinerary
-                </h2>
-                <TourItineraryAccordion days={tour.itinerary} />
-              </div>
 
               {/* Travel Notes (when provided, e.g., 9-Day PDF Programme) */}
               {tour.travelNotes && tour.travelNotes.length > 0 && (

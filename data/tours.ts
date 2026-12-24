@@ -6,6 +6,8 @@ export type RouteStop = {
   dayLabel: string;
   route: string;
   highlights: string;
+  summary?: string;
+  stay?: string;
 };
 
 export type ItineraryDay = {
@@ -106,28 +108,43 @@ export const TOUR_PACKAGES: TourPackage[] = [
     routeStops: [
       {
         dayLabel: 'DAY 1',
-        route: 'Colombo → Kandy',
+        route: 'Colombo → Pinnawala → Kandy',
         highlights: 'Pinnawala Elephant Orphanage, Kandy cultural show',
+        summary:
+          'Private pickup in Colombo or the airport, stop at Pinnawala Elephant Orphanage en route, and enjoy a Kandy cultural show in the evening.',
+        stay: 'Kandy',
       },
       {
         dayLabel: 'DAY 2',
         route: 'Kandy → Nuwara Eliya',
         highlights: 'Temple of the Tooth Relic, scenic tea plantations',
+        summary:
+          'Visit the Temple of the Sacred Tooth Relic in the morning, then ascend through waterfalls and emerald tea estates to Nuwara Eliya.',
+        stay: 'Nuwara Eliya',
       },
       {
         dayLabel: 'DAY 3',
         route: 'Nuwara Eliya → Ella',
         highlights: 'Scenic train ride, Nine Arch Bridge, Ravana Falls',
+        summary:
+          'Experience the iconic hill-country train ride into Ella, followed by Nine Arch Bridge and Ravana Falls.',
+        stay: 'Ella',
       },
       {
         dayLabel: 'DAY 4',
         route: 'Ella → Yala',
         highlights: 'Little Adam’s Peak hike, Yala National Park wildlife safari',
+        summary:
+          'Morning hike up Little Adam’s Peak before heading south for an afternoon or dusk wildlife safari in Yala National Park.',
+        stay: 'Yala',
       },
       {
         dayLabel: 'DAY 5',
         route: 'Yala → Galle → Colombo',
         highlights: 'Galle Dutch Fort, return to Colombo / airport',
+        summary:
+          'Walk inside the colonial ramparts of Galle Dutch Fort before returning comfortably to Colombo or the airport.',
+        stay: 'Tour Ends',
       },
     ],
     includes: [
@@ -237,36 +254,57 @@ export const TOUR_PACKAGES: TourPackage[] = [
         dayLabel: 'DAY 1',
         route: 'Colombo → Sigiriya',
         highlights: 'Sigiriya Rock Fortress, local village tour',
+        summary:
+          'Depart Colombo for Sigiriya to explore the Rock Fortress and experience a warm local village tour.',
+        stay: 'Sigiriya',
       },
       {
         dayLabel: 'DAY 2',
         route: 'Sigiriya → Polonnaruwa → Minneriya',
         highlights: 'Ancient ruins, elephant safari at Minneriya',
+        summary:
+          'Morning heritage exploration of Polonnaruwa’s ruins followed by an afternoon elephant safari at Minneriya.',
+        stay: 'Sigiriya',
       },
       {
         dayLabel: 'DAY 3',
-        route: 'Sigiriya → Kandy',
+        route: 'Sigiriya → Dambulla → Kandy',
         highlights: 'Dambulla Cave Temple, Temple of the Tooth',
+        summary:
+          'Visit Dambulla Cave Temple en route to Kandy and attend evening rituals at the Temple of the Tooth.',
+        stay: 'Kandy',
       },
       {
         dayLabel: 'DAY 4',
-        route: 'Kandy → Nuwara Eliya',
+        route: 'Kandy → Ramboda Falls → Nuwara Eliya',
         highlights: 'Tea plantations & factories, Ramboda Falls',
+        summary:
+          'Drive through hill-country valleys stopping at Ramboda Falls and a historic tea factory.',
+        stay: 'Nuwara Eliya',
       },
       {
         dayLabel: 'DAY 5',
         route: 'Nuwara Eliya → Ella',
         highlights: 'Scenic train ride, Little Adam’s Peak hike',
+        summary:
+          'Take the scenic mountain rail into Ella and hike up Little Adam’s Peak for late-afternoon valley views.',
+        stay: 'Ella',
       },
       {
         dayLabel: 'DAY 6',
         route: 'Ella → Yala → Mirissa',
         highlights: 'Yala National Park wildlife safari, Mirissa beach leisure',
+        summary:
+          'Head south for a wildlife safari in Yala National Park, then unwind on the golden beach at Mirissa.',
+        stay: 'Mirissa',
       },
       {
         dayLabel: 'DAY 7',
         route: 'Mirissa → Galle → Colombo',
         highlights: 'Whale watching, historic Galle Fort, Colombo return',
+        summary:
+          'Optional morning whale watching in Mirissa, stroll colonial Galle Fort, and return via the expressway to Colombo.',
+        stay: 'Tour Ends',
       },
     ],
     includes: [
@@ -387,41 +425,65 @@ export const TOUR_PACKAGES: TourPackage[] = [
         dayLabel: 'DAY 1–2',
         route: 'Colombo → Negombo → Sigiriya',
         highlights: 'Fishing village, Sigiriya Rock, safari',
+        summary:
+          'Experience Negombo’s fishing village before traveling inland to Sigiriya Rock Fortress and an elephant safari.',
+        stay: 'Negombo / Sigiriya',
       },
       {
         dayLabel: 'DAY 3–4',
         route: 'Sigiriya → Anuradhapura → Polonnaruwa',
         highlights: 'Ancient cities & Mihintale',
+        summary:
+          'Explore the ancient capitals of Anuradhapura, sacred Mihintale, and medieval Polonnaruwa.',
+        stay: 'Sigiriya',
       },
       {
         dayLabel: 'DAY 5–6',
-        route: 'Sigiriya → Kandy',
+        route: 'Sigiriya → Dambulla → Kandy',
         highlights: 'Dambulla Cave, Temple of the Tooth, Botanical Gardens',
+        summary:
+          'Stop at Dambulla Cave Temple en route to Kandy for the Temple of the Tooth and Royal Botanical Gardens.',
+        stay: 'Kandy',
       },
       {
         dayLabel: 'DAY 7–8',
         route: 'Kandy → Nuwara Eliya → Ella',
         highlights: 'Tea estates, scenic train, hikes',
+        summary:
+          'Tour lush Nuwara Eliya tea estates, ride the iconic hill-country train, and hike mountain trails in Ella.',
+        stay: 'Nuwara Eliya / Ella',
       },
       {
         dayLabel: 'DAY 9',
         route: 'Ella → Yala',
         highlights: 'Safari for leopards & elephants',
+        summary:
+          'Descend toward Yala National Park for wildlife game drives tracking leopards and wild elephants.',
+        stay: 'Yala',
       },
       {
         dayLabel: 'DAY 10–11',
         route: 'Yala → Mirissa',
         highlights: 'Beach leisure & whale watching',
+        summary:
+          'Relax on Mirissa’s southern bays with optional morning whale watching cruises.',
+        stay: 'Mirissa',
       },
       {
         dayLabel: 'DAY 12–13',
         route: 'Mirissa → Galle → Bentota',
         highlights: 'Colonial Galle Fort & turtle hatcheries',
+        summary:
+          'Stroll colonial Galle Fort, visit sea turtle hatcheries, and unwind along Bentota’s palm coastline.',
+        stay: 'Galle / Bentota',
       },
       {
         dayLabel: 'DAY 14',
         route: 'Bentota → Colombo',
         highlights: 'Coastal return & airport departure',
+        summary:
+          'Smooth expressway transfer back to Colombo or Bandaranaike International Airport.',
+        stay: 'Tour Ends',
       },
     ],
     includes: [
@@ -546,18 +608,27 @@ export const TOUR_PACKAGES: TourPackage[] = [
     routeStops: [
       {
         dayLabel: 'STEP 1',
-        route: 'Pick Base → Choose Your Regions',
+        route: 'Share Your Dates → Choose Your Regions',
         highlights: 'Start with 5, 7, or 10–14 days or select your own stops',
+        summary:
+          'Tell us how many days you have and which Sri Lanka highlights matter most.',
+        stay: 'Your Preferred Tier',
       },
       {
         dayLabel: 'STEP 2',
         route: 'Custom Stops → Pace & Stay Tier',
         highlights: 'Adjust safari parks, scenic train seats & beach downtime',
+        summary:
+          'We map realistic drive times, safari windows, train rides, and hotel options around your pace.',
+        stay: 'Tailored Stays',
       },
       {
         dayLabel: 'STEP 3',
         route: 'Approve Route → Private Chauffeur',
         highlights: 'Enjoy your personalized island trip with 24/7 WhatsApp support',
+        summary:
+          'Explore at your own rhythm with your licensed driver-guide and 24/7 WhatsApp concierge support.',
+        stay: 'Tour Ends',
       },
     ],
     includes: [

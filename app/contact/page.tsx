@@ -159,11 +159,13 @@ export default function ContactPage() {
 
                 <div className="py-4">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#0B7A35]">
-                    Colombo Office
+                    Office Address
                   </p>
-                  <p className="font-display mt-1 text-base font-extrabold text-[#0E2A23]">
-                    No. 123 Galle Road, Colombo 03, Sri Lanka
-                  </p>
+                  <address className="font-display mt-1 text-base font-extrabold not-italic leading-snug text-[#0E2A23]">
+                    No.167/03, Kalawila Road,
+                    <br />
+                    Galhena, Beruwala, Sri Lanka
+                  </address>
                   <p className="mt-1 text-xs text-[#2D5E46]">
                     Mon–Sun · 08:00 – 20:00 IST (UTC+5:30)
                   </p>

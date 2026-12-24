@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Section01InteractiveHero from './Section01InteractiveHero';
 import PromiseSignpost from './PromiseSignpost';
 import OpenAirFlightRoute from './OpenAirFlightRoute';
-import QuoteDeck from './QuoteDeck';
+import ReviewsSection from './ReviewsSection';
 import HangingPhotoGallery from './HangingPhotoGallery';
 import Ticker from '@/components/motion/Ticker';
 import LetterReveal from '@/components/motion/LetterReveal';
@@ -322,7 +322,7 @@ export default function HomeContent() {
               </a>
             </div>
           </div>
-          <QuoteDeck />
+          <ReviewsSection />
         </div>
       </section>
 
